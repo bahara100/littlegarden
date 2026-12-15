@@ -2,7 +2,7 @@
   "character": "스노우화이트",
   "pose": "걷기 V1",
   "status": "사용자 검수 전",
-  "runtimeConnected": false,
+  "runtimeConnected": true,
   "frameSize": 128,
   "framesPerDirection": 4,
   "fps": 6,
@@ -17,7 +17,7 @@
     "nw": "ne"
   },
   "method": "AI dressing of four base poses, approved standing head and hair reused, native corrections. Pose reference does not imply identical base silhouette.",
-  "bandageOwnership": "Anatomical right thigh; SE2 partially occluded behind supporting left leg. NE4 duplicate band on supporting left leg removed.",
+  "bandageOwnership": "Anatomical right thigh; SE2 partially occluded. R11 restores the original ten bandage pixels on NE4 screen-right thigh; previous removal was incorrect.",
   "rearArms": "NE3/4 far arm reuses actual flexed SE3 gauntlet pixels. R6 moves frame3 elbow/gauntlet 2px inward and 2px down, preserving the shoulder root. No rotation/resizing.",
   "directions": {
     "se": [
@@ -127,17 +127,17 @@
       },
       {
         "number": 3,
-        "sha256": "7f4df011ec2a60520064b7acc1232df6ba8e56d4e321f632952680b2a8e02c7b",
+        "sha256": "653dae6994e435f0ac9798dddd1bd65537e544e285962daab48edbb5b4bb9d72",
         "bounds": [
           33,
           15,
           89,
-          115
+          112
         ]
       },
       {
         "number": 4,
-        "sha256": "1373addfa08e27a4a688d152b87433158ce73e57f07613637751bb140dd128ca",
+        "sha256": "8e9295708e150913f61e7f636cae3cfe2ef2405810cb01b9d8281e0d5009862e",
         "bounds": [
           33,
           14,
@@ -169,17 +169,17 @@
       },
       {
         "number": 3,
-        "sha256": "c4f6916f28195085958ecaa514064bfef81c1d238335f6f63fbc30808449b182",
+        "sha256": "bdef3c8065443a051ea225bd0307b66bf545206f4ac97108b803a142655d54ca",
         "bounds": [
           39,
           15,
           95,
-          115
+          112
         ]
       },
       {
         "number": 4,
-        "sha256": "5b5c1b2c711ea7a37c087e821f8739639190cb1dfa0f75e540bb9043fd2a4900",
+        "sha256": "db7fcec91a471c731c3ac7b0a16cfb6c78dac0119bc9fded987b13ed2d25469d",
         "bounds": [
           39,
           14,
@@ -336,9 +336,44 @@
     ],
     "innerShoulderRootPreserved": true,
     "upperOverhangTrimmedPixels": 10,
-    "bodyPixelsChanged": 111,
     "handsNotResized": true,
-    "headTorsoLegsAndOtherFramesPreserved": true
+    "headTorsoOtherFramesPreserved": true,
+    "legsSupersededBy": "rear-leg-r9"
   },
-  "reviewAssetRevision": "arm-edge-r7"
+  "rearFrame3Legs": {
+    "revision": "rear-leg-r9",
+    "screenLeftLegHip": "screen-right",
+    "screenRightLegHip": "screen-left",
+    "frontmost": "backward extended leg",
+    "region": [
+      44,
+      87,
+      40,
+      29
+    ],
+    "overlapPixels": 61,
+    "method": "Actual base trailing-leg contour, translated (+5,+2), redressed with bandage and long black boot",
+    "baseSoleSilhouetteExact": true,
+    "outsideRegionExact": true,
+    "priorR8Rejected": true
+  },
+  "reviewAssetRevision": "rear-bandage-r11",
+  "rearFrame4Bandage": {
+    "revision": "rear-bandage-r11",
+    "pixels": 10,
+    "source": "before-pose-fixes-ne-4.png",
+    "position": "screen-right thigh",
+    "originalColorsExact": true,
+    "outsideCoordinatesAndAlphaExact": true,
+    "otherFramesPreserved": true
+  },
+  "rearFrame3HipEdges": {
+    "revision": "hip-edge-r10",
+    "bodyChangedPixels": 17,
+    "leftOutlineAdded": 8,
+    "rightTrimmed": 5,
+    "rightOutlineRecolored": 4,
+    "outsideMarkedCoordinatesExact": true,
+    "bootsAndLegPosePreserved": true
+  }
 }

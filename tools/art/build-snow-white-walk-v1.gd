@@ -65,13 +65,8 @@ func repair_bandage(body:Image,d:String,n:int):
 				var c=body.get_pixel(x,y)
 				if c.a>0.9 and min(c.r,min(c.g,c.b))>0.47 and not(c.r>c.g+0.047 and c.r>c.b+0.039):
 					body.set_pixel(x,y,Color('#f8ccb8' if x<61 else '#ffddcb'))
-	# NE4 generated an additional false band on the bare left supporting thigh.
-	if d=='ne' and n==3:
-		for y in range(90,94):
-			for x in range(67,74):
-				var c=body.get_pixel(x,y)
-				if c.a>0.9 and min(c.r,min(c.g,c.b))>0.47 and not(c.r>c.g+0.047 and c.r>c.b+0.039):
-					body.set_pixel(x,y,Color('#f8ccb8' if x<70 else '#ffddcb'))
+	# R11: retain the original NE4 bandage on the screen-right thigh.
+	# The earlier ownership-based removal was incorrect and is superseded.
 
 func repair_rear_arm(body:Image,n:int):
 	if n<2:return
@@ -106,6 +101,39 @@ func repair_rear_arm(body:Image,n:int):
 		# Trim just these ten pixels; retain its inner shoulder attachment.
 		for y in range(72,74):
 			for x in range(77,82):body.set_pixel(x,y,Color(0,0,0,0))
+
+func repair_rear_leg_r8(body:Image,n:int):
+	if n!=2:return
+	# R8: left-on-screen extended leg belongs to the right hip and covers the other leg.
+	var source=Image.load_from_file(root+'before-rear-leg-r8/body-ne-3.png')
+	var far=Image.create(128,128,false,Image.FORMAT_RGBA8)
+	var near=Image.create(128,128,false,Image.FORMAT_RGBA8)
+	var far_rows={88:[90,67,76,-10],89:[90,67,76,-8],90:[90,67,76,-6],91:[91,67,76,-4],92:[92,67,76,-2]}
+	var near_rows={88:[55,65,12],89:[55,66,10],90:[55,66,8],91:[55,66,6],92:[55,66,4],93:[54,65,3],94:[53,65,2],95:[52,65,1]}
+	for y in range(88,96):
+		for x in range(52,82):body.set_pixel(x,y,Color(0,0,0,0))
+	for y in far_rows:
+		var row=far_rows[y]
+		for x in range(row[1],row[2]+1):far.set_pixel(x+row[3],y,source.get_pixel(x,row[0]))
+	for y in range(93,96):
+		for x in range(67,82):far.set_pixel(x,y,source.get_pixel(x,y))
+	for y in near_rows:
+		var row=near_rows[y]
+		for x in range(row[0],row[1]+1):near.set_pixel(x+row[2],y,source.get_pixel(x,y))
+	body.blend_rect(far,Rect2i(0,0,128,128),Vector2i.ZERO)
+	body.blend_rect(near,Rect2i(0,0,128,128),Vector2i.ZERO)
+	far.save_png(root+'rear-leg-forward-behind.png')
+	near.save_png(root+'rear-leg-backward-front.png')
+
+func repair_rear_leg(body:Image,n:int,api):
+	if n!=2:return
+	# R9 supersedes the rejected R8 waist-only shear with the actual base limb geometry.
+	var script=GDScript.new()
+	script.source_code=FileAccess.get_file_as_string('C:/nikke-playground/tools/art/repair-snow-white-rear-leg-r9.gd')
+	script.reload()
+	var corrected=script.new().candidate(api,5,2,true)
+	var hip=GDScript.new();hip.source_code=FileAccess.get_file_as_string('C:/nikke-playground/tools/art/repair-snow-white-hip-edge-r10.gd');hip.reload();hip.new().repair(corrected)
+	body.blit_rect(corrected,Rect2i(0,0,128,128),Vector2i.ZERO)
 
 func stabilize_front_neck(body:Image,idle:Image,bob:int):
 	# The independent generated necks drift under the approved common head.
@@ -150,7 +178,9 @@ func run(api,image:Image,project,params:Dictionary):
 		body.save_png(root+'before-pose-fixes-'+d+'-'+str(n+1)+'.png')
 		repair_bandage(body,d,n)
 		if d=='se':stabilize_front_neck(body,idle,bob)
-		if d=='ne':repair_rear_arm(body,n)
+		if d=='ne':
+			repair_rear_arm(body,n)
+			repair_rear_leg(body,n,api)
 		var full=body.duplicate()
 		full.blend_rect(head,Rect2i(0,0,128,128),Vector2i.ZERO)
 		var values={'head':head,'body':body,'frame':full}

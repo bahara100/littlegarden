@@ -1,0 +1,10 @@
+[
+  {
+    "renderer": "phaser",
+    "actualRuntimeFrame4Exact": true
+  },
+  {
+    "renderer": "canvas",
+    "actualRuntimeFrame4Exact": true
+  }
+]

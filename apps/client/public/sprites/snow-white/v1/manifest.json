@@ -29,11 +29,12 @@
     },
     "walk-ne.png": {
       "source": "docs/art/pixel/snow-white-walk-v1/walk-ne.png",
-      "sha256": "8448a1ef2b96533483dd9102bde85332a227a418e2c7477960607b145749f788"
+      "sha256": "d8dcada4a1004134c05e082a2c1d8c6e19b76e20802b17d696ac6f944fb96eb1"
     },
     "sit-ne.png": {
       "source": "docs/art/pixel/snow-white-sit-v1/sit-ne.png",
       "sha256": "29c17f71e628b5fb8efda0849010322a7693a8fb2df949e379723628b0e0a7a1"
     }
-  }
+  },
+  "rearWalkingRevision": "rear-bandage-r11"
 }
