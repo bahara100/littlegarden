@@ -1,0 +1,86 @@
+[
+  {
+    "name": "desktop",
+    "zoom": 1,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      256,
+      256
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  },
+  {
+    "name": "desktop",
+    "zoom": 2,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      512,
+      512
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  },
+  {
+    "name": "desktop",
+    "zoom": 3,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      768,
+      768
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "zoom": 1,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      256,
+      256
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "zoom": 2,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      512,
+      512
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  },
+  {
+    "name": "mobile",
+    "zoom": 3,
+    "native": [
+      256,
+      256
+    ],
+    "display": [
+      768,
+      768
+    ],
+    "pixelated": "pixelated",
+    "overflow": false
+  }
+]

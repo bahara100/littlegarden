@@ -1,0 +1,45 @@
+{
+  "character": "Snow White",
+  "pose": "standing-se",
+  "status": "comparison-candidate",
+  "runtimeConnected": false,
+  "size": [
+    160,
+    160
+  ],
+  "contentBounds": [
+    38,
+    16,
+    106,
+    144
+  ],
+  "contentSize": [
+    68,
+    128
+  ],
+  "colors": 48,
+  "components": 1,
+  "nativeExportExact": true,
+  "alpha": [
+    0,
+    255
+  ],
+  "generation": "built-in image_gen",
+  "normalization": "Pixelorama whole-body nearest sampling and original 48-color palette",
+  "originalSize": [
+    128,
+    128
+  ],
+  "originalContentSize": [
+    58,
+    102
+  ],
+  "sameScreenScale": {
+    "original": 5,
+    "new": 4
+  },
+  "pixelCountIncreasePercent": 56.25,
+  "differentPixelsFromUpscaleControl": 5139,
+  "preservedSourceFiles": 31,
+  "scope": "New front-right standing single frame only; existing runtime sprites unchanged. Redraw also changes small forms, so not a resolution-only experiment."
+}

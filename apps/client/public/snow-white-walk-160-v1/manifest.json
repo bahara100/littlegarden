@@ -1,0 +1,103 @@
+{
+  "character": "Snow White",
+  "frameSize": 160,
+  "frames": 4,
+  "fps": 6,
+  "directions": [
+    "se"
+  ],
+  "layers": [
+    "left-arm",
+    "left-leg",
+    "right-leg",
+    "core",
+    "right-arm"
+  ],
+  "status": "user-review-pending",
+  "runtimeConnected": false,
+  "method": "Native dressing of approved SE V20 arm and leg silhouettes, one connected standing core from head through pelvis. Standing glove/boot colors transferred only within labeled base alpha.",
+  "generationAttempt": "source-rejected-repeat.png rejected: repeated contact leg poses. No generated walking pixels used in final frames.",
+  "anatomy": {
+    "right": "pink; bandage thigh",
+    "left": "blue; bare thigh",
+    "screenIsNotAnatomy": true,
+    "frame1": "left contact, right back",
+    "frame2": "left support, right passing",
+    "frame3": "right contact, left back",
+    "frame4": "right support, left raised; pixels below base row79 belong to supporting right leg"
+  },
+  "coreBob": [
+    0,
+    -1,
+    0,
+    -1
+  ],
+  "coreRotation": "fixed; shoulder/hip rotation limited in this first candidate",
+  "preservedFiles": 208,
+  "checks": [
+    {
+      "frame": 1,
+      "bounds": [
+        38,
+        16,
+        106,
+        145
+      ],
+      "sha256": "3a53349794bdbc760a04f0b28e4b53b860330b57c1fb6ffb339127799b7f410d",
+      "connected": true,
+      "limbsAttachedAndConnected": true,
+      "bandageOnlyRightLeg": true,
+      "visibleBandagePixels": 63,
+      "nativeExportExact": true,
+      "gifExact": true
+    },
+    {
+      "frame": 2,
+      "bounds": [
+        38,
+        15,
+        106,
+        145
+      ],
+      "sha256": "bbe233e10533a5189362622cfb64e1a9e2979fd4f4d944c0a12f0562002f4b2c",
+      "connected": true,
+      "limbsAttachedAndConnected": true,
+      "bandageOnlyRightLeg": true,
+      "visibleBandagePixels": 33,
+      "nativeExportExact": true,
+      "gifExact": true
+    },
+    {
+      "frame": 3,
+      "bounds": [
+        38,
+        16,
+        106,
+        146
+      ],
+      "sha256": "48faa3fd9e2be7619eed83650c51f563492fab486b7bf0aacc4f11ad37107d52",
+      "connected": true,
+      "limbsAttachedAndConnected": true,
+      "bandageOnlyRightLeg": true,
+      "visibleBandagePixels": 29,
+      "nativeExportExact": true,
+      "gifExact": true
+    },
+    {
+      "frame": 4,
+      "bounds": [
+        38,
+        15,
+        106,
+        145
+      ],
+      "sha256": "88db9cc8f53e9f53b07764f82d7e4d1bc1d7118a74f17b248ac672f678eaf6a9",
+      "connected": true,
+      "limbsAttachedAndConnected": true,
+      "bandageOnlyRightLeg": true,
+      "visibleBandagePixels": 73,
+      "nativeExportExact": true,
+      "gifExact": true
+    }
+  ]
+}

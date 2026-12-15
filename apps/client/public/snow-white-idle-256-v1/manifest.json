@@ -1,0 +1,32 @@
+{
+  "character": "Snow White",
+  "pose": "standing-se",
+  "status": "user-review-pending",
+  "runtimeConnected": false,
+  "size": [
+    256,
+    256
+  ],
+  "contentBounds": [
+    72,
+    20,
+    183,
+    236
+  ],
+  "contentSize": [
+    111,
+    216
+  ],
+  "colors": 64,
+  "alpha": [
+    0,
+    255
+  ],
+  "components": 1,
+  "nativeExportExact": true,
+  "previewExactIntegerScale": 3,
+  "generation": "built-in image_gen",
+  "normalization": "whole-body nearest sampling and 64-color palette in Pixelorama",
+  "preservedFiles": 41,
+  "scope": "Single standing front-right sprite, no runtime replacement or motion work."
+}
