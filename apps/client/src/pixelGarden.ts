@@ -25,6 +25,7 @@ import { FRIEND_BODY, FRIEND_IDS, FRIEND_DIRECTIONS, FRIEND_SPEED, FriendWalkCyc
 import { SCARLET2 as SCARLET_SD, SCARLET2_DIRECTIONS as SCARLET_SD_DIRECTIONS, SCARLET2_SPEED as SCARLET_SD_SPEED, Scarlet2WalkCycle as ScarletWalkCycle } from './scarlet2';
 import { SCARLET2_SIT, scarlet2Sitting } from './scarlet2';
 import { SNOW_WHITE, SNOW_WHITE_SIT } from './snowWhite';
+import { SCARLET_FISHING, isScarletFishing, fishingMarks, fishingBindingMarks, type FishingArt } from './scarletFishing';
 import { DEFAULT_REGION, region, type RegionId } from './regions';
 import { DEFAULT_SEASON, seasonGround, type SeasonId } from './seasons';
 
@@ -52,6 +53,7 @@ export class PixelGarden {
   private friendArt = new Map<FriendId, Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement }>>();
   private approvedArt = new Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement; sit: HTMLImageElement }>();
   private snowArt = new Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement; sit: HTMLImageElement }>();
+  private fishingArt = new Map<'se'|'ne',HTMLImageElement>();
   private friendsSit?: { se: HTMLCanvasElement; sw: HTMLCanvasElement };
   private friendsSitRear = new Map<FriendId, HTMLImageElement>();
   private props: Sprite[] = [];
@@ -81,7 +83,7 @@ export class PixelGarden {
   private drag: { x: number; y: number; sx: number; sy: number; moved: boolean; id: number } | null = null;
   private reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-  constructor(private host: HTMLElement, private callbacks: Callbacks) {
+  constructor(private host: HTMLElement, private callbacks: Callbacks, private fishingProfile:FishingArt=SCARLET_FISHING) {
     const ctx = this.canvas.getContext('2d'); if (!ctx) throw new Error('Canvas 2D unavailable'); this.ctx = ctx;
     this.canvas.setAttribute('aria-label', '도트 놀이터');
     host.append(this.canvas);
@@ -167,6 +169,7 @@ export class PixelGarden {
         if (n < 2) this.benchFronts[n] = benchFrontArt(trimmed, n as 0 | 1);
       }
       this.swingArt = makeSwingArt(await this.loadImage('sprites/garden/playground-swing-v1.png'));
+      await Promise.all((['se','ne'] as const).map(async d=>this.fishingArt.set(d,await this.loadImage(this.fishingProfile.sources[d]))));
       this.scarletModel = 'ready'; this.callbacks.notice('도트 놀이터에 오신 걸 환영해요. 바닥을 눌러 걸어보세요.');
     } catch (error) { this.scarletModel = 'fallback'; this.callbacks.error(); console.error('Pixel art load failed', error); }
   }
@@ -307,7 +310,8 @@ export class PixelGarden {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[seated ? facing : scarletDirection(a.yaw)];
       const art = a.id === 'snow' ? this.snowArt.get(source)! : this.approvedArt.get(source)!, cycle = a.id === 'snow' ? this.snowWalkCycle : this.walkCycle;
       c.save(); c.translate(x + (flipX ? size : 0), y); c.scale(flipX ? -1 : 1, 1);
-      if (scarletSit) c.drawImage(art.sit, 0, 0, size, size);
+      if (isScarletFishing(a) && this.fishingArt.has(source)) c.drawImage(this.fishingArt.get(source)!,0,0,size,size);
+      else if (scarletSit) c.drawImage(art.sit, 0, 0, size, size);
       else if (moving && !still) c.drawImage(art.walk, cycle.frame * SCARLET_SD.frameSize, 0, SCARLET_SD.frameSize, SCARLET_SD.frameSize, 0, 0, size, size);
       else c.drawImage(art.idle, 0, 0, size, size);
       c.restore();
@@ -338,6 +342,9 @@ export class PixelGarden {
       rect(-5, -3, 4, 3, '#77616a'); rect(3, -3 + bob, 4, 3, '#77616a');
       rect(-7, -12, 3, 6, '#ffe2bf'); rect(6, -12, 3, 6, '#ffe2bf');
       rect(-5, -26, 4, 3, peach ? '#f9d68f' : '#e6d8a3'); c.restore();
+    }
+    for(const mark of fishingBindingMarks(a,q=>this.screen(q),u,this.fishingProfile)){
+      c.fillStyle=mark.color;c.fillRect(mark.x,mark.y,mark.w,mark.h);
     }
     this.hits.push({ id: a.id, x: p.x - size * .28, y: base - size * .8, w: size * .56, h: size * .8 });
     this.bubbles.update(a, this.life.time, p.x * this.host.clientWidth / this.canvas.width,
@@ -376,6 +383,12 @@ export class PixelGarden {
       const friends = this.editor.active ? [] : [...this.life.avatars.values()];
       const order = sceneOrder(items, friends.filter(a => !this.life.riding(a) || this.life.seatOf(a)?.kind === 'picnicRug').map(a => ({ id: `avatar:${a.id}`, x: a.x, z: a.z })));
       const layers = items.filter(i => !onFloor(i.kind)).map(i => ({ depth: order.get(i.id)!, draw: () => this.drawItem(i) }));
+      if(!this.editor.active&&isScarletFishing(scarlet)){
+        const pond=this.life.pondAt(scarlet.lookAt!);
+        if(pond)layers.push({depth:Math.max(walkerDepth({...scarlet,id:'avatar:character'},items,order)-.01,(order.get(pond.id)??0)+.01),draw:()=>{
+          c.save();for(const m of fishingMarks(scarlet,pond,p=>this.screen(p),this.unit,this.life.time,this.reduced.matches,this.fishingProfile)){c.globalAlpha=m.alpha;c.fillStyle=m.color;c.fillRect(m.x,m.y,m.w,m.h)}c.restore();
+        }});
+      }
       for (const item of items) if (item.kind === 'bench') layers.push({ depth: order.get(item.id)! + .4, draw: () => this.drawBenchFront(item) });
       for (const item of items) if (item.kind === 'swing' && this.swingArt.size) {
         const rank = order.get(item.id)!, pose = this.swingPose(item);
@@ -483,6 +496,8 @@ export class PixelGarden {
   zoomBy(factor: number) { this.zoom = Math.max(ZOOM.min, Math.min(ZOOM.max, this.zoom * factor)); this.callbacks.zoom(Math.round(this.zoom * 100)); }
   reset() { this.focus = null; this.pan = { x: 0, y: 0 }; this.zoom = 1; this.callbacks.zoom(100); }
   focusFriend() { this.focus = this.selectedAvatar; this.pan = { x: 0, y: 0 }; this.zoom = ZOOM.friend; this.callbacks.zoom(Math.round(ZOOM.friend * 100)); }
+  /** Frame a world point in isolated placement reviews without changing saved layouts. */
+  centerOn(point:Point) { this.focus=null;const p=project(point,this.unit);this.pan={x:-p.x,y:-p.y}; }
   setRegion(id: RegionId) { this.region = id; }
   setSeason(id: SeasonId) { this.season = id; }
   /** Decorating starts on the whole map (no friend close-up, centred) at the zoom the player chose. */

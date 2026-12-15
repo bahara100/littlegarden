@@ -457,6 +457,7 @@ export class LifeSimulation {
   }
 }
 export function activityLabel(a: Avatar) {
+  if(a.id==='character'&&a.lookAt&&a.watchKind==='pond')return a.phase==='watching'?'낚시하는 중':a.phase==='walking'?'낚시하러 가는 중':'잠깐 쉬는 중';
   if (a.phase === 'seated' && a.lastEquipment === 'picnicRug') return '돗자리에서 쉬는 중';
   if (a.phase === 'seated' && a.lastEquipment === 'picnicTable') return '테이블에서 쉬는 중';
   if (a.phase === 'seated' && a.seesaw) return a.seesaw === 'playing' ? '시소 타는 중' : '시소에서 친구 기다리는 중';

@@ -1,0 +1,450 @@
+[
+  {
+    "viewport": "desktop",
+    "direction": "se",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 95.890625,
+      "right": 196.1015625,
+      "top": 30.96875,
+      "bottom": 141.1015625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 256,
+      "y": 193
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "se",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 117.765625,
+      "right": 274.7890625,
+      "top": 28.21875,
+      "bottom": 200.7890625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 369,
+      "y": 283
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "sw",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 382.8984375,
+      "right": 483.109375,
+      "top": 22.96875,
+      "bottom": 133.1015625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 305,
+      "y": 193
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "sw",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 297.2109375,
+      "right": 454.234375,
+      "top": 22.21875,
+      "bottom": 194.7890625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 176,
+      "y": 291
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "ne",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 81.8671875,
+      "right": 184.0625,
+      "top": 177.9453125,
+      "bottom": 285.1015625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 256,
+      "y": 221
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "ne",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 112.4296875,
+      "right": 272.5625,
+      "top": 122.8828125,
+      "bottom": 290.7890625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 385,
+      "y": 191
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "nw",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 360.9375,
+      "right": 463.1328125,
+      "top": 169.9453125,
+      "bottom": 277.1015625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 305,
+      "y": 221
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "desktop",
+    "direction": "nw",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 279.4375,
+      "right": 439.5703125,
+      "top": 117.8828125,
+      "bottom": 285.7890625
+    },
+    "canvas": {
+      "width": 561,
+      "height": 349
+    },
+    "float": {
+      "x": 192,
+      "y": 199
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "se",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 44.609375,
+      "right": 70.6484375,
+      "top": 102.03125,
+      "bottom": 130.6484375
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 86,
+      "y": 145
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "se",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 49.6875,
+      "right": 90.71875,
+      "top": 100.625,
+      "bottom": 145.71875
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 115,
+      "y": 168
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "sw",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 119.3515625,
+      "right": 145.390625,
+      "top": 100.03125,
+      "bottom": 128.6484375
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 98,
+      "y": 145
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "sw",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-se.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 96.28125,
+      "right": 137.3125,
+      "top": 99.625,
+      "bottom": 144.71875
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 65,
+      "y": 170
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "ne",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 40.3828125,
+      "right": 66.9375,
+      "top": 139.8046875,
+      "bottom": 167.6484375
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 86,
+      "y": 152
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "ne",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 47.90625,
+      "right": 89.75,
+      "top": 125.84375,
+      "bottom": 169.71875
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 119,
+      "y": 144
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "nw",
+    "close": false,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 113.0625,
+      "right": 139.6171875,
+      "top": 137.8046875,
+      "bottom": 165.6484375
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 98,
+      "y": 152
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  },
+  {
+    "viewport": "mobile",
+    "direction": "nw",
+    "close": true,
+    "editing": false,
+    "dryGround": true,
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v2/fishing-ne.png?v=sheath-2x-r1",
+    "correctArt": true,
+    "bindingOverSprite": true,
+    "lineJoined": true,
+    "bounds": {
+      "left": 91.25,
+      "right": 133.09375,
+      "top": 124.84375,
+      "bottom": 168.71875
+    },
+    "canvas": {
+      "width": 184,
+      "height": 259
+    },
+    "float": {
+      "x": 69,
+      "y": 146
+    },
+    "floatOnWater": true,
+    "overflow": false,
+    "detailOverflow": false
+  }
+]

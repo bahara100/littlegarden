@@ -1,0 +1,34 @@
+{
+  "pose": "홍련2 칼집 낚시 V1",
+  "status": "사용자 검수 전",
+  "method": "Native Pixelorama edit of approved art; no AI regeneration",
+  "preservedFiles": 217,
+  "directions": {
+    "se": {
+      "size": 128,
+      "layers": 5,
+      "nativeExportExact": true,
+      "approvedHeadAndBootsPreserved": true,
+      "colors": 63,
+      "tip": [
+        112,
+        72
+      ]
+    },
+    "ne": {
+      "size": 128,
+      "layers": 5,
+      "nativeExportExact": true,
+      "approvedHeadAndBootsPreserved": true,
+      "colors": 57,
+      "tip": [
+        116,
+        73
+      ]
+    }
+  },
+  "mirrors": {
+    "sw": "se",
+    "nw": "ne"
+  }
+}

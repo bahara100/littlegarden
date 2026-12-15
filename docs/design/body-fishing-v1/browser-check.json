@@ -1,0 +1,218 @@
+[
+  {
+    "viewport": "desktop",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 4,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 4,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 4,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "desktop",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 4,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 3,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "mobile",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "se",
+    "handPixelsExact": true,
+    "integerScale": 1,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "sw",
+    "handPixelsExact": true,
+    "integerScale": 1,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "ne",
+    "handPixelsExact": true,
+    "integerScale": 1,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 2,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  },
+  {
+    "viewport": "narrow",
+    "dir": "nw",
+    "handPixelsExact": true,
+    "integerScale": 1,
+    "clipped": false,
+    "overflow": false,
+    "loaded": true
+  }
+]

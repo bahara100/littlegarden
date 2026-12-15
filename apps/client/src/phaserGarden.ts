@@ -26,6 +26,7 @@ import { friendRearSitArt, friendRearSitTexture } from './friendSittingArt';
 import { SCARLET2 as SCARLET_SD, SCARLET2_DIRECTIONS as SCARLET_SD_DIRECTIONS, SCARLET2_SPEED as SCARLET_SD_SPEED, Scarlet2WalkCycle as ScarletWalkCycle } from './scarlet2';
 import { SCARLET2_SIT, scarlet2Sitting } from './scarlet2';
 import { SNOW_WHITE, SNOW_WHITE_SIT } from './snowWhite';
+import { SCARLET_FISHING, isScarletFishing, fishingMarks, fishingBindingMarks } from './scarletFishing';
 import { loadPixelAtlas } from './pixelAtlas';
 import type { Selection } from './pixelGarden';
 import { DEFAULT_REGION, region, type RegionId } from './regions';
@@ -172,6 +173,8 @@ class GardenScene extends Phaser.Scene {
   private ghost!: Phaser.GameObjects.Image;
   private avatars = new Map<AvatarId, AvatarView>();
   private ring!: Phaser.GameObjects.Image;
+  private fishingLine!: Phaser.GameObjects.Graphics;
+  private fishingBinding!: Phaser.GameObjects.Graphics;
   private floor!: Phaser.Textures.CanvasTexture;
   private overlay!: Phaser.Textures.CanvasTexture;
   private floorKey = '';
@@ -201,6 +204,7 @@ class GardenScene extends Phaser.Scene {
       this.load.image(`snow-sit-${source}`, `${base}${art.sit}`);
       this.load.spritesheet(`snow-walk-${source}`, `${base}${art.walk}`, { frameWidth: SNOW_WHITE.frameSize, frameHeight: SNOW_WHITE.frameSize });
     }
+    for (const [source,path] of Object.entries(SCARLET_FISHING.sources)) this.load.image(`fishing-${source}`,`${base}${path}`);
     for (const id of FRIEND_IDS) this.load.image(friendRearSitTexture(id), `${base}${friendRearSitArt(id)}`);
     for (const id of FRIEND_IDS) for (const source of ['se', 'ne'] as const) {
       const art = friendArt(id, source);
@@ -237,6 +241,8 @@ class GardenScene extends Phaser.Scene {
       this.avatars.set(a.id, { sprite });
     }
     this.ring = this.add.image(0, 0, 'ring');
+    this.fishingLine = this.add.graphics();
+    this.fishingBinding = this.add.graphics();
     this.input.addPointer(1);  // a second touch, for pinch zoom
     this.input.on('pointerdown', this.pointerDown, this);
     this.input.on('pointermove', this.pointerMove, this);
@@ -530,7 +536,8 @@ class GardenScene extends Phaser.Scene {
     view.sprite.setPosition(x, base).setDepth(z);
     if (tall) {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[facing ?? scarletDirection(a.yaw)], art = a.id === 'snow' ? 'snow-' : '';
-      if (scarletSit) view.sprite.setTexture(`${art}sit-${source}`);
+      if (isScarletFishing(a)) view.sprite.setTexture(`fishing-${source}`);
+      else if (scarletSit) view.sprite.setTexture(`${art}sit-${source}`);
       else if (moving) view.sprite.setTexture(`${art}walk-${source}`, (a.id === 'snow' ? this.snowWalkCycle : this.walkCycle).frame);
       else view.sprite.setTexture(`${art}idle-${source}`);
       view.sprite.setFlipX(flipX).setOrigin(.5, scarletSit ? sitOrigin : SCARLET_SD.originY).setDisplaySize(U * SCARLET_SD.worldSize, U * SCARLET_SD.worldSize);
@@ -579,7 +586,20 @@ class GardenScene extends Phaser.Scene {
     this.drawFloor(items); this.drawOverlay(); this.syncProps(items); this.syncPondFish(items); this.syncRaisedWater(items);
     this.camera();
     this.g.bubbles.begin(this.scale.width, this.scale.height, editing, U * this.cameras.main.zoom);
+    this.fishingLine.clear();
+    this.fishingBinding.clear();
+    if(!editing&&isScarletFishing(character)){
+      const pond=this.g.life.pondAt(character.lookAt!);
+      if(pond){
+        this.fishingLine.setDepth(Math.max(walkerDepth({...character,id:'avatar:character'},items,this.order)-.01,(this.order.get(pond.id)??0)+.01));
+        for(const mark of fishingMarks(character,pond,iso,U,this.g.life.time,still))this.fishingLine.fillStyle(parseInt(mark.color.slice(1),16),mark.alpha).fillRect(mark.x,mark.y,mark.w,mark.h);
+      }
+    }
     for (const a of this.g.life.avatars.values()) this.placeAvatar(a, still);
+    if(!editing&&isScarletFishing(character)){
+      this.fishingBinding.setDepth(this.avatars.get('character')!.sprite.depth+.001);
+      for(const mark of fishingBindingMarks(character,iso,U))this.fishingBinding.fillStyle(parseInt(mark.color.slice(1),16),mark.alpha).fillRect(mark.x,mark.y,mark.w,mark.h);
+    }
     this.ring.setVisible(!editing);
   }
 

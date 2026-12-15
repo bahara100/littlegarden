@@ -1,0 +1,63 @@
+{
+  "pose": "홍련2 칼집 낚시 V2 · 낮게 잡기",
+  "status": "user-review-pending",
+  "runtimeConnected": false,
+  "lakePreview": "scarlet2-fishing-v2/lake.html",
+  "newImageGeneration": false,
+  "basePose": "User accepted garden-body-fishing-v3",
+  "method": "Native Pixelorama dress of actual approved base arm pixels. Exact standing head/hat/boots. Actual approved standing scabbard columns translated to rising grip angle; four obscured root columns reconstructed.",
+  "armIntegerShifts": {
+    "seNear": [
+      -5,
+      6
+    ],
+    "seFar": [
+      -2,
+      7
+    ],
+    "neNear": [
+      1,
+      5
+    ],
+    "neFar": "hidden"
+  },
+  "directions": {
+    "se": {
+      "size": 128,
+      "layers": 5,
+      "frames": 1,
+      "nativeExportExact": true,
+      "colors": 63,
+      "components": 1,
+      "approvedHeadHatRows0to79OpaqueExact": true,
+      "approvedBootsRows106onExact": true,
+      "baseArmAlphaExact": true,
+      "standingSheathPixelsCopied": 129,
+      "tip": [
+        88,
+        80
+      ]
+    },
+    "ne": {
+      "size": 128,
+      "layers": 5,
+      "frames": 1,
+      "nativeExportExact": true,
+      "colors": 57,
+      "components": 1,
+      "approvedHeadHatRows0to79OpaqueExact": true,
+      "approvedBootsRows106onExact": true,
+      "baseArmAlphaExact": true,
+      "standingSheathPixelsCopied": 129,
+      "tip": [
+        93,
+        81
+      ]
+    }
+  },
+  "mirrors": {
+    "sw": "se",
+    "nw": "ne"
+  },
+  "preservedFiles": 376
+}

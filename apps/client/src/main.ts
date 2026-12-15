@@ -62,6 +62,8 @@ function refresh() {
   el('friend-actions').hidden = !friend; el('equipment-actions').hidden = !!friend;
   el<HTMLButtonElement>('wave').disabled = using;
   el<HTMLButtonElement>('leave-seat').disabled = !using;
+  el('request-fishing').hidden = active.id !== 'character';
+  el<HTMLButtonElement>('request-fishing').disabled = using || !life.ponds.length;
   setText('leave-seat', life.seatOf(active)?.kind === 'picnicRug' ? '일어나기' : '내려오기');
   for (const equipment of ['bench', 'swing', 'seesaw', 'picnicTable', 'picnicRug'] as const) {
     const slots = life.seats.filter(s => s.kind === equipment), free = slots.filter(s => !life.reservations.has(s.id)).length;
@@ -227,6 +229,11 @@ try {
   el('request-seesaw').onclick = () => garden?.commandKind('seesaw');
   el('request-picnicTable').onclick = () => garden?.commandKind('picnicTable');
   el('request-picnicRug').onclick = () => garden?.commandKind('picnicRug');
+  el('request-fishing').onclick = () => {
+    if (garden?.selectedAvatar !== 'character') return;
+    const error = garden.life.watchPond('character');
+    notice(error ?? '홍련이 호숫가로 낚시하러 가요.');
+  };
   el('use-equipment').onclick = () => garden?.commandUse(selected);
   el('edit-mode').onclick = () => {
     if (!garden) return;

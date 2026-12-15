@@ -39,7 +39,7 @@ for (const renderer of ['phaser', 'canvas']) {
     await expect(page.locator('#status-character')).toHaveText('산책하는 중');
     await expect(page.locator('#status-character')).toHaveText('잠깐 쉬는 중', { timeout: 90_000 });
     await click(.5, -2);
-    await expect(page.locator('#status-character')).toHaveText('호수 구경하는 중', { timeout: 60_000 });
+    await expect(page.locator('#status-character')).toHaveText('낚시하는 중', { timeout: 60_000 });
     await page.locator('#viewport').screenshot({ path: proofPath(proof, `${renderer}-far-shore.png`) });
     expect(problems).toEqual([]);
   });

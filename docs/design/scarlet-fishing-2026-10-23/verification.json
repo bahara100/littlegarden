@@ -1,0 +1,122 @@
+[
+  {
+    "renderer": "phaser",
+    "water": {
+      "count": 160,
+      "nonWater": []
+    }
+  },
+  {
+    "renderer": "phaser",
+    "dir": "se",
+    "source": "fishing-se",
+    "flip": false,
+    "line": 968,
+    "status": "낚시하는 중",
+    "x": -3.5,
+    "z": -2
+  },
+  {
+    "renderer": "phaser",
+    "dir": "sw",
+    "source": "fishing-se",
+    "flip": true,
+    "line": 1040,
+    "status": "낚시하는 중",
+    "x": 0.5,
+    "z": -6.5
+  },
+  {
+    "renderer": "phaser",
+    "dir": "ne",
+    "source": "fishing-ne",
+    "flip": false,
+    "line": 808,
+    "status": "낚시하는 중",
+    "x": 0.5,
+    "z": 2.5
+  },
+  {
+    "renderer": "phaser",
+    "dir": "nw",
+    "source": "fishing-ne",
+    "flip": true,
+    "line": 664,
+    "status": "낚시하는 중",
+    "x": 4.5,
+    "z": -2
+  },
+  {
+    "renderer": "phaser",
+    "buttonWalkAndArrival": {
+      "phase": "watching",
+      "x": 4.5,
+      "z": -1.5,
+      "lookAt": {
+        "x": 0.5,
+        "z": -2
+      }
+    },
+    "cancelRestoresPose": true,
+    "otherFriendsUnaffected": true,
+    "errors": []
+  },
+  {
+    "renderer": "canvas",
+    "water": {
+      "count": 160,
+      "nonWater": []
+    }
+  },
+  {
+    "renderer": "canvas",
+    "dir": "se",
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v1/fishing-se.png",
+    "flip": null,
+    "status": "낚시하는 중",
+    "x": -3.5,
+    "z": -2
+  },
+  {
+    "renderer": "canvas",
+    "dir": "sw",
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v1/fishing-se.png",
+    "flip": null,
+    "status": "낚시하는 중",
+    "x": 0.5,
+    "z": -6.5
+  },
+  {
+    "renderer": "canvas",
+    "dir": "ne",
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v1/fishing-ne.png",
+    "flip": null,
+    "status": "낚시하는 중",
+    "x": 0.5,
+    "z": 2.5
+  },
+  {
+    "renderer": "canvas",
+    "dir": "nw",
+    "source": "http://127.0.0.1:4185/sprites/scarlet2/fishing-v1/fishing-ne.png",
+    "flip": null,
+    "status": "낚시하는 중",
+    "x": 4.5,
+    "z": -2
+  },
+  {
+    "renderer": "canvas",
+    "buttonWalkAndArrival": {
+      "phase": "watching",
+      "x": 4.5,
+      "z": -1.5,
+      "lookAt": {
+        "x": 0.5,
+        "z": -2
+      }
+    },
+    "cancelRestoresPose": true,
+    "otherFriendsUnaffected": true,
+    "errors": []
+  }
+]

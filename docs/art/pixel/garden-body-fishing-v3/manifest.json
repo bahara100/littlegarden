@@ -1,0 +1,53 @@
+{
+  "revision": "compact-waist-v3",
+  "status": "user-review-pending",
+  "runtimeConnected": false,
+  "scarletRedressPending": true,
+  "directions": {
+    "se": {
+      "canvas": 128,
+      "layers": 1,
+      "frames": 1,
+      "bounds": [
+        40,
+        22,
+        116,
+        107
+      ],
+      "colors": 21,
+      "components": 1,
+      "editorExportExact": true
+    },
+    "ne": {
+      "canvas": 128,
+      "layers": 1,
+      "frames": 1,
+      "bounds": [
+        40,
+        22,
+        115,
+        106
+      ],
+      "colors": 22,
+      "components": 1,
+      "editorExportExact": true
+    }
+  },
+  "mirrors": {
+    "sw": "se",
+    "nw": "ne"
+  },
+  "method": "Built-in ImageGen compact pose, uniform full-body sampling and base32 palette mapping in native Pixelorama. Head/body/arms are a single continuous new illustration; no reused detached hands or limb stamps.",
+  "padding": "128px canvas provides 16px margin around the 96px base coordinates; rod extends into that margin. Reference standing is padded at +16,+16 with no resizing.",
+  "sourceTransform": {
+    "scale": 9.1,
+    "sourceHeadTop": 73,
+    "targetHeadTop": 21,
+    "targetHeadCenterX": 63,
+    "sourceHeadCenterX": {
+      "se": 420,
+      "ne": 1220
+    }
+  },
+  "previousFilesPreserved": 237
+}
