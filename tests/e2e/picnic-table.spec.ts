@@ -20,6 +20,8 @@ for (const renderer of ['phaser', 'canvas']) for (const turn of [0, 1]) test(`${
   await expect(page.locator('#request-picnicTable')).toBeEnabled();
   await expect(page.locator('#request-picnicTable')).toContainText('2자리');
   await page.click('#edit-mode');
+  // The map takes a moment to settle into the editing view; a click right away can miss the table.
+  await page.waitForTimeout(500);
   const box = (await page.locator('#game canvas').boundingBox())!;
   const unit = Math.min(box.width / 51, box.height / 36) * Number(await page.locator('#viewport').getAttribute('data-zoom')) / 100;
   await page.mouse.click(box.x + box.width / 2 + 1.5 * unit, box.y + box.height * .56 - (turn ? 1.53 : 2.03) * unit);

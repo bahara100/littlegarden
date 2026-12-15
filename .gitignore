@@ -8,6 +8,7 @@ __pycache__/
 .vite/
 Thumbs.db
 .DS_Store
+.tools/
 test-results/
 playwright-report/
 # Song masters (WAV) are rebuilt from the scores by tools/audio/compose-*.py; the game uses the MP3s in public/music/.
