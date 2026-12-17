@@ -1,0 +1,267 @@
+{
+  "preservedCount": 1450,
+  "neSourcePixelSHA256": "b990fe11a3a1480170e37c7e2109c2e20e07336852580ea1019920598fe2687b",
+  "frames": {
+    "se": [
+      {
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 48,
+        "leftArmColor": 49,
+        "leftCoveredByHair": 2,
+        "rightArmColor": 94,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 2,
+        "lowest": 114,
+        "neckHeight": 49,
+        "leftArmColor": 77,
+        "leftCoveredByHair": 1,
+        "rightArmColor": 119,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 3,
+        "lowest": 115,
+        "neckHeight": 49,
+        "leftArmColor": 96,
+        "leftCoveredByHair": 2,
+        "rightArmColor": 71,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 4,
+        "lowest": 114,
+        "neckHeight": 48,
+        "leftArmColor": 34,
+        "leftCoveredByHair": 6,
+        "rightArmColor": 105,
+        "rightCoveredByHair": 0
+      }
+    ],
+    "ne": [
+      {
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 45,
+        "leftArmColor": 42,
+        "leftCoveredByHair": 42,
+        "rightArmColor": 88,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 2,
+        "lowest": 111,
+        "neckHeight": 43,
+        "leftArmColor": 58,
+        "leftCoveredByHair": 22,
+        "rightArmColor": 62,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 3,
+        "lowest": 114,
+        "neckHeight": 45,
+        "leftArmColor": 78,
+        "leftCoveredByHair": 20,
+        "rightArmColor": 76,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 4,
+        "lowest": 113,
+        "neckHeight": 45,
+        "leftArmColor": 51,
+        "leftCoveredByHair": 20,
+        "rightArmColor": 80,
+        "rightCoveredByHair": 0
+      }
+    ],
+    "sw": [
+      {
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 48,
+        "leftArmColor": 49,
+        "leftCoveredByHair": 2,
+        "rightArmColor": 94,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 2,
+        "lowest": 114,
+        "neckHeight": 49,
+        "leftArmColor": 77,
+        "leftCoveredByHair": 1,
+        "rightArmColor": 119,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 3,
+        "lowest": 115,
+        "neckHeight": 49,
+        "leftArmColor": 96,
+        "leftCoveredByHair": 2,
+        "rightArmColor": 71,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 4,
+        "lowest": 114,
+        "neckHeight": 48,
+        "leftArmColor": 34,
+        "leftCoveredByHair": 6,
+        "rightArmColor": 105,
+        "rightCoveredByHair": 0
+      }
+    ],
+    "nw": [
+      {
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 45,
+        "leftArmColor": 42,
+        "leftCoveredByHair": 42,
+        "rightArmColor": 88,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 2,
+        "lowest": 111,
+        "neckHeight": 43,
+        "leftArmColor": 58,
+        "leftCoveredByHair": 22,
+        "rightArmColor": 62,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 3,
+        "lowest": 114,
+        "neckHeight": 45,
+        "leftArmColor": 78,
+        "leftCoveredByHair": 20,
+        "rightArmColor": 76,
+        "rightCoveredByHair": 0
+      },
+      {
+        "frame": 4,
+        "lowest": 113,
+        "neckHeight": 45,
+        "leftArmColor": 51,
+        "leftCoveredByHair": 20,
+        "rightArmColor": 80,
+        "rightCoveredByHair": 0
+      }
+    ]
+  },
+  "pxo": {
+    "base-se": {
+      "sha256": "1dafdaa0561b9e72bc6fc8fb0f191765003dba239520f7f661fbdc340a374dd1",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-se": {
+      "sha256": "3f60f39732e66ac5cc85a043a405f1cd9404e1dd5f88a86ced74e2f6c137055c",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-ne": {
+      "sha256": "f922b86d862b65a4892d59aecb2daeb4abeeb41b8112393257c93dfe9bef7002",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-ne": {
+      "sha256": "06089954669f030bb3b8f272a3074d0fbde6e03fefc967fa7fafb70bf52b90a7",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-sw": {
+      "sha256": "4e80d749a270d1081cdfbbf333ef6afdd0556b7a7df20bb542aa241d0c4cb0ac",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-sw": {
+      "sha256": "c55d749a5d6c5d836057e9844cc4e7d76f1a1656323873a01ad535947b32fa74",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-nw": {
+      "sha256": "6c40b1bb7f99b6554c9be00bdf26de355e4ed87d0f517ff76a70e5cd5ee7e96c",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-nw": {
+      "sha256": "ac4b2c4d94d8ac88ce13296d35d68ac17e13cd3dd13a4db3b0db5ccf5e619f93",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    }
+  },
+  "checks": [
+    "original SHA-256",
+    "manual NE lock",
+    "Pixelorama RGBA cels / locked base / hidden reference",
+    "1-component silhouettes",
+    "palette and binary alpha",
+    "contact rows and anchors",
+    "integer head and hair shifts",
+    "mirrored layers",
+    "lossless PNG sheets and decoded GIF frames"
+  ]
+}

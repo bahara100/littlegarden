@@ -1,0 +1,621 @@
+{
+  "revision": "R2",
+  "backupCount": 90,
+  "preservedCount": 1450,
+  "neSourcePixelSHA256": "b990fe11a3a1480170e37c7e2109c2e20e07336852580ea1019920598fe2687b",
+  "frames": {
+    "se": [
+      {
+        "base": {
+          "changed": 191,
+          "protectedHandPixels": [
+            69,
+            90
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 48,
+        "test": {
+          "changed": 137,
+          "protectedHandPixels": [
+            69,
+            90
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "leftArmColor": 66,
+        "leftCoveredByHair": 7,
+        "rightArmColor": 114,
+        "rightCoveredByHair": 2
+      },
+      {
+        "base": {
+          "changed": 203,
+          "protectedHandPixels": [
+            83,
+            109
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 2,
+        "lowest": 114,
+        "neckHeight": 49,
+        "test": {
+          "changed": 126,
+          "protectedHandPixels": [
+            83,
+            109
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 97,
+        "leftCoveredByHair": 6,
+        "rightArmColor": 135,
+        "rightCoveredByHair": 2
+      },
+      {
+        "base": {
+          "changed": 213,
+          "protectedHandPixels": [
+            103,
+            74
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "frame": 3,
+        "lowest": 115,
+        "neckHeight": 49,
+        "test": {
+          "changed": 139,
+          "protectedHandPixels": [
+            103,
+            74
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "leftArmColor": 112,
+        "leftCoveredByHair": 7,
+        "rightArmColor": 87,
+        "rightCoveredByHair": 3
+      },
+      {
+        "base": {
+          "changed": 188,
+          "protectedHandPixels": [
+            51,
+            100
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 93
+        },
+        "frame": 4,
+        "lowest": 114,
+        "neckHeight": 48,
+        "test": {
+          "changed": 121,
+          "protectedHandPixels": [
+            51,
+            100
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 93
+        },
+        "leftArmColor": 54,
+        "leftCoveredByHair": 9,
+        "rightArmColor": 122,
+        "rightCoveredByHair": 3
+      }
+    ],
+    "ne": [
+      {
+        "base": {
+          "changed": 175,
+          "protectedHandPixels": [
+            47,
+            78
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 45,
+        "test": {
+          "changed": 66,
+          "protectedHandPixels": [
+            47,
+            78
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 55,
+        "leftCoveredByHair": 55,
+        "rightArmColor": 99,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 165,
+          "protectedHandPixels": [
+            67,
+            56
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 2,
+        "lowest": 111,
+        "neckHeight": 43,
+        "test": {
+          "changed": 60,
+          "protectedHandPixels": [
+            67,
+            56
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 76,
+        "leftCoveredByHair": 40,
+        "rightArmColor": 67,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 194,
+          "protectedHandPixels": [
+            82,
+            81
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 3,
+        "lowest": 114,
+        "neckHeight": 45,
+        "test": {
+          "changed": 68,
+          "protectedHandPixels": [
+            82,
+            81
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 94,
+        "leftCoveredByHair": 36,
+        "rightArmColor": 81,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 191,
+          "protectedHandPixels": [
+            57,
+            71
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 4,
+        "lowest": 113,
+        "neckHeight": 45,
+        "test": {
+          "changed": 63,
+          "protectedHandPixels": [
+            57,
+            71
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 66,
+        "leftCoveredByHair": 33,
+        "rightArmColor": 94,
+        "rightCoveredByHair": 0
+      }
+    ],
+    "sw": [
+      {
+        "base": {
+          "changed": 191,
+          "protectedHandPixels": [
+            69,
+            90
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 48,
+        "test": {
+          "changed": 137,
+          "protectedHandPixels": [
+            69,
+            90
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "leftArmColor": 66,
+        "leftCoveredByHair": 7,
+        "rightArmColor": 114,
+        "rightCoveredByHair": 2
+      },
+      {
+        "base": {
+          "changed": 203,
+          "protectedHandPixels": [
+            83,
+            109
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 2,
+        "lowest": 114,
+        "neckHeight": 49,
+        "test": {
+          "changed": 126,
+          "protectedHandPixels": [
+            83,
+            109
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 97,
+        "leftCoveredByHair": 6,
+        "rightArmColor": 135,
+        "rightCoveredByHair": 2
+      },
+      {
+        "base": {
+          "changed": 213,
+          "protectedHandPixels": [
+            103,
+            74
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "frame": 3,
+        "lowest": 115,
+        "neckHeight": 49,
+        "test": {
+          "changed": 139,
+          "protectedHandPixels": [
+            103,
+            74
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 96
+        },
+        "leftArmColor": 112,
+        "leftCoveredByHair": 7,
+        "rightArmColor": 87,
+        "rightCoveredByHair": 3
+      },
+      {
+        "base": {
+          "changed": 188,
+          "protectedHandPixels": [
+            51,
+            100
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 93
+        },
+        "frame": 4,
+        "lowest": 114,
+        "neckHeight": 48,
+        "test": {
+          "changed": 121,
+          "protectedHandPixels": [
+            51,
+            100
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 93
+        },
+        "leftArmColor": 54,
+        "leftCoveredByHair": 9,
+        "rightArmColor": 122,
+        "rightCoveredByHair": 3
+      }
+    ],
+    "nw": [
+      {
+        "base": {
+          "changed": 175,
+          "protectedHandPixels": [
+            47,
+            78
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 1,
+        "lowest": 114,
+        "neckHeight": 45,
+        "test": {
+          "changed": 66,
+          "protectedHandPixels": [
+            47,
+            78
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 55,
+        "leftCoveredByHair": 55,
+        "rightArmColor": 99,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 165,
+          "protectedHandPixels": [
+            67,
+            56
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 2,
+        "lowest": 111,
+        "neckHeight": 43,
+        "test": {
+          "changed": 60,
+          "protectedHandPixels": [
+            67,
+            56
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 76,
+        "leftCoveredByHair": 40,
+        "rightArmColor": 67,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 194,
+          "protectedHandPixels": [
+            82,
+            81
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 3,
+        "lowest": 114,
+        "neckHeight": 45,
+        "test": {
+          "changed": 68,
+          "protectedHandPixels": [
+            82,
+            81
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 94,
+        "leftCoveredByHair": 36,
+        "rightArmColor": 81,
+        "rightCoveredByHair": 0
+      },
+      {
+        "base": {
+          "changed": 191,
+          "protectedHandPixels": [
+            57,
+            71
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "frame": 4,
+        "lowest": 113,
+        "neckHeight": 45,
+        "test": {
+          "changed": 63,
+          "protectedHandPixels": [
+            57,
+            71
+          ],
+          "handDiff": 0,
+          "kneeAndBelowDiff": 0,
+          "headDiff": 0,
+          "protectedFromY": 94
+        },
+        "leftArmColor": 66,
+        "leftCoveredByHair": 33,
+        "rightArmColor": 94,
+        "rightCoveredByHair": 0
+      }
+    ]
+  },
+  "pxo": {
+    "base-se": {
+      "sha256": "adc6a6bfe6e033073d1c24ae4541a64dd7f1b50ee7cce801ed62a96e4addc5a8",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-se": {
+      "sha256": "671d069a2826485406eb3b22c6a619f5e55b7dbb26588b3427a7b30af34adfd1",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-ne": {
+      "sha256": "430082c4959c18934e12742ad11be5e9382f391a975a82d4a14ae2e37be09e4f",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-ne": {
+      "sha256": "d4b57e4909363f44e3d54dbd06f383d554a2f36c090fdaf5bf10ee5255b0d81d",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-sw": {
+      "sha256": "cfb37573cfead038f76715cab7219fc04cd136c39c8a21621e64867a07ebacd7",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-sw": {
+      "sha256": "5b9622ef08d58275d89bf72e8cd17cd278c814949f808d5357c628851baec931",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "base-nw": {
+      "sha256": "481b61931f076d4486e37ef6621773c9dffaa376c89c022bda52008474296c20",
+      "layers": [
+        "베이스",
+        "참고 96px · 숨김"
+      ],
+      "fps": 6,
+      "frames": 4
+    },
+    "test-nw": {
+      "sha256": "abb7001c7339f56e007d24418cb7461f2d90c57aa21f09172b1d75c941123a59",
+      "layers": [
+        "베이스",
+        "뒤쪽",
+        "먼 팔다리 옷",
+        "몸통 옷",
+        "가까운 다리 옷",
+        "가까운 팔 옷·장비",
+        "머리",
+        "앞쪽 가림"
+      ],
+      "fps": 6,
+      "frames": 4
+    }
+  },
+  "checks": [
+    "original SHA-256",
+    "manual NE lock",
+    "Pixelorama RGBA cels / locked base / hidden reference",
+    "1-component silhouettes",
+    "palette and binary alpha",
+    "contact rows and anchors",
+    "integer head and hair shifts",
+    "mirrored layers",
+    "lossless PNG sheets and decoded GIF frames"
+  ]
+}

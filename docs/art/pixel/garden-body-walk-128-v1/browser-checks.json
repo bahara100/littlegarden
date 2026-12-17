@@ -1,0 +1,23 @@
+[
+  {
+    "width": 1440,
+    "height": 940,
+    "count": 96,
+    "autoplay": 4,
+    "pixelComparison": true
+  },
+  {
+    "width": 330,
+    "height": 800,
+    "count": 96,
+    "autoplay": 4,
+    "pixelComparison": true
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "count": 96,
+    "autoplay": 4,
+    "pixelComparison": true
+  }
+]
