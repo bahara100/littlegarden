@@ -40,6 +40,8 @@ const DOUBLE_TAP_MS = 400;
 export const FIT = { w: 2 * GARDEN + 3, h: GARDEN * 1.5 } as const;
 /** Logical pixels per ground unit. The camera scales this to the viewport, nearest-neighbour. */
 const U = 18;
+/** Props whose picture changes while they stand still (water frames, swing and seesaw motion); placed every frame. */
+const ANIMATED: ReadonlySet<ItemKind> = new Set<ItemKind>(['swing', 'seesaw', 'fountain', 'drinkingFountain']);
 const PROP_WIDTH = { bench: 5.4 * EQUIPMENT_SCALE.bench, swing: 6.1 * EQUIPMENT_SCALE.swing, tree: 3.9, flower: 3, fence: 3, path: 1, pond: 5 };
 /**
  * Original four-part swing art plus the near rope extracted into a foreground pass.
@@ -455,6 +457,8 @@ class GardenScene extends Phaser.Scene {
     }
     for (const id of this.swingMotion.keys()) if (!live.has(id)) this.swingMotion.delete(id);
   }
+  /** What each standing prop was last placed with (syncProps). */
+  private placed = new Map<string, string>();
   private syncProps(items: PlacedItem[]) {
     const editing = this.g.editor.active, live = new Set<string>();
     for (const item of items) {
@@ -462,15 +466,22 @@ class GardenScene extends Phaser.Scene {
       live.add(item.id);
       let image = this.props.get(item.id);
       if (!image) { image = this.add.image(0, 0, 'prop0').setOrigin(.5, 1).setInteractive({ pixelPerfect: true }); image.setData('id', item.id); this.props.set(item.id, image); }
-      if (item.kind === 'swing') this.placeSwing(image, item); else this.placeProp(image, item);
+      // Props that do not animate are only placed again when they moved or their draw rank changed.
+      const placed = `${item.kind}|${item.x}|${item.z}|${item.turn}|${item.w ?? ''}|${item.d ?? ''}|${this.rank(item.id)}`;
+      if (ANIMATED.has(item.kind) || this.placed.get(item.id) !== placed) {
+        if (item.kind === 'swing') this.placeSwing(image, item); else this.placeProp(image, item);
+        this.placed.set(item.id, placed);
+      }
       // Outside the editor only seats (and fountains, to watch) are clickable, so trees and fences never swallow floor clicks.
       image.input!.enabled = editing || ['bench', 'swing', 'seesaw', 'picnicTable', 'fountain'].includes(item.kind);
     }
-    for (const [id, image] of this.props) if (!live.has(id)) { image.destroy(); this.props.delete(id); }
+    for (const [id, image] of this.props) if (!live.has(id)) { image.destroy(); this.props.delete(id); this.placed.delete(id); }
     for (const [id, view] of this.swingViews) if (!live.has(id)) { for (const o of Object.values(view)) o.destroy(); this.swingViews.delete(id); }
     for (const [id, top] of this.picnicTops) if (!live.has(id)) { top.destroy(); this.picnicTops.delete(id); }
-    for (const [id, front] of this.picnicFronts) if (!items.some(i=>i.id===id&&i.kind==='picnicTable')) { front.destroy(); this.picnicFronts.delete(id); }
-    for (const [id, front] of this.benchFronts) if (!items.some(i => i.id === id && i.kind === 'bench')) { front.destroy(); this.benchFronts.delete(id); }
+    // One pass over the items, not one per front layer.
+    const kindOf = new Map(items.map(i => [i.id, i.kind]));
+    for (const [id, front] of this.picnicFronts) if (kindOf.get(id) !== 'picnicTable') { front.destroy(); this.picnicFronts.delete(id); }
+    for (const [id, front] of this.benchFronts) if (kindOf.get(id) !== 'bench') { front.destroy(); this.benchFronts.delete(id); }
     const pending = this.g.editor.pending;
     this.ghost.setVisible(!!pending && !onFloor(pending.kind));
     if (pending && !onFloor(pending.kind)) this.placeProp(this.ghost, pending);

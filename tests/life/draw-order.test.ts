@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { boxAround, drawRanks, sceneOrder, walkerDepth } from '../../apps/client/src/drawOrder.js';
-import { DEFAULT_LAYOUT, footprint, type PlacedItem, type ItemKind } from '../../apps/client/src/layout.js';
+import { behind, boxAround, drawRanks, FOOT, sceneOrder, walkerDepth, type GroundBox } from '../../apps/client/src/drawOrder.js';
+import { DEFAULT_LAYOUT, footprint, onFloor, type PlacedItem, type ItemKind } from '../../apps/client/src/layout.js';
 import { PARK_INITIAL_LAYOUT } from '../../apps/client/src/parkLayout.js';
 
 test('fences behind a corner tree are drawn before it, even when their centre sum is larger', () => {
@@ -66,4 +66,63 @@ test('a friend walking to a reserved seat is not yet drawn with the seat; one si
   assert.equal(sim.riding(momo), false, 'still on the way: drawn by her own feet');
   for (let t = 0; t < 40 && !(momo.phase === 'boarding' && momo.progress > 0); t += .05) sim.update(.05);
   assert.equal(sim.riding(momo), true);
+});
+
+/** The ordering before props were cached per layout: every pair every frame, a linear scan for the next box. */
+function referenceRanks(boxes: readonly GroundBox[], before: readonly [number, number][] = []): number[] {
+  const centre = (b: GroundBox) => (b.x0 + b.x1 + b.z0 + b.z1) / 2;
+  const n = boxes.length, next: number[][] = boxes.map(() => []), waiting = new Array<number>(n).fill(0);
+  const forced = new Set(before.map(([a, b]) => `${a},${b}`));
+  const hardPredecessors: number[][] = boxes.map(() => []);
+  for (const [a, b] of before) hardPredecessors[b].push(a);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.x0 - a.z1 > b.x1 - b.z0 + 3 || b.x0 - b.z1 > a.x1 - a.z0 + 3) continue;
+    const aFirst = forced.has(`${i},${j}`) || (!forced.has(`${j},${i}`) && behind(a, b));
+    if (aFirst) { next[i].push(j); waiting[j]++; } else { next[j].push(i); waiting[i]++; }
+  }
+  const ranks = new Array<number>(n).fill(-1), depth = boxes.map(centre);
+  for (let rank = 0; rank < n; rank++) {
+    let pick = -1;
+    for (let i = 0; i < n; i++) if (ranks[i] < 0 && waiting[i] === 0 && (pick < 0 || depth[i] < depth[pick])) pick = i;
+    if (pick < 0) for (let i = 0; i < n; i++) if (ranks[i] < 0 && hardPredecessors[i].every(j => ranks[j] >= 0) && (pick < 0 || depth[i] < depth[pick])) pick = i;
+    if (pick < 0) pick = ranks.findIndex(r => r < 0);
+    ranks[pick] = rank;
+    for (const j of next[pick]) waiting[j]--;
+  }
+  return ranks;
+}
+function referenceSceneOrder(items: readonly PlacedItem[], walkers: readonly { id: string; x: number; z: number }[]) {
+  const ids: string[] = [], boxes: GroundBox[] = [];
+  const raised = items.filter(item => !onFloor(item.kind) || item.kind === 'pond' || item.kind === 'stream');
+  for (const item of raised) { const f = footprint(item); ids.push(item.id); boxes.push(boxAround(f, f.w, f.d)); }
+  for (const w of walkers) { ids.push(w.id); boxes.push(boxAround(w, FOOT)); }
+  const before: [number, number][] = [];
+  raised.forEach((a, i) => { if (a.kind !== 'pond' && a.kind !== 'stream') return;
+    raised.forEach((b, j) => { if (b.kind !== 'bridge') return; const p = boxes[i], q = boxes[j];
+      if (p.x0 < q.x1 && p.x1 > q.x0 && p.z0 < q.z1 && p.z1 > q.z0) before.push([i, j]);
+    });
+  });
+  const ranks = referenceRanks(boxes, before);
+  return new Map(ids.map((id, i) => [id, ranks[i]]));
+}
+test('props kept per layout give exactly the ranks of sorting everything every frame', () => {
+  let seed = 7;
+  const random = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
+  const kinds: ItemKind[] = ['tree', 'fence', 'bench', 'swing', 'seesaw', 'picnicTable', 'drinkingFountain', 'fountain', 'pond', 'stream', 'bridge', 'flower', 'path'];
+  const layouts = [DEFAULT_LAYOUT.items, PARK_INITIAL_LAYOUT.items, [...PARK_INITIAL_LAYOUT.items].reverse()];
+  for (let s = 0; s < 12; s++) layouts.push(Array.from({ length: 20 + s * 25 }, (_, i) => ({
+    id: `p${i}`, kind: kinds[Math.floor(random() * kinds.length)], turn: Math.floor(random() * 4),
+    x: Math.round((random() * 22 - 11) * 2) / 2, z: Math.round((random() * 22 - 11) * 2) / 2 })));
+  for (const items of layouts) for (let frame = 0; frame < 4; frame++) {
+    // Several frames on one layout: the kept props must not carry the previous frame's walkers.
+    const walkers = Array.from({ length: 1 + frame * 3 }, (_, i) => ({ id: `avatar:${i}`, x: random() * 22 - 11, z: random() * 22 - 11 }));
+    assert.deepEqual(sceneOrder(items, walkers), referenceSceneOrder(items, walkers));
+  }
+});
+test('a moved prop is ordered again', () => {
+  const tree: PlacedItem = { id: 'tree', kind: 'tree', x: .5, z: .5, turn: 0 }, walker = { id: 'w', x: .5, z: 1.5 };
+  assert.ok(sceneOrder([tree], [walker]).get('tree')! < sceneOrder([tree], [walker]).get('w')!);
+  const moved = { ...tree, z: 2.5 };
+  assert.ok(sceneOrder([moved], [walker]).get('w')! < sceneOrder([moved], [walker]).get('tree')!);
 });
