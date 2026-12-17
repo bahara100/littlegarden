@@ -1,0 +1,266 @@
+{
+ "idle-se": {
+  "source": "garden-body-base-v2/base-idle-se.png",
+  "frames": [
+   {
+    "neckRow": 51,
+    "neckX": 50.5,
+    "headWidth": [
+     49,
+     42
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     4,
+     3
+    ]
+   }
+  ]
+ },
+ "idle-ne": {
+  "source": "garden-friends-base-walk-v2/base-idle-ne.png",
+  "frames": [
+   {
+    "neckRow": 49,
+    "neckX": 49.5,
+    "headWidth": [
+     46,
+     39
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     3,
+     5
+    ]
+   }
+  ]
+ },
+ "walk-se": {
+  "source": "garden-body-walk-se-v20/walk.png",
+  "frames": [
+   {
+    "neckRow": 49,
+    "neckX": 50.5,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     2,
+     3
+    ]
+   },
+   {
+    "neckRow": 47,
+    "neckX": 52.0,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     45,
+     38
+    ],
+    "lightHeadEdge": [
+     1,
+     2
+    ]
+   },
+   {
+    "neckRow": 49,
+    "neckX": 49.5,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     0,
+     1
+    ]
+   },
+   {
+    "neckRow": 48,
+    "neckX": 51.5,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     45,
+     38
+    ],
+    "lightHeadEdge": [
+     1,
+     2
+    ]
+   }
+  ]
+ },
+ "walk-ne": {
+  "source": "garden-body-walk-ne-v8/walk.png",
+  "frames": [
+   {
+    "neckRow": 44,
+    "neckX": 49.5,
+    "headWidth": [
+     46,
+     39
+    ],
+    "headHeight": [
+     42,
+     36
+    ],
+    "lightHeadEdge": [
+     1,
+     1
+    ]
+   },
+   {
+    "neckRow": 43,
+    "neckX": 48.0,
+    "headWidth": [
+     46,
+     40
+    ],
+    "headHeight": [
+     42,
+     36
+    ],
+    "lightHeadEdge": [
+     2,
+     2
+    ]
+   },
+   {
+    "neckRow": 45,
+    "neckX": 49.5,
+    "headWidth": [
+     46,
+     39
+    ],
+    "headHeight": [
+     43,
+     37
+    ],
+    "lightHeadEdge": [
+     0,
+     0
+    ]
+   },
+   {
+    "neckRow": 44,
+    "neckX": 49.5,
+    "headWidth": [
+     46,
+     39
+    ],
+    "headHeight": [
+     43,
+     37
+    ],
+    "lightHeadEdge": [
+     0,
+     2
+    ]
+   }
+  ]
+ },
+ "sit-se": {
+  "source": "garden-body-sit-friends-v1/sit-se.png",
+  "frames": [
+   {
+    "neckRow": 51,
+    "neckX": 50.5,
+    "headWidth": [
+     49,
+     42
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     4,
+     3
+    ]
+   }
+  ]
+ },
+ "sit-ne": {
+  "source": "garden-body-sit-ne-v1/sit-ne.png",
+  "frames": [
+   {
+    "neckRow": 51,
+    "neckX": 47.5,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     46,
+     39
+    ],
+    "lightHeadEdge": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "fishing-se": {
+  "source": "garden-body-fishing-v3/pose-se.png",
+  "frames": [
+   {
+    "neckRow": 67,
+    "neckX": 66.5,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     45,
+     38
+    ],
+    "lightHeadEdge": [
+     39,
+     33
+    ]
+   }
+  ]
+ },
+ "fishing-ne": {
+  "source": "garden-body-fishing-v3/pose-ne.png",
+  "frames": [
+   {
+    "neckRow": 67,
+    "neckX": 66.0,
+    "headWidth": [
+     48,
+     41
+    ],
+    "headHeight": [
+     45,
+     38
+    ],
+    "lightHeadEdge": [
+     35,
+     29
+    ]
+   }
+  ]
+ }
+}

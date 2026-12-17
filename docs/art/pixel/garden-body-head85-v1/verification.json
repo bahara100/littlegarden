@@ -1,0 +1,155 @@
+{
+ "idle-se": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    49,
+    42
+   ]
+  ]
+ },
+ "idle-ne": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    46,
+    39
+   ]
+  ]
+ },
+ "walk-se": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    48,
+    41
+   ],
+   [
+    48,
+    41
+   ],
+   [
+    48,
+    41
+   ],
+   [
+    48,
+    41
+   ]
+  ]
+ },
+ "walk-ne": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    46,
+    39
+   ],
+   [
+    46,
+    40
+   ],
+   [
+    46,
+    39
+   ],
+   [
+    46,
+    39
+   ]
+  ]
+ },
+ "sit-se": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    49,
+    42
+   ]
+  ]
+ },
+ "sit-ne": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    48,
+    41
+   ]
+  ]
+ },
+ "fishing-se": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    48,
+    41
+   ]
+  ]
+ },
+ "fishing-ne": {
+  "layerNames": true,
+  "frames": true,
+  "celsEqualLayers": true,
+  "layersAddUp": true,
+  "belowNeckUnchanged": true,
+  "headColoursFromBase": true,
+  "alpha01": true,
+  "mirror": true,
+  "headWidth": [
+   [
+    48,
+    41
+   ]
+  ]
+ },
+ "approvedBasesUnchanged": true
+}

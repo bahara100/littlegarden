@@ -1,0 +1,10 @@
+{
+ "garden-body-base-v2/base-idle-se.png": "e26fe1c74c6222332115c1369e0e7d98a63ebd544e27787a5ab0f30c8cf4f14d",
+ "garden-friends-base-walk-v2/base-idle-ne.png": "32bd5c3c8176c9f59e2cd1a5f5b5c4625c039623498f8452123a3358e86bce9f",
+ "garden-body-walk-se-v20/walk.png": "d8372372c0cdefca55e41fba204a0c8e9ab4808a2e6265a46877abd7e0de12fe",
+ "garden-body-walk-ne-v8/walk.png": "06ff9beb071485c5a187fa0cbb5678f67e709c69ae24ac62476133069edc7bcd",
+ "garden-body-sit-friends-v1/sit-se.png": "8072fb8780a937bedfb48bd7e8a7be67f8af15fbc0017c808775dabc930b7ef3",
+ "garden-body-sit-ne-v1/sit-ne.png": "ad1e11a899176bbc8438de9e7efa366b214ceefc10491873edd56650ca4e4c6d",
+ "garden-body-fishing-v3/pose-se.png": "1efe47b832e983f0a077830e9a3732bd3b2c40c58780d3fb39306579daac25e7",
+ "garden-body-fishing-v3/pose-ne.png": "e7498560017ff6c5f6e0ee623ae997239323d1d6716bfcabaf3edcd42548ae0c"
+}
