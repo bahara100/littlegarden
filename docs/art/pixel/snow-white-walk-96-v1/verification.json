@@ -1,0 +1,264 @@
+{
+ "ok": true,
+ "checks": {
+  "walk-se.pxoLayers": {
+   "ok": true
+  },
+  "walk-se.pxoReferenceHidden": {
+   "ok": true
+  },
+  "walk-se-1.pxoCels": {
+   "ok": true
+  },
+  "walk-se-1.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-sw-1.mirror": {
+   "ok": true
+  },
+  "walk-se-1.alpha": {
+   "ok": true
+  },
+  "walk-se-1.colours": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "walk-se-1.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 23,
+    "hairEdgeTidied": 19
+   }
+  },
+  "walk-se-1.lowestRow": {
+   "ok": true,
+   "info": 114
+  },
+  "walk-se-2.pxoCels": {
+   "ok": true
+  },
+  "walk-se-2.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-sw-2.mirror": {
+   "ok": true
+  },
+  "walk-se-2.alpha": {
+   "ok": true
+  },
+  "walk-se-2.colours": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "walk-se-2.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 23,
+    "hairEdgeTidied": 19
+   }
+  },
+  "walk-se-2.lowestRow": {
+   "ok": true,
+   "info": 113
+  },
+  "walk-se-3.pxoCels": {
+   "ok": true
+  },
+  "walk-se-3.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-sw-3.mirror": {
+   "ok": true
+  },
+  "walk-se-3.alpha": {
+   "ok": true
+  },
+  "walk-se-3.colours": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "walk-se-3.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 23,
+    "hairEdgeTidied": 22
+   }
+  },
+  "walk-se-3.lowestRow": {
+   "ok": true,
+   "info": 114
+  },
+  "walk-se-4.pxoCels": {
+   "ok": true
+  },
+  "walk-se-4.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-sw-4.mirror": {
+   "ok": true
+  },
+  "walk-se-4.alpha": {
+   "ok": true
+  },
+  "walk-se-4.colours": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "walk-se-4.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 23,
+    "hairEdgeTidied": 19
+   }
+  },
+  "walk-se-4.lowestRow": {
+   "ok": true,
+   "info": 114
+  },
+  "walk-ne.pxoLayers": {
+   "ok": true
+  },
+  "walk-ne.pxoReferenceHidden": {
+   "ok": true
+  },
+  "walk-ne-1.pxoCels": {
+   "ok": true
+  },
+  "walk-ne-1.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-nw-1.mirror": {
+   "ok": true
+  },
+  "walk-ne-1.alpha": {
+   "ok": true
+  },
+  "walk-ne-1.colours": {
+   "ok": true,
+   "info": {
+    "used": 44,
+    "outside": []
+   }
+  },
+  "walk-ne-1.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 30,
+    "hairEdgeTidied": 15
+   }
+  },
+  "walk-ne-1.lowestRow": {
+   "ok": true,
+   "info": 113
+  },
+  "walk-ne-2.pxoCels": {
+   "ok": true
+  },
+  "walk-ne-2.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-nw-2.mirror": {
+   "ok": true
+  },
+  "walk-ne-2.alpha": {
+   "ok": true
+  },
+  "walk-ne-2.colours": {
+   "ok": true,
+   "info": {
+    "used": 45,
+    "outside": []
+   }
+  },
+  "walk-ne-2.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 30,
+    "hairEdgeTidied": 14
+   }
+  },
+  "walk-ne-2.lowestRow": {
+   "ok": true,
+   "info": 112
+  },
+  "walk-ne-3.pxoCels": {
+   "ok": true
+  },
+  "walk-ne-3.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-nw-3.mirror": {
+   "ok": true
+  },
+  "walk-ne-3.alpha": {
+   "ok": true
+  },
+  "walk-ne-3.colours": {
+   "ok": true,
+   "info": {
+    "used": 45,
+    "outside": []
+   }
+  },
+  "walk-ne-3.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 30,
+    "hairEdgeTidied": 14
+   }
+  },
+  "walk-ne-3.lowestRow": {
+   "ok": true,
+   "info": 111
+  },
+  "walk-ne-4.pxoCels": {
+   "ok": true
+  },
+  "walk-ne-4.layersMakeFrame": {
+   "ok": true
+  },
+  "walk-nw-4.mirror": {
+   "ok": true
+  },
+  "walk-ne-4.alpha": {
+   "ok": true
+  },
+  "walk-ne-4.colours": {
+   "ok": true,
+   "info": {
+    "used": 43,
+    "outside": []
+   }
+  },
+  "walk-ne-4.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 30,
+    "hairEdgeTidied": 15
+   }
+  },
+  "walk-ne-4.lowestRow": {
+   "ok": true,
+   "info": 113
+  },
+  "protectedUnchanged": {
+   "ok": true,
+   "info": {
+    "files": 143,
+    "changed": []
+   }
+  }
+ }
+}

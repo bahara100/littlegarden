@@ -1,0 +1,84 @@
+{
+ "ok": true,
+ "checks": {
+  "sit-se.pxoLayers": {
+   "ok": true
+  },
+  "sit-se.pxoReferenceHidden": {
+   "ok": true
+  },
+  "sit-se.pxoCels": {
+   "ok": true
+  },
+  "sit-se.layersMakeFrame": {
+   "ok": true
+  },
+  "sit-sw.mirror": {
+   "ok": true
+  },
+  "sit-se.alpha": {
+   "ok": true
+  },
+  "sit-se.colours": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "sit-se.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 23,
+    "hairEdgeTidied": 40
+   }
+  },
+  "sit-se.lowestRow": {
+   "ok": true,
+   "info": 113
+  },
+  "sit-ne.pxoLayers": {
+   "ok": true
+  },
+  "sit-ne.pxoReferenceHidden": {
+   "ok": true
+  },
+  "sit-ne.pxoCels": {
+   "ok": true
+  },
+  "sit-ne.layersMakeFrame": {
+   "ok": true
+  },
+  "sit-nw.mirror": {
+   "ok": true
+  },
+  "sit-ne.alpha": {
+   "ok": true
+  },
+  "sit-ne.colours": {
+   "ok": true,
+   "info": {
+    "used": 44,
+    "outside": []
+   }
+  },
+  "sit-ne.headKept": {
+   "ok": true,
+   "info": {
+    "closedOutline": 32,
+    "hairEdgeTidied": 25
+   }
+  },
+  "sit-ne.lowestRow": {
+   "ok": true,
+   "info": 110
+  },
+  "protectedUnchanged": {
+   "ok": true,
+   "info": {
+    "files": 143,
+    "changed": []
+   }
+  }
+ }
+}

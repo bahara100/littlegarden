@@ -1,0 +1,122 @@
+{
+ "ok": true,
+ "checks": {
+  "se.pxoLayerNames": {
+   "ok": true,
+   "info": [
+    "96px 정지 베이스 (숨김·참고)",
+    "몸",
+    "머리"
+   ]
+  },
+  "se.pxoReferenceHidden": {
+   "ok": true
+  },
+  "se.pxoReference": {
+   "ok": true
+  },
+  "se.pxoBody": {
+   "ok": true
+  },
+  "se.pxoHead": {
+   "ok": true
+  },
+  "se.layersMakeIdle": {
+   "ok": true
+  },
+  "se.layersDisjoint": {
+   "ok": true
+  },
+  "sw.mirror": {
+   "ok": true
+  },
+  "se.alpha": {
+   "ok": true
+  },
+  "se.palette": {
+   "ok": true,
+   "info": {
+    "used": 46,
+    "outside": []
+   }
+  },
+  "se.lowestRow114": {
+   "ok": true,
+   "info": 114
+  },
+  "se.headAboveNeckKept": {
+   "ok": true,
+   "info": {
+    "changedOutline": 23
+   }
+  },
+  "se.hangingHairEdgeOnly": {
+   "ok": true,
+   "info": {
+    "recoloured": 13
+   }
+  },
+  "ne.pxoLayerNames": {
+   "ok": true,
+   "info": [
+    "96px 정지 베이스 (숨김·참고)",
+    "몸",
+    "머리"
+   ]
+  },
+  "ne.pxoReferenceHidden": {
+   "ok": true
+  },
+  "ne.pxoReference": {
+   "ok": true
+  },
+  "ne.pxoBody": {
+   "ok": true
+  },
+  "ne.pxoHead": {
+   "ok": true
+  },
+  "ne.layersMakeIdle": {
+   "ok": true
+  },
+  "ne.layersDisjoint": {
+   "ok": true
+  },
+  "nw.mirror": {
+   "ok": true
+  },
+  "ne.alpha": {
+   "ok": true
+  },
+  "ne.palette": {
+   "ok": true,
+   "info": {
+    "used": 45,
+    "outside": []
+   }
+  },
+  "ne.lowestRow114": {
+   "ok": true,
+   "info": 114
+  },
+  "ne.headAboveNeckKept": {
+   "ok": true,
+   "info": {
+    "changedOutline": 27
+   }
+  },
+  "ne.hangingHairEdgeOnly": {
+   "ok": true,
+   "info": {
+    "recoloured": 15
+   }
+  },
+  "protectedUnchanged": {
+   "ok": true,
+   "info": {
+    "files": 21,
+    "changed": []
+   }
+  }
+ }
+}
