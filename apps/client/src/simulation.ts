@@ -53,6 +53,42 @@ function anchor(p: Point, nav: NavigationWorld) {
 }
 function world(x: number, z: number): Point { return { x: MIN + x * STEP, z: MIN + z * STEP }; }
 const key = (x: number, z: number) => z * N + x;
+/**
+ * Whether the lattice step between two neighbouring nodes is clear (clearSegment), worked out once per layout:
+ * walkable checks against every obstacle are the slow part of a search, and a layout is searched many times.
+ * Per node: bit 0 = step to x + 1, bit 1 = step to z + 1 (each step is the same both ways).
+ */
+const latticeSteps = new WeakMap<NavigationWorld, Uint8Array>();
+function latticeStep(x: number, z: number, nx: number, nz: number, nav: NavigationWorld) {
+  let steps = latticeSteps.get(nav);
+  if (!steps) {
+    steps = new Uint8Array(N * N);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const here = world(i, j);
+      if (i + 1 < N && clearSegment(here, world(i + 1, j), nav)) steps[key(i, j)] |= 1;
+      if (j + 1 < N && clearSegment(here, world(i, j + 1), nav)) steps[key(i, j)] |= 2;
+    }
+    latticeSteps.set(nav, steps);
+  }
+  return nx !== x ? !!(steps[key(Math.min(x, nx), z)] & 1) : !!(steps[key(x, Math.min(z, nz))] & 2);
+}
+/**
+ * The spot with the shortest path from `from` (the first listed on a tie), with that path. Spots are tried nearest
+ * first and the search stops once even the straight-line lower bound of the rest is longer than the best found, so
+ * a pond with many shore tiles costs a few searches instead of one per tile. Same choice as searching them all.
+ */
+export function shortestTo(from: Point, spots: readonly Point[], nav: NavigationWorld): { spot: Point; path: Point[] } | undefined {
+  // A path visits at least one lattice node per step; each end may be moved to a node up to two steps away.
+  const bound = (p: Point) => Math.max(0, (Math.abs(p.x - from.x) + Math.abs(p.z - from.z)) / STEP - 4) + 1;
+  const order = spots.map((spot, i) => ({ spot, i, min: bound(spot) })).sort((p, q) => p.min - q.min || p.i - q.i);
+  let best: { spot: Point; path: Point[]; i: number } | undefined;
+  for (const { spot, i, min } of order) {
+    if (best && min > best.path.length) break;
+    const path = findPath(from, spot, nav);
+    if (path && (!best || path.length < best.path.length || (path.length === best.path.length && i < best.i))) best = { spot, path, i };
+  }
+  return best && { spot: best.spot, path: best.path };
+}
 /** Four-neighbour A*: no diagonal corner cutting, no renderer or wall-clock dependency.
  * Steps along a tile edge cost extra, so friends walk down tile centres and turn on them, using edges only to squeeze past obstacles. */
 export function findPath(start: Point, destination: Point, nav: NavigationWorld = DEFAULT_WORLD): Point[] | null {
@@ -60,11 +96,35 @@ export function findPath(start: Point, destination: Point, nav: NavigationWorld 
   const s = anchor(start, nav), g = anchor(destination, nav);
   if (!clearSegment(start, world(s.x, s.z), nav) || !walkable(world(g.x, g.z), nav)) return null;
   const startKey = key(s.x, s.z), goalKey = key(g.x, g.z);
-  const open = [startKey], cost = new Map([[startKey, 0]]), parent = new Map<number, number>();
+  const cost = new Map([[startKey, 0]]), parent = new Map<number, number>();
   const heuristic = (k: number) => Math.abs(k % N - g.x) + Math.abs(Math.floor(k / N) - g.z);
-  while (open.length) {
-    open.sort((a, b) => (cost.get(a)! + heuristic(a)) - (cost.get(b)! + heuristic(b)));
-    const current = open.shift()!;
+  // Open list as a heap: lowest cost + heuristic first, ties to whichever joined the list first (what a stable sort
+  // of a list kept in joining order gives). `joined` marks the nodes on the list with their joining number; a heap
+  // entry whose node left the list or got cheaper since is skipped.
+  const heap: [number, number, number][] = [], joined = new Map<number, number>(); let joins = 0;
+  const before = (a: [number, number, number], b: [number, number, number]) => a[0] < b[0] || (a[0] === b[0] && a[1] < b[1]);
+  const push = (e: [number, number, number]) => {
+    let i = heap.push(e) - 1;
+    while (i > 0) { const p = (i - 1) >> 1; if (!before(heap[i], heap[p])) break; [heap[i], heap[p]] = [heap[p], heap[i]]; i = p; }
+  };
+  const pop = () => {
+    const top = heap[0], last = heap.pop()!;
+    if (heap.length) {
+      heap[0] = last; let i = 0;
+      for (;;) {
+        const l = 2 * i + 1, r = l + 1; let m = i;
+        if (l < heap.length && before(heap[l], heap[m])) m = l;
+        if (r < heap.length && before(heap[r], heap[m])) m = r;
+        if (m === i) break; [heap[i], heap[m]] = [heap[m], heap[i]]; i = m;
+      }
+    }
+    return top;
+  };
+  joined.set(startKey, joins); push([heuristic(startKey), joins++, startKey]);
+  while (heap.length) {
+    const [f, seq, current] = pop();
+    if (joined.get(current) !== seq || f !== cost.get(current)! + heuristic(current)) continue;
+    joined.delete(current);
     if (current === goalKey) {
       const path = [current]; let cursor = current;
       while (parent.has(cursor)) { cursor = parent.get(cursor)!; path.push(cursor); }
@@ -77,11 +137,13 @@ export function findPath(start: Point, destination: Point, nav: NavigationWorld 
     const x = current % N, z = Math.floor(current / N);
     for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx, nz = z + dz;
-      if (nx < 0 || nz < 0 || nx >= N || nz >= N || !clearSegment(world(x, z), world(nx, nz), nav)) continue;
+      if (nx < 0 || nz < 0 || nx >= N || nz >= N || !latticeStep(x, z, nx, nz, nav)) continue;
       const onEdge = dx ? z % 2 === 0 : x % 2 === 0;
       const next = key(nx, nz), candidate = cost.get(current)! + 1 + (onEdge ? OFF_CENTRE : 0);
       if (candidate >= (cost.get(next) ?? Infinity)) continue;
-      cost.set(next, candidate); parent.set(next, current); if (!open.includes(next)) open.push(next);
+      cost.set(next, candidate); parent.set(next, current);
+      if (!joined.has(next)) joined.set(next, joins++);
+      push([candidate + heuristic(next), joined.get(next)!, next]);
     }
   }
   return null;
@@ -165,17 +227,48 @@ export class LifeSimulation {
     const nav = worldFrom(items);
     if (!walkable(HUB, nav) || nav.seats.some(s => !findPath(HUB, s.approach, nav))) throw new Error('Inaccessible playground layout');
     this.layout = items.map(i => ({ ...i })); this.world = nav; this.reservations.clear(); this.seesaws.clear();
-    const occupied: Point[] = [];
-    for (const a of this.avatars.values()) {
-      const candidates: Point[] = [];
-      for (let x = 1; x < N; x += 2) for (let z = 1; z < N; z += 2) candidates.push(world(x, z));
-      candidates.sort((p, q) => Math.hypot(p.x - HUB.x, p.z - HUB.z) - Math.hypot(q.x - HUB.x, q.z - HUB.z));
-      const safe = candidates.find(p => occupied.every(o => Math.hypot(p.x - o.x, p.z - o.z) > .8) && findPath(HUB, p, this.world));
-      Object.assign(a, safe ?? HUB); occupied.push({ x: a.x, z: a.z });
-      a.phase = 'idle'; a.path = []; a.seatId = null; a.seesaw = null; a.watchSpot = null; a.lookAt = null; a.watchKind = null; a.progress = 0; a.directed = false; a.until = this.time + 1 + occupied.length * .5;
-    }
-    // Everyone was just put back together in the middle: no greetings until they have spread out a little.
+    const spots = this.scatter(this.avatars.size);
+    [...this.avatars.values()].forEach((a, i) => {
+      Object.assign(a, spots[i]);
+      a.phase = 'idle'; a.path = []; a.seatId = null; a.seesaw = null; a.watchSpot = null; a.lookAt = null; a.watchKind = null; a.progress = 0; a.directed = false; a.until = this.time + 1 + (i + 1) * .5;
+      a.yaw = [Math.PI / 4, 3 * Math.PI / 4, -Math.PI / 4, -3 * Math.PI / 4][Math.floor(this.random() * 4) % 4];
+    });
+    // Friends who start close together (a crowded or small layout) do not greet straight away.
     this.greetFrom = this.time + REACTION.quietStart;
+  }
+  /**
+   * Starting spots for `count` friends: random free tile centres anyone can walk to from the middle, kept SCATTER.gap
+   * apart (closer only when the layout has no room: the gap shrinks step by step, and as a last resort friends start
+   * next to the middle as before). Never on a seat's approach tile, so nobody blocks a seat at the start.
+   */
+  scatter(count: number): Point[] {
+    const tiles: Point[] = [];
+    for (let x = 1; x < N; x += 2) for (let z = 1; z < N; z += 2) tiles.push(world(x, z));
+    const approach = new Set(this.world.seats.map(s => `${tileCentre(s.approach).x},${tileCentre(s.approach).z}`));
+    const free = tiles.filter(p => walkable(p, this.world) && !approach.has(`${p.x},${p.z}`));
+    // Shuffle once (Fisher–Yates with the simulation's random), then take the first that fits.
+    for (let i = free.length - 1; i > 0; i--) { const j = Math.floor(this.random() * (i + 1)) % (i + 1); [free[i], free[j]] = [free[j], free[i]]; }
+    const reachable = new Map<string, boolean>(), reaches = (p: Point) => {
+      const k = `${p.x},${p.z}`; if (!reachable.has(k)) reachable.set(k, !!findPath(HUB, p, this.world)); return reachable.get(k)!;
+    };
+    const spots: Point[] = [];
+    let near: Point[] | undefined, level = 0;
+    for (let n = 0; n < count; n++) {
+      let spot: Point | undefined;
+      // A gap that found no room stays too wide for the friends after (spots only add up), so start from the last one.
+      for (; level < SCATTER.gaps.length; level++) {
+        const gap = SCATTER.gaps[level];
+        spot = free.find(p => spots.every(o => Math.hypot(p.x - o.x, p.z - o.z) >= gap) && reaches(p));
+        if (spot) break;
+      }
+      if (!spot) {
+        // No room left: the old way, nearest to the middle.
+        near ??= tiles.slice().sort((p, q) => Math.hypot(p.x - HUB.x, p.z - HUB.z) - Math.hypot(q.x - HUB.x, q.z - HUB.z));
+        spot = near.find(p => spots.every(o => Math.hypot(p.x - o.x, p.z - o.z) > .8) && reaches(p)) ?? { ...HUB };
+      }
+      spots.push(spot);
+    }
+    return spots;
   }
   seatOf(a: Avatar) { return this.seats.find(s => s.id === a.seatId); }
   /** On the seat itself (getting on, sitting, getting off), not just walking to a reserved one: drawn with the seat. */
@@ -209,7 +302,7 @@ export class LifeSimulation {
     const sorted = [...items].sort((p, q) => Math.hypot(p.x - a.x, p.z - a.z) - Math.hypot(q.x - a.x, q.z - a.z));
     for (const item of sorted) {
       const spots = kind === 'pond' ? this.shoreSpots(item, a.id) : this.fountainSpots(item, a.id);
-      const best = spots.map(spot => ({ spot, path: findPath(a, spot, this.world) })).filter(r => r.path).sort((p, q) => p.path!.length - q.path!.length)[0];
+      const best = shortestTo(a, spots, this.world);
       if (!best) continue;
       this.free(a); a.directed = directed; a.path = best.path!; a.phase = 'walking'; a.deadline = this.time + 40;
       a.watchSpot = best.spot; a.lookAt = { x: footprint(item).x, z: footprint(item).z }; a.watchKind = kind;
@@ -466,6 +559,8 @@ export function activityLabel(a: Avatar) {
   return labels[a.phase];
 }
 /** How often friends react to each other (chances are per meeting or per choice; distances in tiles, times in s). */
+/** Starting spread: the gaps (tiles) tried in turn, widest first; the first is well past the greeting distance. */
+export const SCATTER = { gaps: [4, 3, 2, 1] } as const;
 export const REACTION = { meet: 1.3, leave: 2.2, greet: .7, cooldown: 180, quietStart: 10, duration: 3.6, sitTogether: .5, walkAlong: .3 } as const;
 /**
  * The symbol over a friend's head while waving or greeting ('' otherwise; seats add their own). A greeting starts with
