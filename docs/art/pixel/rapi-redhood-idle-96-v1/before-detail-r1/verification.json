@@ -1,0 +1,27 @@
+{
+ "se": {
+  "layerNames": true,
+  "referenceHidden": true,
+  "celsEqualLayers": true,
+  "disjoint": true,
+  "layersAddUp": true,
+  "mirror": true,
+  "alpha01": true,
+  "colours": 45,
+  "outsidePalette": [],
+  "soleRow": 114
+ },
+ "ne": {
+  "layerNames": true,
+  "referenceHidden": true,
+  "celsEqualLayers": true,
+  "disjoint": true,
+  "layersAddUp": true,
+  "mirror": true,
+  "alpha01": true,
+  "colours": 29,
+  "outsidePalette": [],
+  "soleRow": 114
+ },
+ "protectedUnchanged": true
+}
