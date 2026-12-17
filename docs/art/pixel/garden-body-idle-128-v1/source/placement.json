@@ -1,0 +1,28 @@
+{
+ "se": {
+  "size": 115,
+  "offset": [
+   4,
+   6
+  ],
+  "neckCentre96": 51.0,
+  "changedFromRaw": 28
+ },
+ "ne": {
+  "size": 98,
+  "offset": [
+   16,
+   24
+  ],
+  "neckCentre96": 49.0,
+  "head": {
+   "cut": 47,
+   "size": 115,
+   "offset": [
+    7,
+    16
+   ]
+  },
+  "changedFromRaw": 3469
+ }
+}

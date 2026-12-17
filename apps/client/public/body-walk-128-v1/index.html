@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f5f6">
+<title>128px 걷기 베이스 · R2 검수</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="review.css">
+<script src="data.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="identity">
+      <svg viewBox="0 0 40 40" width="44" height="44" aria-hidden="true" shape-rendering="crispEdges">
+        <rect width="40" height="40" rx="10" fill="#163f44"/>
+        <path d="M8 14h3v-3h6v3h2v8H8zm1 10h9v4h-2v2h-5v-2H9z" fill="#ff777d"/>
+        <path d="M21 8h2V6h6v2h3v9H21zm1 11h9v4h-2v2h-5v-2h-2z" fill="#8ec5ff"/>
+      </svg>
+      <div><p class="eyebrow">스노우화이트 걷기 V2　/　1단계 R2</p><h1>128px 걷기 베이스</h1></div>
+    </div>
+    <span class="status">승인 전</span>
+  </header>
+  <nav id="directions" aria-label="진행 방향" class="segment">
+    <button data-dir="se"><b>↘</b> 앞 오른쪽 <small>SE</small></button>
+    <button data-dir="sw"><b>↙</b> 앞 왼쪽 <small>SW</small></button>
+    <button data-dir="ne"><b>↗</b> 뒤 오른쪽 <small>NE</small></button>
+    <button data-dir="nw"><b>↖</b> 뒤 왼쪽 <small>NW</small></button>
+  </nav>
+  <div class="workspace">
+    <section class="panel preview" aria-label="동기 재생">
+      <div class="tools">
+        <div class="segment" aria-label="표시 대상" role="group">
+          <button data-mode="base">맨몸 베이스</button><button data-mode="test">시험 옷</button>
+        </div>
+        <div class="segment" aria-label="게임 배율" role="group">
+          <button data-scale="1">1배</button><button data-scale="2">2배</button>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="lane"><span>원본 <b>96px</b></span>
+          <div class="track"><canvas id="old" width="96" height="96" aria-label="96px 원래 베이스"></canvas></div>
+        </div>
+        <div class="lane"><span id="newLabel">시험 옷 <b>128px</b></span>
+          <div class="track"><canvas id="new" width="128" height="128" aria-label="128px 새 베이스"></canvas></div>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="red"></i>캐릭터 왼쪽</span><span><i class="blue"></i>오른쪽</span>
+        <label><input type="checkbox" id="uncover">긴 머리 숨기기</label>
+      </div>
+      <div class="transport">
+        <div class="actions">
+          <button id="prev" aria-label="이전 컷" title="이전 컷 (←)">‹</button>
+          <button id="play" title="재생 또는 정지 (스페이스)"><span id="symbol"></span><span id="playText"></span></button>
+          <button id="next" aria-label="다음 컷" title="다음 컷 (→)">›</button>
+        </div>
+        <span id="position"></span><span class="rate">6 FPS · 반복</span>
+      </div>
+      <div id="frames" aria-label="컷 선택" role="group"></div>
+      <p class="hint">컷을 누르면 두 그림이 함께 멈춥니다. 가로선은 첫 컷의 발바닥 기준입니다.</p>
+    </section>
+    <aside class="panel details">
+      <div class="sectionTitle"><span id="tag"></span><h2 id="phase"></h2></div>
+      <div class="measure">
+        <div><small>지지발</small><strong id="support"></strong></div>
+        <div><small>발바닥 최하단</small><strong id="lowest"></strong></div>
+        <div><small>골반 중심</small><strong id="pelvis"></strong></div>
+        <div><small>목 기준점 · 상하 이동</small><strong id="neck"></strong></div>
+      </div>
+      <h3>팔다리 위치</h3>
+      <table>
+        <thead><tr><th>캐릭터 기준</th><th>화면 쪽</th><th>깊이</th><th>손 · 발 좌표</th></tr></thead>
+        <tbody id="parts"></tbody>
+      </table>
+      <h3>가림 순서 <small>아래 → 위</small></h3>
+      <p id="order"></p>
+      <h3>판단 근거</h3>
+      <p id="reason"></p>
+      <div class="note" id="cover"></div>
+    </aside>
+  </div>
+  <section class="foot">
+    <div><strong>검수 자료</strong><p>좌표는 128px 캔버스의 왼쪽 위부터 셉니다. 반전해도 캐릭터의 좌우와 색은 유지됩니다.</p></div>
+    <div class="links">
+      <a href="comparison.png" target="_blank" rel="noopener">자세 비교 그림 ↗</a>
+      <a href="walk-128-r1.zip" download>원본 ZIP ↓</a>
+    </div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+</body>
+</html>

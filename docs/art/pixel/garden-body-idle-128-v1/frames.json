@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "status": "사용자 승인 (2026-12-17)",
+ "size": [
+  128,
+  128
+ ],
+ "frames": 1,
+ "layers": [
+  "베이스",
+  "뒤쪽",
+  "먼 팔다리 옷",
+  "몸통 옷",
+  "가까운 다리 옷",
+  "가까운 팔 옷·장비",
+  "머리",
+  "앞쪽 가림"
+ ],
+ "mirror": "SW ← SE, NW ← NE. 전신과 기준점 x를 127−x로 반전한다. 화면 좌우만 바뀌며 캐릭터 기준 좌우, 가림 순서는 그대로다.",
+ "coordinates": "왼쪽 위가 (0,0). root/tip은 그 팔다리 피부의 맨 위·맨 아래 행 가운데. 걷기 베이스 V2와 같은 배율(앞 115px, 뒤 몸 98px·뒤 머리 115px)과 같은 목 열(SE x65, NE x66), 발바닥 114행.",
+ "directions": {
+  "se": {
+   "phase": "서 있기",
+   "parts": {
+    "왼팔": {
+     "screen": "오른쪽",
+     "depth": "먼 쪽",
+     "root": [
+      75,
+      75
+     ],
+     "tip": [
+      79,
+      88
+     ]
+    },
+    "오른팔": {
+     "screen": "왼쪽",
+     "depth": "가까운 쪽",
+     "root": [
+      53,
+      75
+     ],
+     "tip": [
+      54,
+      95
+     ]
+    },
+    "왼다리": {
+     "screen": "오른쪽",
+     "depth": "먼 쪽",
+     "root": [
+      76,
+      90
+     ],
+     "tip": [
+      68,
+      103
+     ]
+    },
+    "오른다리": {
+     "screen": "왼쪽",
+     "depth": "가까운 쪽",
+     "root": [
+      62,
+      91
+     ],
+     "tip": [
+      57,
+      104
+     ]
+    }
+   },
+   "order": [
+    "왼팔",
+    "왼다리",
+    "오른다리",
+    "몸통·골반",
+    "오른팔",
+    "머리"
+   ],
+   "support": "양발",
+   "lowest": 114,
+   "soleX": [
+    56,
+    62
+   ],
+   "neck": [
+    65,
+    67
+   ],
+   "placement": {
+    "size": 115,
+    "offset": [
+     4,
+     6
+    ],
+    "neckCentre96": 51.0,
+    "changedFromRaw": 28
+   },
+   "source": "docs/art/pixel/garden-body-base-v2/base-idle-se.png"
+  },
+  "ne": {
+   "phase": "서 있기",
+   "parts": {
+    "왼팔": {
+     "screen": "왼쪽",
+     "depth": "먼 쪽",
+     "root": [
+      57,
+      81
+     ],
+     "tip": [
+      54,
+      92
+     ]
+    },
+    "오른팔": {
+     "screen": "오른쪽",
+     "depth": "가까운 쪽",
+     "root": [
+      74,
+      83
+     ],
+     "tip": [
+      78,
+      94
+     ]
+    },
+    "왼다리": {
+     "screen": "왼쪽",
+     "depth": "먼 쪽",
+     "root": [
+      59,
+      94
+     ],
+     "tip": [
+      61,
+      107
+     ]
+    },
+    "오른다리": {
+     "screen": "오른쪽",
+     "depth": "가까운 쪽",
+     "root": [
+      73,
+      94
+     ],
+     "tip": [
+      68,
+      108
+     ]
+    }
+   },
+   "order": [
+    "왼팔",
+    "왼다리",
+    "오른다리",
+    "몸통·골반",
+    "오른팔",
+    "머리"
+   ],
+   "support": "양발",
+   "lowest": 114,
+   "soleX": [
+    58,
+    71
+   ],
+   "neck": [
+    66,
+    70
+   ],
+   "placement": {
+    "size": 98,
+    "offset": [
+     16,
+     24
+    ],
+    "neckCentre96": 49.0,
+    "head": {
+     "cut": 47,
+     "size": 115,
+     "offset": [
+      7,
+      16
+     ]
+    },
+    "changedFromRaw": 3469
+   },
+   "source": "docs/art/pixel/garden-friends-base-walk-v2/base-idle-ne.png"
+  }
+ }
+}
