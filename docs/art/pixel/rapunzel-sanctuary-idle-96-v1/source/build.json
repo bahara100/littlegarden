@@ -1,0 +1,24 @@
+{
+ "bodyScale": 0.7692,
+ "headScale": 0.7692,
+ "se": {
+  "dx": 4,
+  "top": 22,
+  "sole": 114,
+  "width": 66,
+  "headWidth": 58,
+  "gapsFilled": 12,
+  "sheetHoleKept": 82,
+  "headPixelsSource": 3917
+ },
+ "ne": {
+  "dx": 3,
+  "top": 23,
+  "sole": 114,
+  "width": 63,
+  "headWidth": 58,
+  "gapsFilled": 0,
+  "sheetHoleKept": 80,
+  "headPixelsSource": 4561
+ }
+}
