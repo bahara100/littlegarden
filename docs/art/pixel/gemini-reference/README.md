@@ -5,7 +5,7 @@
 ## 첨부
 
 1. `cast-reference-se-ne.png`: 홍련 앞·뒤, 스노우화이트 앞·뒤 승인 정지 도트(4배 최근접 확대, 흰 배경).
-2. 그릴 캐릭터의 SD 그림이나 원화 (라피는 `../rapi-redhood-idle-96-v1/source/source-gemini-sd-reference.webp`).
+2. 그릴 캐릭터의 SD 그림이나 원화 (라피는 `../rapi-redhood-idle-96-v3/source/source-gemini-sd-reference.webp`).
 
 ## 문구
 
