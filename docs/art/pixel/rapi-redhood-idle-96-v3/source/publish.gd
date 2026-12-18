@@ -2,6 +2,7 @@
 # Run with the Pixelorama MCP eval_gdscript on an empty 128x128 tab, params:
 #   stage = folder written by pack.py prepare (ends with /)
 #   out   = this folder (ends with /)
+#   dirs  = optional, e.g. ["se"] to rebuild only the front (default both)
 func run(api,image:Image,project,params:Dictionary):
 	if image.get_used_rect().has_area(): return "Use an empty build tab"
 	var stage=str(params.stage)
@@ -11,7 +12,8 @@ func run(api,image:Image,project,params:Dictionary):
 	var frame_script=load("res://src/Classes/Frame.gd")
 	var names=JSON.parse_string(FileAccess.get_file_as_string(stage+"layers.json"))
 	var results={}
-	for d in ["se","ne"]:
+	var dirs=params.get("dirs",["se","ne"])
+	for d in dirs:
 		var frames=Array([],TYPE_OBJECT,"RefCounted",frame_script)
 		var work=raw.project.new_project(frames,"rapi-redhood-idle-96-"+d,Vector2(128,128),Color.TRANSPARENT)
 		raw.project.current_project=work

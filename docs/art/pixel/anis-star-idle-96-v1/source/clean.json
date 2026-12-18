@@ -1,0 +1,16 @@
+{
+ "se": {
+  "hair": 49,
+  "skin": 19,
+  "jacket": 10,
+  "olive": 2,
+  "other": 20
+ },
+ "ne": {
+  "hair": 51,
+  "skin": 16,
+  "jacket": 13,
+  "olive": 0,
+  "other": 13
+ }
+}

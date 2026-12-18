@@ -1,0 +1,16 @@
+{
+ "axis": 46.5,
+ "bandRows": [
+  76,
+  121
+ ],
+ "waistRow": 110,
+ "beltColumns": [
+  28,
+  66
+ ],
+ "moved": 1760,
+ "offCanvas": 0,
+ "bridged": 6,
+ "alphaChanged": 419
+}
