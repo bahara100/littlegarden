@@ -1,0 +1,22 @@
+{
+  "character": "네온: 비전아이",
+  "size": "96px 베이스 몸",
+  "standingVersion": "neon-vision-eye-idle-96-v1",
+  "walking": "없음(정지 그림으로 이동)",
+  "sitting": "없음(정지 그림으로 기구 이용)",
+  "frameSize": 128,
+  "mirrors": {
+    "sw": "se",
+    "nw": "ne"
+  },
+  "files": {
+    "idle-se.png": {
+      "source": "docs/art/pixel/neon-vision-eye-idle-96-v1/idle-se.png",
+      "sha256": "490343caabc63e9edd123dd873940b5afe0133356dfd38f6980e723ac420db68"
+    },
+    "idle-ne.png": {
+      "source": "docs/art/pixel/neon-vision-eye-idle-96-v1/idle-ne.png",
+      "sha256": "a01f90e3ea6d42fc5a40ddfe535976eb8caace54994fb7f852728499e1930ecc"
+    }
+  }
+}

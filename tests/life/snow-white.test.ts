@@ -19,8 +19,8 @@ test('Snow White uses the exact 96px-body standing, walking and chair sitting dr
   assert.equal(SNOW_WHITE_SIT.originY, SCARLET2_SIT.originY);
   assert.equal(SNOW_WHITE.fps, SCARLET2.fps, 'same walking speed and frame step as Scarlet2');
 });
-test('Snow White is a fourth friend with her own card and affinity', () => {
-  assert.deepEqual(FRIENDS.map(f => f.id), ['character', 'peach', 'lilac', 'snow']);
+test('Snow White is the fourth friend with her own card and affinity', () => {
+  assert.deepEqual(FRIENDS.map(f => f.id).slice(0, 4), ['character', 'peach', 'lilac', 'snow']);
   assert.equal(FRIENDS.find(f => f.id === 'snow')!.name, '스노우화이트');
   assert.ok(PROFILES.snow.subtitle && PROFILES.snow.twin === undefined);
   const sim = new LifeSimulation(() => .5);

@@ -184,7 +184,8 @@ aside { gap: 12px; }
 .garden-stats > div { gap: 3px; }
 .garden-stats strong { font-family: 'Noto Sans KR', sans-serif; font-size: 16px; font-weight: 500; color: #526d48; }
 .garden-stats span { font-size: 10px; color: #748368; }
-.friend-roster { padding: 5px; border: 1px solid #dfe3d4; border-radius: 16px; background: #ebeede; gap: 4px; }
+/* Seven friends: two rows of up to four, so names never run into each other. */
+.friend-roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 5px; border: 1px solid #dfe3d4; border-radius: 16px; background: #ebeede; gap: 4px; }
 .friend-roster button { border: 1px solid transparent; padding: 8px 3px; gap: 4px; background: transparent; border-radius: 11px; color: #64745d; }
 .friend-roster button:hover { background: #f7f8ef; }
 .friend-roster button[aria-pressed=true] { background: #fffdf7; border-color: #c9d4b9; color: #3d593a; box-shadow: 0 2px 4px #5668470a; }
@@ -193,6 +194,9 @@ aside { gap: 12px; }
 #friend-peach i { background-image: url('/sprites/garden/base-walk-v2/momo/idle-se.png') !important; }
 #friend-lilac i { background-image: url('/sprites/garden/base-walk-v2/lulu/idle-se.png') !important; }
 #friend-snow i { background-image: url('/sprites/snow-white/v2/idle-se.png') !important; background-size: 43px 43px; }
+#friend-rapi i { background-image: url('/sprites/rapi/v1/idle-se.png') !important; background-size: 43px 43px; }
+#friend-anis i { background-image: url('/sprites/anis/v1/idle-se.png') !important; background-size: 43px 43px; }
+#friend-neon i { background-image: url('/sprites/neon/v1/idle-se.png') !important; background-size: 43px 43px; }
 .friend-roster strong { font-size: 12px; font-weight: 600; white-space: nowrap; letter-spacing: -.02em; }
 .friend-roster span { font-size: 9px; color: #718165; }
 .selection-panel { min-height: 0; }
@@ -203,6 +207,9 @@ aside { gap: 12px; }
 .object-icon[data-friend] { color: transparent; background-repeat: no-repeat; background-size: 65px 65px; background-position: center top; image-rendering: pixelated; }
 .object-icon[data-friend=character] { background-image: url('/sprites/scarlet2/approved-v6/idle-se.png'); background-size: 49px 49px; }
 .object-icon[data-friend=snow] { background-image: url('/sprites/snow-white/v2/idle-se.png'); background-size: 49px 49px; }
+.object-icon[data-friend=rapi] { background-image: url('/sprites/rapi/v1/idle-se.png'); background-size: 49px 49px; }
+.object-icon[data-friend=anis] { background-image: url('/sprites/anis/v1/idle-se.png'); background-size: 49px 49px; }
+.object-icon[data-friend=neon] { background-image: url('/sprites/neon/v1/idle-se.png'); background-size: 49px 49px; }
 .object-icon[data-friend=peach] { background-image: url('/sprites/garden/base-walk-v2/momo/idle-se.png'); }
 .object-icon[data-friend=lilac] { background-image: url('/sprites/garden/base-walk-v2/lulu/idle-se.png'); }
 .selection-panel > p { min-height: 0; font-size: 11px; line-height: 1.8; }
@@ -294,7 +301,7 @@ dialog p { color: #67795b; }
   .friend-roster button { flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 6px; }
   .friend-roster span { flex-basis: 100%; }
   .friend-roster i { width: 30px; height: 28px; background-size: 47px 47px; }
-  #friend-character i, #friend-snow i { background-size: 36px 36px; }
+  #friend-character i, #friend-snow i, #friend-rapi i, #friend-anis i, #friend-neon i { background-size: 36px 36px; }
   .panel { padding: 16px; }
   .selection-panel { min-height: 0; }
   .display-panel { padding: 0 16px; align-self: start; }

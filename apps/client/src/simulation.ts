@@ -5,7 +5,7 @@ import { UNLOCKS } from './unlocks';
 import type { ActionId } from './friendActions';
 import { PROFILES, twins } from './friendProfiles';
 import { SEESAW } from './seesaw';
-export type AvatarId = 'character' | 'peach' | 'lilac' | 'snow';
+export type AvatarId = 'character' | 'peach' | 'lilac' | 'snow' | 'rapi' | 'anis' | 'neon';
 export type EquipmentId = string;
 
 export type Phase = 'idle' | 'walking' | 'boarding' | 'seated' | 'swinging' | 'leaving' | 'waving' | 'greeting' | 'happy' | 'watching';
@@ -14,7 +14,14 @@ export const FRIENDS = [
   { id: 'peach' as const, name: '모모', color: '#d7a18b', start: { x: -2.5, z: 2.5 } },
   { id: 'lilac' as const, name: '루루', color: '#b5a4cd', start: { x: 2.5, z: 2.5 } },
   { id: 'snow' as const, name: '스노우화이트', color: '#c9cbd6', start: { x: .5, z: 4.5 } },
+  { id: 'rapi' as const, name: '라피', color: '#b9524d', start: { x: -1.5, z: 4.5 } },
+  { id: 'anis' as const, name: '아니스', color: '#d9b25e', start: { x: 2.5, z: 4.5 } },
+  { id: 'neon' as const, name: '네온', color: '#7d8fc9', start: { x: -4.5, z: 5.5 } },
 ];
+/** Every friend's id, in roster order. */
+export const AVATAR_IDS: readonly AvatarId[] = FRIENDS.map(f => f.id);
+/** Zero affinity for every friend (a new save, or friends added after a save was made). */
+export const noAffinity = () => Object.fromEntries(AVATAR_IDS.map(id => [id, 0])) as Record<AvatarId, number>;
 const DEFAULT_WORLD = worldFrom(DEFAULT_LAYOUT.items);
 export const SEATS = DEFAULT_WORLD.seats;
 /** Half-tile navigation lattice: floor tiles are 1×1 with centres at k+.5, so odd indices are tile centres, even ones tile edges. */
@@ -175,7 +182,7 @@ export class LifeSimulation {
   private seesaws = new Map<string, { phase: number; tilt: number; amplitude: number }>();
   seesawTilt(id: string) { return this.seesaws.get(id)?.tilt ?? 0; }
   /** How close each friend feels to you (affinity.ts): one point for the first pat of each day, kept with the save. */
-  readonly affinity: Record<AvatarId, number> = { character: 0, peach: 0, lilac: 0, snow: 0 };
+  readonly affinity: Record<AvatarId, number> = noAffinity();
   /** The day (YYYY-MM-DD) each friend's affinity last went up. */
   readonly petted: Partial<Record<AvatarId, string>> = {};
   /** Whether the day passes (morning → afternoon → evening → night); off keeps a bright afternoon. */

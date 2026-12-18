@@ -49,7 +49,7 @@ test('boarding, sitting, leaving and cancellation return seats without teleporti
   sim.use(a.id, 'bench'); until(sim, () => a.phase === 'seated');
   assert.ok(sim.moveTo(a.id, { x: .25, z: .25 })); assert.equal(a.phase, 'seated');
   const slot = a.seatId!; sim.leave(a.id); assert.equal(sim.reservations.get(slot), a.id);
-  until(sim, () => a.phase === 'idle'); assert.equal(sim.reservations.has(slot), false);
+  until(sim, () => a.phase === 'idle'); assert.notEqual(sim.reservations.get(slot), a.id, 'her seat is released (another friend may take it)');
 });
 test('a command interrupts a reservation; manual movement finishes and autonomy resumes', () => {
   const sim = new LifeSimulation(seeded()), a = sim.avatars.get('character')!;
@@ -114,7 +114,7 @@ test('a friend often picks the free bench seat beside a sitting friend', () => {
 });
 test('a friend who steps off a bench does not sit straight back down beside the friend still on it', () => {
   const sim = new LifeSimulation(seeded()), momo = sim.avatars.get('peach')!, lulu = sim.avatars.get('lilac')!;
-  sim.avatars.get('snow')!.until = 1e9;  // Snow White stays put, so the second bench seat stays Lulu's
+  for (const id of ['snow', 'rapi', 'anis', 'neon'] as const) sim.avatars.get(id)!.until = 1e9;  // they stay put, so the second bench seat stays Lulu's
   assert.equal(sim.use('character', 'swing'), null);  // the swing is taken, so the bench is her only other seat
   assert.equal(sim.use('peach', 'bench'), null);
   for (let i = 0; i < 12; i++) {  // many rounds of the sit-together roll

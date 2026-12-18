@@ -64,6 +64,7 @@ function refresh() {
   setText('edit-mode', editing ? '꾸미기 취소' : '✿ 놀이터 꾸미기');
   setText('mode-label', editing ? '꾸미기 모드' : '생활 모드');
   setText('mode-note', editing ? '친구들은 잠시 쉬는 중' : '친구들의 하루');
+  setText('friend-count', String(FRIENDS.length));
   setText('equipment-count', String(garden.life.layout.filter(i => ['bench', 'swing', 'seesaw', 'picnicTable'].includes(i.kind)).length));
   showDay(garden.life.dayFraction(), garden.life.dayCycle);
   if (editing) { refreshEditor(); return; }
@@ -87,8 +88,8 @@ function refresh() {
     setText(`request-${equipment}`, equipment === 'picnicRug' ? `돗자리 앉기 · ${free}자리` : `${equipment === 'bench' ? '벤치' : equipment === 'seesaw' ? '시소' : equipment === 'picnicTable' ? '테이블' : '그네'} 이용 · ${free}자리`);
   }
   if (friend) {
-    // Snow White has no review page in the game yet (her drawings are reviewed in docs/art/pixel/snow-white-*-96-v1).
-    el('model-review').hidden = friend.id === 'snow';
+    // Snow White, Rapi, Anis and Neon have no review page in the game yet (their drawings are reviewed in docs/art/pixel/).
+    el('model-review').hidden = !['character', 'peach', 'lilac'].includes(friend.id);
     setText('model-review', friend.id === 'character' ? '홍련 외형·동작 살펴보기 ↗' : '모모·루루 걷기 비교하기 ↗');
     setText('selection-kind', 'CHARACTER'); setText('selection-icon', '☺'); setText('selection-title', friend.name);
     el('selection-icon').dataset.friend = friend.id;

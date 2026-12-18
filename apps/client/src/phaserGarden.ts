@@ -27,6 +27,7 @@ import { friendRearSitArt, friendRearSitTexture } from './friendSittingArt';
 import { SCARLET2 as SCARLET_SD, SCARLET2_DIRECTIONS as SCARLET_SD_DIRECTIONS, SCARLET2_SPEED as SCARLET_SD_SPEED, Scarlet2WalkCycle as ScarletWalkCycle } from './scarlet2';
 import { SCARLET2_SIT, scarlet2Sitting } from './scarlet2';
 import { SNOW_WHITE, SNOW_WHITE_SIT } from './snowWhite';
+import { STANDING_ART, isStanding } from './standingFriends';
 import { SCARLET_FISHING, isScarletFishing, fishingMarks, fishingBindingMarks } from './scarletFishing';
 import { loadPixelAtlas } from './pixelAtlas';
 import type { Selection } from './pixelGarden';
@@ -95,7 +96,7 @@ function diamond(c: CanvasRenderingContext2D, p: Point, w: number, d: number, co
 
 /** Phaser presentation with the same public surface as PixelGarden; simulation, editor and saves are shared. */
 export class PhaserGarden {
-  readonly life = new LifeSimulation(Math.random, { character: SCARLET_SD_SPEED, peach: FRIEND_SPEED, lilac: FRIEND_SPEED, snow: SCARLET_SD_SPEED });
+  readonly life = new LifeSimulation(Math.random, { character: SCARLET_SD_SPEED, peach: FRIEND_SPEED, lilac: FRIEND_SPEED, snow: SCARLET_SD_SPEED, rapi: SCARLET_SD_SPEED, anis: SCARLET_SD_SPEED, neon: SCARLET_SD_SPEED });
   readonly editor = new LayoutEditor();
   scarletModel: 'loading' | 'ready' | 'fallback' = 'loading';
   selectedAvatar: AvatarId = 'character';
@@ -209,6 +210,7 @@ class GardenScene extends Phaser.Scene {
       this.load.image(`snow-sit-${source}`, `${base}${art.sit}`);
       this.load.spritesheet(`snow-walk-${source}`, `${base}${art.walk}`, { frameWidth: SNOW_WHITE.frameSize, frameHeight: SNOW_WHITE.frameSize });
     }
+    for (const [id, art] of Object.entries(STANDING_ART)) for (const [source, path] of Object.entries(art)) this.load.image(`${id}-idle-${source}`, `${base}${path}`);
     for (const [source,path] of Object.entries(SCARLET_FISHING.sources)) this.load.image(`fishing-${source}`,`${base}${path}`);
     for (const id of FRIEND_IDS) this.load.image(friendRearSitTexture(id), `${base}${friendRearSitArt(id)}`);
     for (const id of FRIEND_IDS) for (const source of ['se', 'ne'] as const) {
@@ -239,8 +241,8 @@ class GardenScene extends Phaser.Scene {
     this.add.image(-FLOOR.ox, -FLOOR.oy, 'overlay').setOrigin(0).setDepth(9999);
     this.ghost = this.add.image(0, 0, 'prop0').setOrigin(.5, 1).setAlpha(.65).setVisible(false);
     for (const a of this.g.life.avatars.values()) {
-      const tall = a.id === 'character' || a.id === 'snow', size = U * (tall ? SCARLET_SD.worldSize : 2.8);
-      const sprite = this.add.sprite(0, 0, a.id === 'character' ? 'idle-se' : a.id === 'snow' ? 'snow-idle-se' : friendTexture(a.id as FriendId, 'idle', 'se'))
+      const tall = a.id === 'character' || a.id === 'snow' || isStanding(a.id), size = U * (tall ? SCARLET_SD.worldSize : 2.8);
+      const sprite = this.add.sprite(0, 0, a.id === 'character' ? 'idle-se' : a.id === 'snow' ? 'snow-idle-se' : isStanding(a.id) ? `${a.id}-idle-se` : friendTexture(a.id as FriendId, 'idle', 'se'))
         .setOrigin(.5, tall ? SCARLET_SD.originY : FRIEND_BODY.originY).setDisplaySize(size, size).setInteractive({ pixelPerfect: true });
       sprite.setData('id', a.id);
       this.avatars.set(a.id, { sprite });
@@ -528,13 +530,14 @@ class GardenScene extends Phaser.Scene {
     const seated = seat && ['boarding', 'seated', 'swinging', 'leaving'].includes(a.phase) ? a.progress : 0;
     // Drawn seated poses bend the legs themselves, so they only need the seat height above the ground point.
     const facing = seat && seated ? this.seatFacing(seat) : null;
-    // Scarlet2 and Snow White share the 128px canvas, the walking speed and the chair sitting rules.
-    const tall = a.id === 'character' || a.id === 'snow';
+    // Scarlet2 and Snow White share the 128px canvas, the walking speed and the chair sitting rules. Rapi, Anis and
+    // Neon share the canvas too but only have standing drawings (standingFriends.ts): lifted onto seats standing.
+    const standing = isStanding(a.id), tall = a.id === 'character' || a.id === 'snow' || standing;
     const friendSit = !tall && !!facing && this.textures.exists('friends-sit');
     // While still standing at the start of sitting down (or end of getting up) the feet stay on the ground.
-    const scarletSit = tall && scarlet2Sitting(seat?.kind, seated, a.phase);
+    const scarletSit = tall && !standing && scarlet2Sitting(seat?.kind, seated, a.phase);
     const drawnSit = friendSit || scarletSit;
-    const chairTransition = tall && !!seat && seat.kind !== 'picnicRug';
+    const chairTransition = tall && !standing && !!seat && seat.kind !== 'picnicRug';
     const standingOnSeat = (drawnSit || chairTransition) && (a.phase === 'boarding' || a.phase === 'leaving') && seated < .45;
     const lift = standingOnSeat ? 0 : !drawnSit ? seated * SEAT_LIFT.standing[seat?.kind ?? 'bench'] : seated * SEAT_LIFT.drawn[seat!.kind];
     // A rider is in front of the bench's wood and behind its separate near iron arm,
@@ -552,7 +555,8 @@ class GardenScene extends Phaser.Scene {
     view.sprite.setPosition(x, base).setDepth(z);
     if (tall) {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[facing ?? scarletDirection(a.yaw)], art = a.id === 'snow' ? 'snow-' : '';
-      if (isScarletFishing(a)) view.sprite.setTexture(`fishing-${source}`);
+      if (standing) view.sprite.setTexture(`${a.id}-idle-${source}`);
+      else if (isScarletFishing(a)) view.sprite.setTexture(`fishing-${source}`);
       else if (scarletSit) view.sprite.setTexture(`${art}sit-${source}`);
       else if (moving) view.sprite.setTexture(`${art}walk-${source}`, (a.id === 'snow' ? this.snowWalkCycle : this.walkCycle).frame);
       else view.sprite.setTexture(`${art}idle-${source}`);

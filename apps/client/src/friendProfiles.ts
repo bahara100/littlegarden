@@ -48,6 +48,22 @@ export const PROFILES: Record<AvatarId, FriendProfile> = {
     facts: [['좋아하는 것', '먹는 것']],
     pondEmote: '생선구이',
   },
+  // Rapi, Anis and Neon: no settings from the player yet, so a neutral card and the shared habits.
+  rapi: {
+    subtitle: '레드 후드 · 새로 놀러 온 친구',
+    intro: '공원에 새로 놀러 온 친구예요. 천천히 걸으며 공원 이곳저곳을 둘러봐요.',
+    facts: [],
+  },
+  anis: {
+    subtitle: '스타 · 새로 놀러 온 친구',
+    intro: '공원에 새로 놀러 온 친구예요. 천천히 걸으며 공원 이곳저곳을 둘러봐요.',
+    facts: [],
+  },
+  neon: {
+    subtitle: '비전아이 · 새로 놀러 온 친구',
+    intro: '공원에 새로 놀러 온 친구예요. 천천히 걸으며 공원 이곳저곳을 둘러봐요.',
+    facts: [],
+  },
 };
 /** Whether two friends are twins. */
 export const twins = (a: AvatarId, b: AvatarId) => PROFILES[a].twin === b;
