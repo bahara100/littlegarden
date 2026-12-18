@@ -67,7 +67,7 @@ def fix():
     info = {'axis': AXIS, 'bandRows': [BAND_TOP, BAND_BOTTOM - 1], 'waistRow': WAIST_ROW, 'beltColumns': list(BELT),
             'moved': int((move & (s[..., 3] > 0)).sum()), 'offCanvas': widen,
             'bridged': bridged, 'alphaChanged': int(((out[..., 3] > 0) != (s[..., 3] > 0)).sum())}
-    (HERE / 'jacket.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8')
+    (HERE / 'jacket.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8', newline='\n')
     print(info)
 
 if __name__ == '__main__': fix()

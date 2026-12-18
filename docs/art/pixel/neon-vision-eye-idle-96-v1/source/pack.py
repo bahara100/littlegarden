@@ -29,12 +29,12 @@ def prepare(stage):
     stage = Path(stage); stage.mkdir(parents=True, exist_ok=True)
     before = OUT / 'source' / 'protected-before.json'
     if not before.exists():
-        before.write_text(json.dumps({rel(p): digest(p) for p in PROTECT}, indent=1), encoding='utf-8')
+        before.write_text(json.dumps({rel(p): digest(p) for p in PROTECT}, indent=1), encoding='utf-8', newline='\n')
     for d in ('se', 'ne'):
         ImageOps.mirror(img(OUT / f'idle-{d}.png')).save(OUT / f"idle-{ {'se': 'sw', 'ne': 'nw'}[d] }.png")
         for i, im in enumerate([reference(d), img(OUT / f'body-{d}.png'), img(OUT / f'head-{d}.png')]):
             im.save(stage / f'{d}-{i + 1}.png')
-    (stage / 'layers.json').write_text(json.dumps(LAYERS, ensure_ascii=False), encoding='utf-8')
+    (stage / 'layers.json').write_text(json.dumps(LAYERS, ensure_ascii=False), encoding='utf-8', newline='\n')
     sheet = Image.new('RGBA', (256, 256))
     for i, d in enumerate(('se', 'sw', 'ne', 'nw')):
         sheet.alpha_composite(img(OUT / f'idle-{d}.png'), ((i % 2) * 128, (i // 2) * 128))
@@ -73,7 +73,7 @@ def check():
     changed = [p for p, h in before.items() if digest(ROOT / p) != h]
     res['protectedUnchanged'] = not changed
     if changed: errors.append('protected')
-    (OUT / 'verification.json').write_text(json.dumps(res, indent=1, ensure_ascii=False) + '\n', encoding='utf-8')
+    (OUT / 'verification.json').write_text(json.dumps(res, indent=1, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
     print('ok' if not errors else 'FAIL', errors)
 
 if __name__ == '__main__':

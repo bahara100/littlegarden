@@ -41,7 +41,7 @@ def mouth():
     Image.fromarray(idle).save(OUT / 'idle-se.png')
     info = {'pixels': [{'x': x, 'y': y, 'colour': h} for (x, y), h in MOUTH],
             'old': [{'x': x, 'y': y, 'colour': h} for (x, y), h in OLD], 'skin': SKIN, 'changed': changed}
-    (HERE / 'mouth.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8')
+    (HERE / 'mouth.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8', newline='\n')
     print(info)
 
 if __name__ == '__main__':

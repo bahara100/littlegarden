@@ -51,5 +51,5 @@ def clean(d):
 
 if __name__ == '__main__':
     res = {d: clean(d) for d in ('se', 'ne')}
-    (HERE / 'clean.json').write_text(json.dumps(res, indent=1) + '\n', encoding='utf8')
+    (HERE / 'clean.json').write_text(json.dumps(res, indent=1) + '\n', encoding='utf8', newline='\n')
     print(res)

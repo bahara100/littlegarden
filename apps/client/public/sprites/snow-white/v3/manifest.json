@@ -4,6 +4,7 @@
   "standingVersion": "96-v2",
   "sittingVersion": "96-v2",
   "walkingVersion": "96-v2",
+  "eyelight": "snow-white-eyelight-96-v1 (SE)",
   "frameSize": 128,
   "frames": 4,
   "fps": 6,
@@ -13,16 +14,16 @@
   },
   "files": {
     "idle-se.png": {
-      "source": "docs/art/pixel/snow-white-idle-96-v2/idle-se.png",
-      "sha256": "a6c2ecc5082644b8637ff32e810f6abae3410cfc4661ebf84e642b2fce80b48e"
+      "source": "docs/art/pixel/snow-white-eyelight-96-v1/idle-se.png",
+      "sha256": "8c7a2749cfa7bde9bcebef8f476a611e9054cb40d50894211af1f9b0ea43d699"
     },
     "walk-se.png": {
-      "source": "docs/art/pixel/snow-white-walk-96-v2/walk-se.png",
-      "sha256": "eeea7f40cfc7cb7ede4b01e8e1b17f5ec8e4dd992a14c12f6d471b313e82d881"
+      "source": "docs/art/pixel/snow-white-eyelight-96-v1/walk-se.png",
+      "sha256": "2b965d0ef9f345966b9e7f6efcbf13b2b9a32af1db6876b02982271b32df97e1"
     },
     "sit-se.png": {
-      "source": "docs/art/pixel/snow-white-sit-96-v2/sit-se.png",
-      "sha256": "0a9cf3e968d7faddb2af441c3e09d10ccff16dc4f5c1983e867566668f819f25"
+      "source": "docs/art/pixel/snow-white-eyelight-96-v1/sit-se.png",
+      "sha256": "ab18628c0b3e6c694e7b1bebbf6de9332734277ffbe2fe83922a8bfe36f9a676"
     },
     "idle-ne.png": {
       "source": "docs/art/pixel/snow-white-idle-96-v2/idle-ne.png",

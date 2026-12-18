@@ -45,7 +45,7 @@ def build(save=True):
         q[m, :3] = pal[idx]; out[d] = q
         if save: Image.fromarray(q).save(HERE / f'quant-{d}.png')
     if save:
-        (HERE / 'palette.json').write_text(json.dumps({'labThreshold': LAB_T, 'colours': ['%02x%02x%02x' % tuple(c) for c in pal]}, indent=1) + '\n', encoding='utf8')
+        (HERE / 'palette.json').write_text(json.dumps({'labThreshold': LAB_T, 'colours': ['%02x%02x%02x' % tuple(c) for c in pal]}, indent=1) + '\n', encoding='utf8', newline='\n')
     return pal, out
 
 if __name__ == '__main__':

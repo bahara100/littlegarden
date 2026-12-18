@@ -112,3 +112,5 @@
 | 84 | 50–54 | 94 | 49–50 |
 
 알파가 0에서 255로 바뀐 곳은 위 좌표와 SW 1번의 반전 위치뿐이다. [행별 색](../snow-white-idle-96-v2/source/recipe.json)의 `arm_fill` 항목에 기록했다. [전체 비교표](comparison-se.png) 둘째 줄에서 확인할 수 있다.
+
+**게임 앞모습 눈 반짝임(2026-12-19)**: 게임의 앞모습(SE)은 이 승인본에 왼쪽 눈 흰 점 하나를 얹은 [`snow-white-eyelight-96-v1`](../snow-white-eyelight-96-v1/README.md)이다. 이 폴더를 고친 뒤에는 그 폴더의 `eyelight.py`를 실행한 다음 게임에 복사한다.

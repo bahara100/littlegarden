@@ -44,3 +44,5 @@ SE 머리 레이어에 있던 어깨 영역도 포함한 수치다. 알파 차�
 - 이 폴더에서 `python -B source/verify.py`를 실행한다. 두 세대 원화와 게임 sprites를 합쳐 **398개**([기존 389개](source/protected.json)와 [추가 게임 파일 9개](../snow-white-walk-96-v2/source/before-se2.json))를 검사한다. 숨긴 베이스, 합성, 수정 행, 전신 반전, 최신 걷기 비교표와 GIF의 각 배율도 확인한다. [정지 승인 당시 결과](verification.json)와 [최신 걷기 검사 결과](../snow-white-walk-96-v2/verification.json)를 구분해 보관한다. 커밋 전(2026-12-19)에 JSON 파일의 줄바꿈을 저장소 규칙대로 LF로 맞췄고 `verify.py`도 LF로 쓴다. 그래서 `before-se2.json`의 앉기 `verification.json` 해시는 LF 파일 기준이다.
 
 **게임 적용(2026-12-19)**. `tools/art/sync-snow-white-runtime.py`가 이 세 폴더의 `idle-se/ne`, `walk-se/ne`, `sit-se/ne` 6장을 `sprites/snow-white/v3/`에 그대로 복사하고 `manifest.json`에 출처와 해시를 적는다. 96 V1을 담던 옛 `sprites/snow-white/v2/`는 지웠다. 정지·앉기 실루엣이 96 V1과 같아 크기, 원점, 피크닉 엉덩이 접점 SE(58,97)/NE(59,97)는 그대로다. `verify.py`는 v2 항목을 보호 목록에서 빼고, v3의 6장이 이 폴더의 원본과 바이트까지 같은지 확인한 뒤 v3를 보호 목록에 넣어 대조한다. 이 단계 기록을 앉기 README에 적으면서 `before-se2.json`의 README 해시 대조는 뺐다. 그림과 프로젝트 파일은 그대로 잠겨 있다.
+
+**게임 앞모습 눈 반짝임(2026-12-19)**: 게임의 앞모습(SE)은 이 승인본에 왼쪽 눈 흰 점 하나를 얹은 [`snow-white-eyelight-96-v1`](../snow-white-eyelight-96-v1/README.md)이다. 이 폴더를 고친 뒤에는 그 폴더의 `eyelight.py`를 실행한 다음 게임에 복사한다.

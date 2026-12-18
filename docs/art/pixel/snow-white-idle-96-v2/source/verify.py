@@ -16,12 +16,18 @@ SPRITES = ROOT / 'apps/client/public/sprites'
 MODES = ('idle', 'walk', 'sit')
 MIRROR = {'se': 'sw', 'ne': 'nw'}
 LOCK = HERE / 'protected.json'
+# Only Snow White's own game art is locked (2026-12-19). The snapshots in protected.json and
+# walk/source/before-se2.json also hold every other character's sprites, so any later change to another
+# friend (Anis and Neon's eye catchlights) stopped this check; those entries are now skipped.
+SNOW_SPRITES = 'apps/client/public/sprites/snow-white/'
+# The game's front (SE) PNGs are V2 plus a white catchlight in the left eye (user, 2026-12-19).
+EYELIGHT = ART / 'snow-white-eyelight-96-v1'
 
 def folder(m, version='96-v2'):
     return ART / f'snow-white-{m}-{version}'
 
 def inventory():
-    paths = [SPRITES] + [folder(m, v) for m in MODES for v in ('v1','96-v1')]
+    paths = [SPRITES / 'snow-white'] + [folder(m, v) for m in MODES for v in ('v1','96-v1')]
     return {f.relative_to(ROOT).as_posix(): sha256(f.read_bytes()).hexdigest()
             for path in paths for f in sorted(path.rglob('*')) if f.is_file()}
 
@@ -391,7 +397,8 @@ def playback():
     return {'fps':6, 'cycles':3, 'loop_transitions':2,'scales':[1,2],'directions':list(MIRROR)}
 
 def check():
-    protected=json.loads(LOCK.read_text(encoding='utf8'))
+    protected={k:v for k,v in json.loads(LOCK.read_text(encoding='utf8')).items()
+               if not k.startswith('apps/') or k.startswith(SNOW_SPRITES)}
     se2_lock=json.loads((folder('walk')/'source/before-se2.json').read_text(encoding='utf8'))
     # These eight outputs now depend on NE4. Check their content against the
     # corrected cel, original body hash, mirrors, panels and playback below.
@@ -405,6 +412,8 @@ def check():
         # READMEs keep recording later steps (approval, game apply); the art itself stays locked.
         if name.endswith('/README.md'):
             continue
+        if name.startswith('apps/') and not name.startswith(SNOW_SPRITES):
+            continue
         assert sha256((ROOT/name).read_bytes()).hexdigest()==digest, name
         if name.startswith('apps/'):
             assert name not in protected
@@ -416,9 +425,18 @@ def check():
         del protected[name]
     manifest=json.loads((game/'v3/manifest.json').read_text(encoding='utf8'))
     assert sorted(manifest['files'])==sorted(f'{m}-{d}.png' for m in MODES for d in MIRROR)
+    eyelight=json.loads((EYELIGHT/'eyelight.json').read_text(encoding='utf8'))
     for name,info in manifest['files'].items():
-        assert info['source']==(folder(name.split('-')[0])/name).relative_to(ROOT).as_posix(), name
+        v2=folder(name.split('-')[0])/name
+        src=EYELIGHT/name if name.endswith('-se.png') else v2
+        assert info['source']==src.relative_to(ROOT).as_posix(), name
         assert (game/'v3'/name).read_bytes()==(ROOT/info['source']).read_bytes(), name
+        if src!=v2:
+            # the eyelight copy is V2 with exactly the listed white dots
+            a,b=load(v2),load(src)
+            ys,xs=np.nonzero((a!=b).any(2))
+            assert sorted(zip(xs.tolist(),ys.tolist()))==sorted(map(tuple,eyelight['files'][name]['dots'])), name
+            assert all(b[y,x,:3].tobytes().hex()==eyelight['white'] for x,y in zip(xs,ys)), name
     protected.update({f.relative_to(ROOT).as_posix(): sha256(f.read_bytes()).hexdigest()
                       for f in sorted((game/'v3').iterdir())})
     assert protected==inventory(), 'Protected inputs changed'

@@ -111,7 +111,7 @@ def build():
         info[d] = {'top': int(ys.min()), 'sole': int(ys.max()), 'width': int(xs.max() - xs.min() + 1),
                    'headWidth': int(np.ptp(np.nonzero(H[..., 3])[1]) + 1), 'gapsFilled': int(holes.sum()),
                    'headPixelsSource': int(head.sum())}
-    (HERE / 'build.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8')
+    (HERE / 'build.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8', newline='\n')
     print(info)
 
 if __name__ == '__main__': build()

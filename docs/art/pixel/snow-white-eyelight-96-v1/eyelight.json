@@ -1,0 +1,49 @@
+{
+ "white": "fffdfd",
+ "was": "5c3b32",
+ "standingDot": [
+  66,
+  66
+ ],
+ "files": {
+  "idle-se.png": {
+   "source": "docs/art/pixel/snow-white-idle-96-v2/idle-se.png",
+   "dots": [
+    [
+     66,
+     66
+    ]
+   ]
+  },
+  "walk-se.png": {
+   "source": "docs/art/pixel/snow-white-walk-96-v2/walk-se.png",
+   "dots": [
+    [
+     66,
+     66
+    ],
+    [
+     194,
+     65
+    ],
+    [
+     322,
+     66
+    ],
+    [
+     450,
+     65
+    ]
+   ]
+  },
+  "sit-se.png": {
+   "source": "docs/art/pixel/snow-white-sit-96-v2/sit-se.png",
+   "dots": [
+    [
+     66,
+     66
+    ]
+   ]
+  }
+ }
+}

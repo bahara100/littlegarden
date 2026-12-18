@@ -36,7 +36,7 @@ def eyes():
                 a[y, x, :3] = [round(np.interp(t, STOPS, RAMP[:, k])) for k in range(3)]; n += 1
     Image.fromarray(a).save(HERE / 'fixed-se.png')
     info = {'eyeCells': n, 'ramp': ['%02x%02x%02x' % tuple(int(v) for v in c) for c in RAMP]}
-    (HERE / 'eyes.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8')
+    (HERE / 'eyes.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8', newline='\n')
     print(info)
 
 if __name__ == '__main__': eyes()

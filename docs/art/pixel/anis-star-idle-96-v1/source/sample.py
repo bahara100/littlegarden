@@ -44,7 +44,7 @@ def sample():
         Image.fromarray(out).save(HERE / f'sampled-{d}.png')
         info[d] = {'cells': [int(xa), int(y0), int(xb), int(y1)], 'size': [int(xb - xa), int(y1 - y0)],
                    'droppedSpecks': int((part & ~m)[y0:y1, xa:xb].sum())}
-    (HERE / 'sample.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8')
+    (HERE / 'sample.json').write_text(json.dumps(info, indent=1) + '\n', encoding='utf8', newline='\n')
     print(info)
 
 if __name__ == '__main__': sample()
