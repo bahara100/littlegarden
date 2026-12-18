@@ -130,7 +130,7 @@ push마다 `verify.yml`(Verify)이 타입 검사·규칙 테스트·빌드·화�
 
 ## 도구
 
-- Python 3.13(`py` 명령, `winget install Python.Python.3.13`)과 Pillow·numpy·imageio를 씁니다: `py -m pip install pillow numpy imageio`. `tools/` 스크립트는 `py <스크립트>`로 실행합니다. 예전 3D 도우미 `tools/art/color-hunyuan-head.py`와 `tools/art/pydeps/`(3.10용)는 3D 작업을 지운 뒤 쓰지 않습니다.
+- Python 3.13(`py` 명령, `winget install Python.Python.3.13`)과 Pillow·numpy·imageio를 씁니다: `py -m pip install pillow numpy imageio`. `tools/` 스크립트는 `py <스크립트>`로 실행합니다.
 - ffmpeg(노래 변환), oxipng(배포 PNG 압축), gh(검사·배포 확인), Playwright(화면 테스트).
 - 악기 노래 만들기: FluidSynth 2.6.1(`%LOCALAPPDATA%\Programs\FluidSynth`, GitHub 공식 릴리스), 사운드폰트 GeneralUser GS v2.0.3(`%LOCALAPPDATA%\SoundFonts\GeneralUser-GS`, 32MB라 저장소에는 넣지 않음), 악보 패키지 `mido`·`pretty_midi`(`py -m pip install mido pretty_midi`). 사운드폰트는 만든 음악을 상업용까지 자유롭게 쓸 수 있습니다(같은 폴더의 LICENSE.txt).
 
@@ -166,8 +166,7 @@ push마다 `verify.yml`(Verify)이 타입 검사·규칙 테스트·빌드·화�
 - `apps/client/public/sprites/`: 게임용 그림. 그 밖의 `public/body-*` 폴더는 아트 검수 페이지입니다.
 - `tools/art/`: 그림 생성·변환 스크립트.
 - `tests/life/`: 현재 게임 테스트.
-- `docs/archive/legacy-code-2026-10-17/`: 지운 3D·예전 검수 모드 코드 보관(복구 방법은 그 안의 README).
-- `apps/server`, `packages/shared`, `tests/*.test.ts`, `docs/archive/multiplayer-client`, `Dockerfile`: 보존한 예전 멀티플레이 구현. 현재 게임에는 쓰지 않습니다.
+- `apps/server`, `packages/shared`, `tests/*.test.ts`, `Dockerfile`: 보존한 예전 멀티플레이 구현. 현재 게임에는 쓰지 않습니다.
 
 예전 멀티 코드의 회귀 검사는 필요할 때만 실행합니다.
 
@@ -179,4 +178,4 @@ npm.cmd run test:legacy
 
 ## 기록
 
-[개발 흐름 점검표](docs/GAME_DEV_FLOW.md) · [도트 전환 기록](docs/art/pixel/PIXEL_GARDEN_V1.md) · [저장 검증](docs/VALIDATION_SAVE.md) · [꾸미기 검증](docs/VALIDATION_EDITOR.md) · [생활 검증](docs/VALIDATION_LIFE.md) · [홍련 검증](docs/VALIDATION_SCARLET.md) · [예전 3D 계획](IMPLEMENTATION_PLAN.md)
+[개발 흐름 점검표](docs/GAME_DEV_FLOW.md) · [도트 전환 기록](docs/art/pixel/PIXEL_GARDEN_V1.md) · [저장 검증](docs/VALIDATION_SAVE.md) · [꾸미기 검증](docs/VALIDATION_EDITOR.md) · [생활 검증](docs/VALIDATION_LIFE.md)
