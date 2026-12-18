@@ -39,6 +39,8 @@ h1 > span { color: #b99b67; }
 .viewport-card { border-color: #d8dfcc; border-radius: 22px; box-shadow: 0 8px 30px #46553c08; }
 .viewport { background: #ececde; }
 .character-bubbles { position: absolute; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; }
+/* Petals and snow (weather.ts): under the night tint (#day-tint) and the head bubbles, drawn in whole pixels. */
+.weather { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; image-rendering: pixelated; }
 .character-bubbles[hidden], .character-bubble[hidden] { display: none; }
 .character-bubble {
   position: absolute; isolation: isolate; transform: translate(-50%, -100%); width: max-content;

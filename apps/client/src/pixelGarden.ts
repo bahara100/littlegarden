@@ -14,6 +14,7 @@ import { fountainFrames, fountainFrame } from './fountainWater';
 import { drinkingWaterFrames, drinkingWaterFrame } from './drinkingWater';
 import { LifeSimulation, type AvatarId, type EquipmentId, type Avatar, type Seat } from './simulation';
 import { CharacterBubbles } from './characterBubbles';
+import { Weather } from './weather';
 import { paintPond, type Point3 } from './pondArt';
 import { loadPondArt, paintPondSprite, paintPondFish, paintPondBanks } from './pondSprite';
 import { waterBankArt, bridgeFrontArt } from './raisedWaterArt';
@@ -46,6 +47,7 @@ export class PixelGarden {
   private canvas = document.createElement('canvas');
   private ctx: CanvasRenderingContext2D;
   private bubbles: CharacterBubbles;
+  readonly weather: Weather;
   private resizeObserver: ResizeObserver;
   private walkCycle = new ScarletWalkCycle();
   private snowWalkCycle = new ScarletWalkCycle();
@@ -88,6 +90,7 @@ export class PixelGarden {
     this.canvas.setAttribute('aria-label', '도트 놀이터');
     host.append(this.canvas);
     this.bubbles = new CharacterBubbles(host);
+    this.weather = new Weather(host);
     this.resizeObserver = new ResizeObserver(() => this.resize()); this.resizeObserver.observe(host);
     this.canvas.addEventListener('pointerdown', this.pointerDown);
     this.canvas.addEventListener('pointermove', this.pointerMove);
@@ -376,6 +379,7 @@ export class PixelGarden {
         this.friendCycles[before.id].advance(Math.hypot(a.x - before.x, a.z - before.z), !this.editor.active && a.phase === 'walking');
       }
       this.bubbles.begin(this.host.clientWidth, this.host.clientHeight, this.editor.active, this.unit * this.host.clientWidth / this.canvas.width);
+      this.weather.frame(this.host.clientWidth, this.host.clientHeight, this.editor.active, this.unit * this.host.clientWidth / this.canvas.width, this.season);
       const c = this.ctx; c.fillStyle = this.groundTheme.background; c.fillRect(0, 0, this.canvas.width, this.canvas.height); this.hits = [];
       const items = this.editor.active ? this.editor.draft.items.filter(i => i.id !== this.editor.pending?.id) : this.life.layout;
       this.drawGround(items);
@@ -515,7 +519,7 @@ export class PixelGarden {
   positionItem(x: number, z: number) { this.editor.position(x, z); }
   dispose() {
     this.disposed = true; cancelAnimationFrame(this.frame); this.resizeObserver.disconnect();
-    this.bubbles.dispose();
+    this.bubbles.dispose(); this.weather.dispose();
     this.canvas.removeEventListener('pointerdown', this.pointerDown); this.canvas.removeEventListener('pointermove', this.pointerMove); this.canvas.removeEventListener('pointerup', this.pointerUp);
     this.canvas.removeEventListener('pointercancel', this.pointerCancel); this.canvas.removeEventListener('wheel', this.wheel); this.canvas.removeEventListener('contextmenu', this.contextMenu); this.canvas.remove();
   }

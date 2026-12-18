@@ -14,6 +14,7 @@ import { fountainFrames, fountainFrame } from './fountainWater';
 import { drinkingWaterFrames, drinkingWaterFrame } from './drinkingWater';
 import { LifeSimulation, type Avatar, type AvatarId, type EquipmentId, type Seat } from './simulation';
 import { CharacterBubbles } from './characterBubbles';
+import { Weather } from './weather';
 import { paintPond, type Point3 } from './pondArt';
 import { loadPondArt, paintPondSprite, paintPondFish, pondBankArt } from './pondSprite';
 import { waterBankArt, bridgeFrontArt } from './raisedWaterArt';
@@ -109,9 +110,11 @@ export class PhaserGarden {
   focus: AvatarId | null = null;
   private game: Phaser.Game;
   readonly bubbles: CharacterBubbles;
+  readonly weather: Weather;
 
   constructor(host: HTMLElement, readonly callbacks: Callbacks) {
     this.bubbles = new CharacterBubbles(host);
+    this.weather = new Weather(host);
     this.game = new Phaser.Game({
       type: Phaser.AUTO, parent: host, backgroundColor: '#eae9de', pixelArt: true, roundPixels: true,
       scale: { mode: Phaser.Scale.RESIZE, width: Math.max(160, host.clientWidth), height: Math.max(160, host.clientHeight) },
@@ -148,7 +151,7 @@ export class PhaserGarden {
   storeItem() { return this.editor.store(); }
   restoreItem(id: string) { this.editor.restore(id); }
   positionItem(x: number, z: number) { this.editor.position(x, z); }
-  dispose() { this.game.destroy(true); this.bubbles.dispose(); }
+  dispose() { this.game.destroy(true); this.bubbles.dispose(); this.weather.dispose(); }
 }
 
 type AvatarView = { sprite: Phaser.GameObjects.Sprite };
@@ -599,6 +602,7 @@ class GardenScene extends Phaser.Scene {
     this.drawFloor(items); this.drawOverlay(); this.syncProps(items); this.syncPondFish(items); this.syncRaisedWater(items);
     this.camera();
     this.g.bubbles.begin(this.scale.width, this.scale.height, editing, U * this.cameras.main.zoom);
+    this.g.weather.frame(this.scale.width, this.scale.height, editing, U * this.cameras.main.zoom, this.g.season);
     this.fishingLine.clear();
     this.fishingBinding.clear();
     if(!editing&&isScarletFishing(character)){

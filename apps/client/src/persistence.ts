@@ -126,11 +126,13 @@ export function saveGarden(storage: SaveStorage, save: GardenSave) { storage.set
 /** View settings remembered per browser (not part of the garden backup). */
 export const SETTINGS_KEY = `${STORE}.settings.v1`;
 export interface Settings { grid: boolean; zoom: number; selected: AvatarId; dayCycle: boolean; fps: boolean; region: RegionId; season: SeasonId;
+  /** Falling petals and snow (weather.ts). Off at first for players who ask their system for less motion. */
+  weather: boolean;
   /** The song player: loudness 0..1, muted, the song last heard and where in it, and whether it was playing. */
   volume: number; muted: boolean; track: string | null; trackTime: number; playing: boolean;
   /** The player pressed stop: no song starts by itself until they pick one again. */
   musicOff: boolean }
-export const DEFAULT_SETTINGS: Settings = { grid: false, zoom: 1, selected: 'character', dayCycle: true, fps: false, region: DEFAULT_REGION, season: DEFAULT_SEASON,
+export const DEFAULT_SETTINGS: Settings = { grid: false, zoom: 1, selected: 'character', dayCycle: true, fps: false, region: DEFAULT_REGION, season: DEFAULT_SEASON, weather: true,
   volume: .6, muted: false, track: null, trackTime: 0, playing: false, musicOff: false };
 export function loadSettings(storage: SaveStorage): Settings {
   try {
@@ -140,6 +142,8 @@ export function loadSettings(storage: SaveStorage): Settings {
     if (v.selected === 'character' || v.selected === 'peach' || v.selected === 'lilac' || v.selected === 'snow') out.selected = v.selected;
     if (typeof v.dayCycle === 'boolean') out.dayCycle = v.dayCycle;
     if (typeof v.fps === 'boolean') out.fps = v.fps;
+    if (typeof v.weather === 'boolean') out.weather = v.weather;
+    else if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) out.weather = false;
     if (isRegionId(v.region)) out.region = v.region;
     if (isSeasonId(v.season)) out.season = v.season;
     if (typeof v.volume === 'number' && Number.isFinite(v.volume)) out.volume = Math.max(0, Math.min(1, v.volume));

@@ -225,6 +225,7 @@ try {
     // Remembered view settings.
     el<HTMLInputElement>('day-toggle').checked = settings.dayCycle; garden.life.dayCycle = settings.dayCycle;
     el<HTMLInputElement>('fps-toggle').checked = settings.fps; showFps(settings.fps);
+    el<HTMLInputElement>('weather-toggle').checked = settings.weather; garden.weather.enabled = settings.weather;
     showRegion(settings.region); showSeason(settings.season);
     garden.zoomBy(settings.zoom / garden.zoom); garden.select(settings.selected);
     settingsReady = true;
@@ -233,6 +234,7 @@ try {
   FRIENDS.forEach(f => { el(`friend-${f.id}`).onclick = () => { garden?.select(f.id); refresh(); }; });
   el<HTMLInputElement>('day-toggle').onchange = e => { const on = (e.target as HTMLInputElement).checked; if (garden) garden.life.dayCycle = on; remember({ dayCycle: on }); refresh(); };
   el<HTMLInputElement>('fps-toggle').onchange = e => { const on = (e.target as HTMLInputElement).checked; showFps(on); remember({ fps: on }); };
+  el<HTMLInputElement>('weather-toggle').onchange = e => { const on = (e.target as HTMLInputElement).checked; if (garden) garden.weather.enabled = on; remember({ weather: on }); };
   el('pet').onclick = () => { if (garden) pet(garden.selectedAvatar); };
   el('edit-undo').onclick = () => { if (garden?.editor.undo()) notice('한 단계 되돌렸어요.'); refresh(); };
   el('edit-redo').onclick = () => { if (garden?.editor.redo()) notice('다시 했어요.'); refresh(); };
@@ -382,6 +384,10 @@ function showRegion(id: RegionId) {
   const r = region(id);
   garden?.setRegion(r.id); remember({ region: r.id });
   setText('region-label', r.name); setText('region-number', r.number);
+  // The page's own words follow the region: the label beside the logo and the side panel.
+  setText('brand-sub', r.brand); setText('garden-title', r.title);
+  const heading = el('page-heading'); if (heading.firstChild?.textContent !== r.heading) { const dot = document.createElement('span'); dot.textContent = '.'; heading.replaceChildren(r.heading, dot); }
+  const blurb = el('garden-blurb'); if (blurb.textContent !== r.blurb.join('')) blurb.replaceChildren(r.blurb[0], document.createElement('br'), r.blurb[1]);
   el('region-button').title = `${r.name} · 다른 지역 고르기`;
   el('viewport').style.background = seasonGround(r.ground, settings.season).background;
   el('region-list').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.region === r.id)));
@@ -410,7 +416,7 @@ function showSeason(id: SeasonId) {
   const s = season(id);
   garden?.setSeason(s.id); remember({ season: s.id });
   const icon = el('season-icon'); if (icon.dataset.season !== s.id) { icon.dataset.season = s.id; icon.replaceChildren(seasonArt(s.id)); }
-  setText('season-label', s.name);
+  setText('season-label', s.name); setText('page-eyebrow', s.eyebrow); setText('page-tagline', s.tagline);
   el('season-button').title = `${s.name} · 계절 고르기`;
   el('viewport').style.background = seasonGround(region(settings.region).ground, s.id).background;
   el('season-list').querySelectorAll('button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.season === s.id)));
