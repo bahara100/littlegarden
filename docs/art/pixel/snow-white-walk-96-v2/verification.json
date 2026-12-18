@@ -1,0 +1,717 @@
+{
+  "frames": {
+    "walk-se-1": {
+      "changed": 210,
+      "parts": {
+        "plates": 39,
+        "gloves": 35,
+        "armor": 56,
+        "wrap": 17,
+        "boots": 63
+      },
+      "bounds": {
+        "plates": [
+          59,
+          89,
+          72,
+          95
+        ],
+        "gloves": [
+          51,
+          85,
+          80,
+          92
+        ],
+        "armor": [
+          63,
+          78,
+          74,
+          86
+        ],
+        "wrap": [
+          57,
+          97,
+          64,
+          100
+        ],
+        "boots": [
+          55,
+          100,
+          79,
+          112
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 57,
+          "eligible": 519,
+          "percent": 10.98
+        },
+        "previous_v2": {
+          "count": 63,
+          "eligible": 549,
+          "percent": 11.48
+        },
+        "final_v2": {
+          "count": 46,
+          "eligible": 549,
+          "percent": 8.38
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-se-2": {
+      "isolated": {
+        "approved_v1": {
+          "count": 59,
+          "eligible": 528,
+          "percent": 11.17
+        },
+        "previous_v2": {
+          "count": 60,
+          "eligible": 528,
+          "percent": 11.36
+        },
+        "final_v2": {
+          "count": 54,
+          "eligible": 542,
+          "percent": 9.96
+        },
+        "stage3": {
+          "count": 45,
+          "eligible": 528,
+          "percent": 8.52
+        }
+      },
+      "alpha_changes": 60,
+      "head_changes": 0,
+      "outside_recipe": 0,
+      "stage3": {
+        "parts": {
+          "plates": 32,
+          "gloves": 36,
+          "armor": 56,
+          "wrap": 23,
+          "boots": 54
+        },
+        "bounds": {
+          "plates": [
+            61,
+            89,
+            71,
+            93
+          ],
+          "gloves": [
+            51,
+            85,
+            80,
+            93
+          ],
+          "armor": [
+            63,
+            77,
+            74,
+            85
+          ],
+          "wrap": [
+            61,
+            95,
+            68,
+            97
+          ],
+          "boots": [
+            59,
+            101,
+            72,
+            112
+          ]
+        },
+        "changed": 201
+      },
+      "changed": 372
+    },
+    "walk-se-3": {
+      "changed": 229,
+      "parts": {
+        "plates": 33,
+        "gloves": 47,
+        "armor": 56,
+        "wrap": 20,
+        "boots": 73
+      },
+      "bounds": {
+        "plates": [
+          61,
+          88,
+          72,
+          93
+        ],
+        "gloves": [
+          54,
+          84,
+          80,
+          94
+        ],
+        "armor": [
+          63,
+          78,
+          74,
+          86
+        ],
+        "wrap": [
+          61,
+          95,
+          68,
+          98
+        ],
+        "boots": [
+          58,
+          100,
+          72,
+          113
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 57,
+          "eligible": 519,
+          "percent": 10.98
+        },
+        "previous_v2": {
+          "count": 62,
+          "eligible": 519,
+          "percent": 11.95
+        },
+        "final_v2": {
+          "count": 43,
+          "eligible": 519,
+          "percent": 8.29
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-se-4": {
+      "changed": 204,
+      "parts": {
+        "plates": 28,
+        "gloves": 41,
+        "armor": 56,
+        "wrap": 20,
+        "boots": 59
+      },
+      "bounds": {
+        "plates": [
+          61,
+          88,
+          72,
+          93
+        ],
+        "gloves": [
+          51,
+          84,
+          79,
+          93
+        ],
+        "armor": [
+          63,
+          77,
+          74,
+          85
+        ],
+        "wrap": [
+          61,
+          94,
+          67,
+          97
+        ],
+        "boots": [
+          62,
+          98,
+          71,
+          112
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 62,
+          "eligible": 520,
+          "percent": 11.92
+        },
+        "previous_v2": {
+          "count": 63,
+          "eligible": 520,
+          "percent": 12.12
+        },
+        "final_v2": {
+          "count": 49,
+          "eligible": 520,
+          "percent": 9.42
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-ne-1": {
+      "changed": 175,
+      "parts": {
+        "plates": 43,
+        "gloves": 25,
+        "armor": 13,
+        "wrap": 18,
+        "boots": 76
+      },
+      "bounds": {
+        "plates": [
+          62,
+          85,
+          73,
+          92
+        ],
+        "gloves": [
+          71,
+          81,
+          79,
+          89
+        ],
+        "armor": [
+          69,
+          74,
+          72,
+          80
+        ],
+        "wrap": [
+          67,
+          92,
+          73,
+          96
+        ],
+        "boots": [
+          50,
+          96,
+          77,
+          111
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 31,
+          "eligible": 400,
+          "percent": 7.75
+        },
+        "previous_v2": {
+          "count": 32,
+          "eligible": 400,
+          "percent": 8.0
+        },
+        "final_v2": {
+          "count": 21,
+          "eligible": 400,
+          "percent": 5.25
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-ne-2": {
+      "changed": 147,
+      "parts": {
+        "plates": 31,
+        "gloves": 16,
+        "armor": 22,
+        "wrap": 25,
+        "boots": 53
+      },
+      "bounds": {
+        "plates": [
+          62,
+          83,
+          72,
+          91
+        ],
+        "gloves": [
+          74,
+          81,
+          80,
+          86
+        ],
+        "armor": [
+          68,
+          73,
+          75,
+          80
+        ],
+        "wrap": [
+          65,
+          92,
+          73,
+          96
+        ],
+        "boots": [
+          53,
+          93,
+          73,
+          111
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 40,
+          "eligible": 424,
+          "percent": 9.43
+        },
+        "previous_v2": {
+          "count": 40,
+          "eligible": 424,
+          "percent": 9.43
+        },
+        "final_v2": {
+          "count": 31,
+          "eligible": 424,
+          "percent": 7.31
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-ne-3": {
+      "changed": 140,
+      "parts": {
+        "plates": 27,
+        "gloves": 33,
+        "armor": 11,
+        "wrap": 22,
+        "boots": 47
+      },
+      "bounds": {
+        "plates": [
+          63,
+          84,
+          71,
+          91
+        ],
+        "gloves": [
+          72,
+          80,
+          78,
+          87
+        ],
+        "armor": [
+          69,
+          74,
+          71,
+          78
+        ],
+        "wrap": [
+          63,
+          92,
+          72,
+          94
+        ],
+        "boots": [
+          58,
+          97,
+          76,
+          110
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 28,
+          "eligible": 349,
+          "percent": 8.02
+        },
+        "previous_v2": {
+          "count": 28,
+          "eligible": 349,
+          "percent": 8.02
+        },
+        "final_v2": {
+          "count": 22,
+          "eligible": 349,
+          "percent": 6.3
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "walk-ne-4": {
+      "isolated": {
+        "approved_v1": {
+          "count": 39,
+          "eligible": 413,
+          "percent": 9.44
+        },
+        "previous_v2": {
+          "count": 39,
+          "eligible": 413,
+          "percent": 9.44
+        },
+        "final_v2": {
+          "count": 26,
+          "eligible": 394,
+          "percent": 6.6
+        },
+        "stage3": {
+          "count": 25,
+          "eligible": 413,
+          "percent": 6.05
+        }
+      },
+      "alpha_changes": 141,
+      "head_changes": 0,
+      "outside_recipe": 0,
+      "stage3": {
+        "parts": {
+          "plates": 33,
+          "gloves": 30,
+          "armor": 18,
+          "wrap": 7,
+          "boots": 66
+        },
+        "bounds": {
+          "plates": [
+            62,
+            83,
+            73,
+            90
+          ],
+          "gloves": [
+            74,
+            80,
+            79,
+            86
+          ],
+          "armor": [
+            69,
+            73,
+            73,
+            78
+          ],
+          "wrap": [
+            67,
+            93,
+            70,
+            96
+          ],
+          "boots": [
+            59,
+            94,
+            74,
+            111
+          ]
+        },
+        "changed": 154
+      },
+      "changed": 347
+    }
+  },
+  "changed": 1824,
+  "colors_all_actions": 47,
+  "alpha_changes": 201,
+  "head_changes": 0,
+  "idle_sha256_files": 12,
+  "protected_sha256_files": 398,
+  "frame_ms": {
+    "se": [
+      170,
+      160,
+      170,
+      170
+    ],
+    "ne": [
+      170,
+      160,
+      170,
+      170
+    ]
+  },
+  "mirror_verified": true,
+  "sheets_verified": true,
+  "playback": {
+    "fps": 6,
+    "cycles": 3,
+    "loop_transitions": 2,
+    "scales": [
+      1,
+      2
+    ],
+    "directions": [
+      "se",
+      "ne"
+    ]
+  },
+  "tracks": {
+    "se": {
+      "near_glove": [
+        [
+          51,
+          91
+        ],
+        [
+          51,
+          90
+        ],
+        [
+          54,
+          86
+        ],
+        [
+          51,
+          90
+        ]
+      ],
+      "far_glove": [
+        [
+          78,
+          87
+        ],
+        [
+          79,
+          86
+        ],
+        [
+          78,
+          91
+        ],
+        [
+          78,
+          85
+        ]
+      ],
+      "wrap": [
+        [
+          58,
+          99
+        ],
+        [
+          63,
+          96
+        ],
+        [
+          62,
+          96
+        ],
+        [
+          62,
+          96
+        ]
+      ]
+    },
+    "ne": {
+      "near_glove": [
+        [
+          77,
+          86
+        ],
+        [
+          77,
+          84
+        ],
+        [
+          76,
+          84
+        ],
+        [
+          77,
+          83
+        ]
+      ],
+      "wrap": [
+        [
+          68,
+          94
+        ],
+        [
+          67,
+          93
+        ],
+        [
+          67,
+          92
+        ],
+        [
+          68,
+          94
+        ]
+      ]
+    }
+  },
+  "se1_restored_arm_unchanged": 36,
+  "previous_se2_legs": {
+    "changed_rgba": 241,
+    "alpha_added": 42,
+    "alpha_removed": 17,
+    "alpha_changes": 59,
+    "base_alpha_mismatches": 0,
+    "bounds": [
+      57,
+      94,
+      75,
+      113
+    ],
+    "right_lifted_y": 107,
+    "left_support_y": 112,
+    "isolated": {
+      "count": 50,
+      "eligible": 552,
+      "percent": 9.06
+    },
+    "approved_v1": {
+      "count": 59,
+      "eligible": 528,
+      "percent": 11.17
+    }
+  },
+  "walk_leg_connections": {
+    "walk-se-2": {
+      "restored_rgba": "fc9aca7a8aef550b79f5f4f7bd43e04bc3362c699caf1328aaec12a062bcefee",
+      "changed_rgba": 20,
+      "bounds": [
+        71,
+        93,
+        75,
+        98
+      ],
+      "alpha_added": 0,
+      "alpha_removed": 11,
+      "isolated": {
+        "count": 54,
+        "eligible": 542,
+        "percent": 9.96
+      },
+      "left_support_y": 112,
+      "right_lifted_y": 107,
+      "outer_x_y93_to_98": 72,
+      "changed_from_previous": 19,
+      "changed_from_preview": 3
+    },
+    "walk-ne-4": {
+      "restored_rgba": "fffb51e96d10d7537a31fb96a8c14020c369ac0777e33a117efe19e84312fff9",
+      "changed_rgba": 237,
+      "bounds": [
+        55,
+        92,
+        76,
+        113
+      ],
+      "alpha_added": 59,
+      "alpha_removed": 82,
+      "isolated": {
+        "count": 26,
+        "eligible": 394,
+        "percent": 6.6
+      },
+      "right_lifted_y": 108,
+      "left_support_y": 113,
+      "guide_alpha_mismatches_y98_to_114": 0
+    }
+  }
+}

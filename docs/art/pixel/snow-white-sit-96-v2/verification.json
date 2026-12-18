@@ -1,0 +1,154 @@
+{
+  "frames": {
+    "sit-se-1": {
+      "changed": 205,
+      "parts": {
+        "plates": 13,
+        "gloves": 51,
+        "armor": 46,
+        "wrap": 14,
+        "boots": 81
+      },
+      "bounds": {
+        "plates": [
+          64,
+          89,
+          70,
+          92
+        ],
+        "gloves": [
+          55,
+          83,
+          77,
+          92
+        ],
+        "armor": [
+          59,
+          77,
+          70,
+          85
+        ],
+        "wrap": [
+          58,
+          93,
+          62,
+          97
+        ],
+        "boots": [
+          64,
+          97,
+          79,
+          111
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 65,
+          "eligible": 545,
+          "percent": 11.93
+        },
+        "previous_v2": {
+          "count": 68,
+          "eligible": 545,
+          "percent": 12.48
+        },
+        "final_v2": {
+          "count": 49,
+          "eligible": 545,
+          "percent": 8.99
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    },
+    "sit-ne-1": {
+      "changed": 115,
+      "parts": {
+        "plates": 16,
+        "gloves": 20,
+        "armor": 11,
+        "wrap": 12,
+        "boots": 56
+      },
+      "bounds": {
+        "plates": [
+          63,
+          88,
+          72,
+          96
+        ],
+        "gloves": [
+          71,
+          83,
+          79,
+          89
+        ],
+        "armor": [
+          69,
+          77,
+          73,
+          80
+        ],
+        "wrap": [
+          71,
+          90,
+          76,
+          92
+        ],
+        "boots": [
+          66,
+          99,
+          82,
+          109
+        ]
+      },
+      "isolated": {
+        "approved_v1": {
+          "count": 4,
+          "eligible": 335,
+          "percent": 1.19
+        },
+        "previous_v2": {
+          "count": 4,
+          "eligible": 335,
+          "percent": 1.19
+        },
+        "final_v2": {
+          "count": 3,
+          "eligible": 335,
+          "percent": 0.9
+        }
+      },
+      "alpha_changes": 0,
+      "head_changes": 0,
+      "outside_recipe": 0
+    }
+  },
+  "changed": 320,
+  "colors_all_actions": 47,
+  "alpha_changes": 0,
+  "head_changes": 0,
+  "idle_sha256_files": 12,
+  "protected_sha256_files": 389,
+  "frame_ms": {
+    "se": [
+      170
+    ],
+    "ne": [
+      170
+    ]
+  },
+  "mirror_verified": true,
+  "sheets_verified": true,
+  "seat_unchanged": {
+    "se": [
+      58,
+      97
+    ],
+    "ne": [
+      59,
+      97
+    ]
+  }
+}
