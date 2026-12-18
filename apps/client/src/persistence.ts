@@ -11,6 +11,8 @@ import { DEFAULT_SEASON, isSeasonId, type SeasonId } from './seasons';
  */
 const STORE = import.meta.env?.VITE_PREVIEW ? 'little-garden.preview' : 'little-garden';
 export const SAVE_KEY = `${STORE}.layout.v1`;
+/** The tab that may save: the newest one writes its id here, so an older tab of the same garden stops saving. */
+export const TAB_KEY = `${STORE}.tab.v1`;
 export const MAX_SAVE_BYTES = 200_000;
 /** Current save format. Older saves are upgraded step by step by MIGRATIONS; newer ones are refused. */
 export const SAVE_VERSION = 4;

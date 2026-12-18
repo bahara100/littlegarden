@@ -6,7 +6,7 @@ import { PROFILES } from './friendProfiles';
 import { FRIENDS, activityLabel, clockLabel, dayPart, type AvatarId, type DayPart } from './simulation';
 import { CATALOG, HALF, PICNIC_RUG_ID, type Layout, type ItemKind } from './layout';
 import { initialLayout } from './parkLayout';
-import { loadGarden, saveGarden, encodeSave, decodeGarden, loadSettings, saveSettings, MAX_SAVE_BYTES, type GardenSave } from './persistence';
+import { loadGarden, saveGarden, encodeSave, decodeGarden, loadSettings, saveSettings, MAX_SAVE_BYTES, SAVE_KEY, TAB_KEY, type GardenSave } from './persistence';
 import { affinityLevel, nextUnlock, todayKey, unlockedFor } from './affinity';
 import { SCARLET2 as SCARLET_SD } from './scarlet2';
 import { REGIONS, region, type RegionId } from './regions';
@@ -23,9 +23,25 @@ let inventoryKey = '';
 // View settings remembered in this browser. Changes reported before the garden has applied them are its start-up defaults and are ignored.
 const settings = loadSettings(window.localStorage);
 let settingsReady = false;
-function remember(change: Partial<typeof settings>) { if (settingsReady) { Object.assign(settings, change); saveSettings(window.localStorage, settings); } }
+// Two tabs of the same garden would overwrite each other's saves. The newest tab owns the save (TAB_KEY); when
+// another tab opens or saves, this one stops writing anything (save, settings) and asks to carry on here instead,
+// which reloads the page with the latest save and makes it the owner again.
+const tabId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+let yielded = false;
+function tabOwner(): string | null { try { return (JSON.parse(window.localStorage.getItem(TAB_KEY) ?? 'null') as { id?: string } | null)?.id ?? null; } catch { return null; } }
+try { window.localStorage.setItem(TAB_KEY, JSON.stringify({ id: tabId, at: Date.now() })); } catch { /* no storage here: nothing to share */ }
+function yieldTab() {
+  if (yielded) return;
+  yielded = true; audio.pause();
+  setText('save-status', '다른 탭에서 이 놀이터를 열어서 이 탭은 저장을 멈췄어요.');
+  el<HTMLDialogElement>('tab-dialog').showModal(); el('tab-resume').focus();
+}
+window.addEventListener('storage', e => { if ((e.key === TAB_KEY || e.key === SAVE_KEY) && tabOwner() !== tabId) yieldTab(); });
+el('tab-resume').onclick = () => location.reload();
+el('tab-dialog').addEventListener('cancel', e => e.preventDefault());  // Esc keeps it open: this tab must not save
+function remember(change: Partial<typeof settings>) { if (settingsReady && !yielded) { Object.assign(settings, change); saveSettings(window.localStorage, settings); } }
 /** Song settings only ever change by the player's hand (or the song itself), so they are kept even before the garden is ready. */
-function rememberMusic(change: Partial<typeof settings>) { Object.assign(settings, change); saveSettings(window.localStorage, settings); }
+function rememberMusic(change: Partial<typeof settings>) { if (yielded) return; Object.assign(settings, change); saveSettings(window.localStorage, settings); }
 // Each region keeps its own layout (persistence.ts). The garden shows the current region's; the others wait here.
 let currentRegion: RegionId = settings.region, regionLayouts: GardenSave['regions'] = {};
 /** The stored save could not be read: automatic saves leave it alone until the player applies, loads or resets on purpose. */
@@ -263,6 +279,8 @@ function snapshot(): GardenSave | null {
  * unless they fail, and never overwrite a save that could not be read; only a deliberate apply, load or reset does.
  */
 function persist(quiet = false) {
+  if (yielded) return;
+  const owner = tabOwner(); if (owner !== null && owner !== tabId) { yieldTab(); return; }  // a missed storage event
   const save = snapshot(); if (!save || (quiet && saveUnreadable)) return;
   try { saveGarden(window.localStorage, save); saveUnreadable = false; if (!quiet) setText('save-status', `이 브라우저에 저장했어요 · ${new Date().toLocaleTimeString('ko-KR')}`); }
   catch { setText('save-status', '브라우저에 저장하지 못했어요. 현재 배치는 유지돼요. 새로고침 전에 파일로 백업해주세요.'); }
@@ -329,9 +347,26 @@ function openMenu(menu: string | null) {
 }
 for (const [button, id] of MENUS) el(button).onclick = () => { openMenu(el(id).hidden ? id : null); if (!el(id).hidden) el(id).querySelector<HTMLButtonElement>('[aria-checked="true"], button')?.focus(); };
 document.addEventListener('pointerdown', e => { if (!(e.target instanceof Element && e.target.closest('.scene-menu'))) openMenu(null); });
+const menuItems = (id: string) => Array.from(el(id).querySelectorAll<HTMLElement>('[role=menuitemradio]'));
 window.addEventListener('keydown', e => {
   const open = MENUS.find(([, id]) => !el(id).hidden);
-  if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); openMenu(null); el(open[0]).focus(); }
+  if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); openMenu(null); el(open[0]).focus(); return; }
+  // ↑↓ move between a menu's items (round), Home/End go to the first/last; on a closed menu's button ↑↓ open it.
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key) || e.altKey || e.ctrlKey || e.metaKey) return;
+  const target = e.target instanceof Element ? e.target : null;
+  const own = target && MENUS.find(([button, id]) => target === el(button) || el(id).contains(target));
+  if (!own || target instanceof HTMLInputElement) return;  // the volume slider keeps its own arrows
+  const [, id] = own;
+  if (el(id).hidden) { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; openMenu(id); }
+  const items = menuItems(id);
+  e.preventDefault(); e.stopPropagation();
+  if (!items.length) return;
+  const at = items.indexOf(document.activeElement as HTMLElement);
+  const chosen = Math.max(0, items.findIndex(b => b.getAttribute('aria-checked') === 'true'));
+  const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1
+    : at < 0 ? (e.key === 'ArrowDown' ? chosen : items.length - 1)
+    : (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+  items[next].focus();
 }, true);
 /** Whether a Korean word ends in a final consonant (for 은/는, 으로/로). */
 const batchim = (word: string) => { const c = word.charCodeAt(word.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 !== 0; };
@@ -421,6 +456,8 @@ function showMusic() {
   const playing = !!track && !audio.paused, text = trackLabel(track, playing, TRACKS), title = el('track-title');
   title.classList.toggle('is-idle', !track);
   if (title.textContent !== text) { title.textContent = text; title.style.animationDuration = `${Math.max(9, text.length * .45)}s`; }
+  // The list is rebuilt on play/pause; a keyboard player keeps their place in it.
+  const focused = menuItems('music-menu').indexOf(document.activeElement as HTMLElement);
   el('music-list').replaceChildren(...(TRACKS.length ? TRACKS.map(t => {
     const b = document.createElement('button');
     b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', String(t.id === track?.id));
@@ -428,6 +465,7 @@ function showMusic() {
     b.onclick = () => { if (t.id === track?.id && playing) audio.pause(); else play(t); };
     return b;
   }) : [Object.assign(document.createElement('p'), { className: 'pop-empty', textContent: '아직 노래가 없어요. 곧 추가할게요.' })]));
+  if (focused >= 0) menuItems('music-menu')[focused]?.focus();
   el<HTMLButtonElement>('music-stop').disabled = !track;
 }
 function play(next: Track | null) {

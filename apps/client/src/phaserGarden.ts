@@ -319,8 +319,10 @@ class GardenScene extends Phaser.Scene {
   }
   private async makeFriends() {
     // Keep the existing seated artwork while shared-body walking is evaluated.
-    const sheets = [['friends-sit', 'garden-friends-sit-v1'], ['friends-sit-sw', 'garden-friends-sit-sw-v1']];
-    const atlases = await Promise.all(sheets.map(([, file]) => loadPixelAtlas(`sprites/garden/${file}.png`)));
+    // Full paths, not `sprites/garden/${file}`: the build keeps every public file under a path the code names,
+    // so a bare folder prefix would ship the whole folder (review and history sheets included).
+    const sheets = [['friends-sit', 'sprites/garden/garden-friends-sit-v1.png'], ['friends-sit-sw', 'sprites/garden/garden-friends-sit-sw-v1.png']];
+    const atlases = await Promise.all(sheets.map(([, file]) => loadPixelAtlas(file)));
     sheets.forEach(([key], n) => {
       const tex = this.textures.addCanvas(key, atlases[n])!;
       for (const i of [0, 4]) tex.add(i, 0, i % 4 * 96, Math.floor(i / 4) * 96, 96, 96);
