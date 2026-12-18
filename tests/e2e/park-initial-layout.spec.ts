@@ -3,6 +3,7 @@ import { proofPath } from './proof';
 import { PARK_INITIAL_LAYOUT } from '../../apps/client/src/parkLayout.js';
 import { DEFAULT_LAYOUT } from '../../apps/client/src/layout.js';
 import { SAVE_KEY, encodeSave, gardenSave } from '../../apps/client/src/persistence.js';
+import { noAffinity } from '../../apps/client/src/simulation.js';
 
 const proof = 'docs/design/park-initial-2026-10-19';
 for (const renderer of ['phaser', 'canvas']) test(`${renderer} opens the landscaped small park with the full prop collection`, async ({ page }) => {
@@ -37,6 +38,6 @@ test('a saved park stays intact until the player confirms the new regional initi
   await page.reload(); await expect(page.locator('#loading')).toBeHidden();
   await page.click('#edit-mode'); await expect(page.locator('#draft-count')).toContainText(`${PARK_INITIAL_LAYOUT.items.length}개 배치`);
   const back = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), SAVE_KEY);
-  expect(back.friends.affinity).toEqual({ ...saved.affinity, snow: 0 });  // a friend added after this save starts at 0
+  expect(back.friends.affinity).toEqual({ ...noAffinity(), ...saved.affinity });  // friends added after this save start at 0
   expect(back.regions.garden.items).toEqual(PARK_INITIAL_LAYOUT.items);
 });
