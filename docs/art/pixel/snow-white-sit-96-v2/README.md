@@ -1,6 +1,6 @@
 # 스노우화이트 96 V2 · 앉기 3단계 검수
 
-정지 V2 사용자 승인(2026-12-18) 후 SE와 NE 앉기의 몸 레이어 색을 보완했다. **앉기 V2 사용자 승인(2026-12-18)**. 게임에는 아직 적용하지 않았다.
+정지 V2 사용자 승인(2026-12-18) 후 SE와 NE 앉기의 몸 레이어 색을 보완했다. **앉기 V2 사용자 승인(2026-12-18)**. 2026-12-19 게임에 적용했다(`sprites/snow-white/v3/sit-se.png`, `sit-ne.png`).
 
 [앞 비교표 마지막 줄](../snow-white-walk-96-v2/comparison-se.png) · [뒤 비교표 마지막 줄](../snow-white-walk-96-v2/comparison-ne.png) · [앞 GIF](sit-se.gif) · [뒤 GIF](sit-ne.gif) · [네 방향 시트](sit-four.png) · [검증 결과](verification.json)
 

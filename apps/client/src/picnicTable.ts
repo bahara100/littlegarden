@@ -15,7 +15,7 @@ export const PICNIC_BENCH_ART = {
 type SittingSprite = { character: string; facing: ScarletDirection; frameSize: number; worldSize: number; originY: number };
 /** Seat contact on the existing sitting drawings. Front and rear hips differ even on the same padded canvas. */
 const HIPS = {
-  snow: { se: [58,97], ne: [59,97] },  // 96px-body sitting (snow-white-sit-96-v1)
+  snow: { se: [58,97], ne: [59,97] },  // 96px-body sitting (snow-white-sit-96-v1, unchanged in 96-v2)
   character: { se: [56,97], ne: [59,98] },
   friend: { se: [40,71], ne: [44,71] },
 } as const;

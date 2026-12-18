@@ -402,10 +402,25 @@ def check():
     for name,digest in se2_lock['files'].items():
         if name in replaced_ne:
             continue
+        # READMEs keep recording later steps (approval, game apply); the art itself stays locked.
+        if name.endswith('/README.md'):
+            continue
         assert sha256((ROOT/name).read_bytes()).hexdigest()==digest, name
         if name.startswith('apps/'):
             assert name not in protected
             protected[name]=digest
+    # Game apply (2026-12-19): the game moved from sprites/snow-white/v2 (96 V1 copies) to v3,
+    # exact copies of the approved 96 V2 PNGs from tools/art/sync-snow-white-runtime.py.
+    game=SPRITES/'snow-white'
+    for name in [k for k in protected if k.startswith((game/'v2').relative_to(ROOT).as_posix()+'/')]:
+        del protected[name]
+    manifest=json.loads((game/'v3/manifest.json').read_text(encoding='utf8'))
+    assert sorted(manifest['files'])==sorted(f'{m}-{d}.png' for m in MODES for d in MIRROR)
+    for name,info in manifest['files'].items():
+        assert info['source']==(folder(name.split('-')[0])/name).relative_to(ROOT).as_posix(), name
+        assert (game/'v3'/name).read_bytes()==(ROOT/info['source']).read_bytes(), name
+    protected.update({f.relative_to(ROOT).as_posix(): sha256(f.read_bytes()).hexdigest()
+                      for f in sorted((game/'v3').iterdir())})
     assert protected==inventory(), 'Protected inputs changed'
     q=json.loads((HERE/'recipe.json').read_text(encoding='utf8'))
     pal=json.loads((folder('idle','v1')/'palette.json').read_text(encoding='utf8'))

@@ -1,6 +1,6 @@
 # 스노우화이트 96 V2 · 걷기
 
-정지 V2 사용자 승인(2026-12-18) 후 앞뒤 8컷의 몸 레이어 색을 보완했다. **걷기 V2 사용자 승인(2026-12-18)**. 게임에는 아직 적용하지 않았다.
+정지 V2 사용자 승인(2026-12-18) 후 앞뒤 8컷의 몸 레이어 색을 보완했다. **걷기 V2 사용자 승인(2026-12-18)**. 2026-12-19 게임에 적용했다(`sprites/snow-white/v3/walk-se.png`, `walk-ne.png`).
 
 [앞 비교표](comparison-se.png) · [뒤 비교표](comparison-ne.png) · [앞 6FPS](walk-se.gif) · [뒤 6FPS](walk-ne.gif) · [네 방향 시트](walk-four.png) · [검증 결과](verification.json)
 

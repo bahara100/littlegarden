@@ -1,8 +1,8 @@
 import { SCARLET2, SCARLET2_SIT } from './scarlet2';
 
-/** Standing, walking (four drawings, 6 FPS) and chair sitting at the 96px base body size (docs/art/pixel/snow-white-*-96-v1),
+/** Standing, walking (four drawings, 6 FPS) and chair sitting at the 96px base body size (docs/art/pixel/snow-white-*-96-v2),
  *  on the same 128px canvas, (16,24) padding and sole row as Scarlet2. */
-const ROOT = 'sprites/snow-white/v2';
+const ROOT = 'sprites/snow-white/v3';
 export const SNOW_WHITE = {
   frameSize: 128, frameCount: 4, fps: 6, worldSize: SCARLET2.worldSize, originY: 115 / 128,
   sources: {

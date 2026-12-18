@@ -8,7 +8,7 @@ import { PROFILES } from '../../apps/client/src/friendProfiles';
 
 test('Snow White uses the exact 96px-body standing, walking and chair sitting drawings at Scarlet2 size', () => {
   for (const d of ['se', 'ne'] as const) {
-    for (const [path, source] of [[SNOW_WHITE.sources[d].idle, `docs/art/pixel/snow-white-idle-96-v1/idle-${d}.png`], [SNOW_WHITE.sources[d].walk, `docs/art/pixel/snow-white-walk-96-v1/walk-${d}.png`], [SNOW_WHITE.sources[d].sit, `docs/art/pixel/snow-white-sit-96-v1/sit-${d}.png`]]) {
+    for (const [path, source] of [[SNOW_WHITE.sources[d].idle, `docs/art/pixel/snow-white-idle-96-v2/idle-${d}.png`], [SNOW_WHITE.sources[d].walk, `docs/art/pixel/snow-white-walk-96-v2/walk-${d}.png`], [SNOW_WHITE.sources[d].sit, `docs/art/pixel/snow-white-sit-96-v2/sit-${d}.png`]]) {
       const bytes = readFileSync(`apps/client/public/${path}`);
       assert.deepEqual(bytes, readFileSync(source));
       assert.equal(bytes.readUInt32BE(16), path.includes('walk') ? 128 * SNOW_WHITE.frameCount : 128); assert.equal(bytes.readUInt32BE(20), 128);

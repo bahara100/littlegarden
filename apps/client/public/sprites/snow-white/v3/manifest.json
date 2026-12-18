@@ -1,0 +1,40 @@
+{
+  "character": "스노우화이트",
+  "size": "96px 베이스 몸",
+  "standingVersion": "96-v2",
+  "sittingVersion": "96-v2",
+  "walkingVersion": "96-v2",
+  "frameSize": 128,
+  "frames": 4,
+  "fps": 6,
+  "mirrors": {
+    "sw": "se",
+    "nw": "ne"
+  },
+  "files": {
+    "idle-se.png": {
+      "source": "docs/art/pixel/snow-white-idle-96-v2/idle-se.png",
+      "sha256": "a6c2ecc5082644b8637ff32e810f6abae3410cfc4661ebf84e642b2fce80b48e"
+    },
+    "walk-se.png": {
+      "source": "docs/art/pixel/snow-white-walk-96-v2/walk-se.png",
+      "sha256": "eeea7f40cfc7cb7ede4b01e8e1b17f5ec8e4dd992a14c12f6d471b313e82d881"
+    },
+    "sit-se.png": {
+      "source": "docs/art/pixel/snow-white-sit-96-v2/sit-se.png",
+      "sha256": "0a9cf3e968d7faddb2af441c3e09d10ccff16dc4f5c1983e867566668f819f25"
+    },
+    "idle-ne.png": {
+      "source": "docs/art/pixel/snow-white-idle-96-v2/idle-ne.png",
+      "sha256": "ff092ed85ad1eede768d751a546cf27a8cd98cb6788f61b2f94019c2d0d326fe"
+    },
+    "walk-ne.png": {
+      "source": "docs/art/pixel/snow-white-walk-96-v2/walk-ne.png",
+      "sha256": "464074690e6f3e89fa6e6353be3fc42f547d96ba330d54a547a93f1ec9d10fa2"
+    },
+    "sit-ne.png": {
+      "source": "docs/art/pixel/snow-white-sit-96-v2/sit-ne.png",
+      "sha256": "be97340b1de17238d22326bb37add8dc23f2197f1aabf3cd8d97c7ddaafb46ea"
+    }
+  }
+}
