@@ -26,7 +26,7 @@ import { FRIEND_BODY, FRIEND_IDS, FRIEND_DIRECTIONS, FRIEND_SPEED, FriendWalkCyc
 import { SCARLET2 as SCARLET_SD, SCARLET2_DIRECTIONS as SCARLET_SD_DIRECTIONS, SCARLET2_SPEED as SCARLET_SD_SPEED, Scarlet2WalkCycle as ScarletWalkCycle } from './scarlet2';
 import { SCARLET2_SIT, scarlet2Sitting } from './scarlet2';
 import { SNOW_WHITE, SNOW_WHITE_SIT } from './snowWhite';
-import { STANDING_ART, STANDING_IDS, isStanding, type StandingId } from './standingFriends';
+import { STANDING, STANDING_ART, STANDING_IDS, StandingWalkCycles, WALKING_ART, WALKING_IDS, isStanding, type StandingId } from './standingFriends';
 import { SCARLET_FISHING, isScarletFishing, fishingMarks, fishingBindingMarks, type FishingArt } from './scarletFishing';
 import { DEFAULT_REGION, region, type RegionId } from './regions';
 import { DEFAULT_SEASON, seasonGround, type SeasonId } from './seasons';
@@ -52,12 +52,14 @@ export class PixelGarden {
   private resizeObserver: ResizeObserver;
   private walkCycle = new ScarletWalkCycle();
   private snowWalkCycle = new ScarletWalkCycle();
+  private standingWalks = new StandingWalkCycles();
   private friendCycles = { peach: new FriendWalkCycle(), lilac: new FriendWalkCycle() };
   private friendArt = new Map<FriendId, Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement }>>();
   private approvedArt = new Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement; sit: HTMLImageElement }>();
   private snowArt = new Map<'se' | 'ne', { idle: HTMLImageElement; walk: HTMLImageElement; sit: HTMLImageElement }>();
-  /** Standing drawings of the friends who have no walking or sitting drawings yet (standingFriends.ts). */
+  /** Standing drawings of the friends who have no sitting drawings yet, and the walks of those who have one (standingFriends.ts). */
   private standingArt = new Map<StandingId, Map<'se' | 'ne', HTMLImageElement>>();
+  private walkingArt = new Map<StandingId, Map<'se' | 'ne', HTMLImageElement>>();
   private fishingArt = new Map<'se'|'ne',HTMLImageElement>();
   private friendsSit?: { se: HTMLCanvasElement; sw: HTMLCanvasElement };
   private friendsSitRear = new Map<FriendId, HTMLImageElement>();
@@ -125,7 +127,7 @@ export class PixelGarden {
       this.drinkingArt = drinkingWaterFrames(this.parkProps.get('drinkingFountain')!.image);
       this.streamBanks = waterBankArt(this.parkProps.get('stream')!.image);
       this.bridgeFront = bridgeFrontArt(this.parkProps.get('bridge')!.image);
-      const [friends, friendsSw, image, approved, dressed, rearSit, snow, standing] = await Promise.all([
+      const [friends, friendsSw, image, approved, dressed, rearSit, snow, standing, walking] = await Promise.all([
         loadPixelAtlas('sprites/garden/garden-friends-sit-v1.png'), loadPixelAtlas('sprites/garden/garden-friends-sit-sw-v1.png'), this.loadImage('sprites/garden/playground-props-v1.png'),
         Promise.all((['se', 'ne'] as const).map(async source => {
           const art = SCARLET_SD.sources[source];
@@ -147,11 +149,13 @@ export class PixelGarden {
           return [source, { idle, walk, sit }] as const;
         })),
         Promise.all(STANDING_IDS.map(async id => [id, new Map(await Promise.all((['se', 'ne'] as const).map(async source => [source, await this.loadImage(STANDING_ART[id][source])] as const)))] as const)),
+        Promise.all(WALKING_IDS.map(async id => [id, new Map(await Promise.all((['se', 'ne'] as const).map(async source => [source, await this.loadImage(WALKING_ART[id]![source])] as const)))] as const)),
       ]);
       if (this.disposed) return;
       approved.forEach(([source, art]) => this.approvedArt.set(source, art));
       snow.forEach(([source, art]) => this.snowArt.set(source, art));
       standing.forEach(([id, art]) => this.standingArt.set(id, art));
+      walking.forEach(([id, art]) => this.walkingArt.set(id, art));
       dressed.forEach(([id, sources]) => this.friendArt.set(id, sources));
       this.friendsSit = { se: friends, sw: friendsSw };
       rearSit.forEach(([id, art]) => this.friendsSitRear.set(id, art));
@@ -300,7 +304,7 @@ export class PixelGarden {
     const facing = seat?.kind === 'seesaw' || seat?.kind === 'picnicTable' || seat?.kind === 'picnicRug' ? scarletDirection(seat.yaw) : turn === 0 || turn === 3 ? 'sw' : 'se';
     const standingOnSeat = (a.phase === 'boarding' || a.phase === 'leaving') && seated < .45;
     // Scarlet2 and Snow White share the 128px canvas, the walking speed and the chair sitting rules. Rapi, Anis and
-    // Neon share the canvas too but only have standing drawings (standingFriends.ts): lifted onto seats standing.
+    // Neon share the canvas too but have no sitting drawings (standingFriends.ts): lifted onto seats standing.
     const standing = isStanding(a.id), tall = a.id === 'character' || a.id === 'snow' || standing;
     const scarletSit = tall && !standing && scarlet2Sitting(seat?.kind, seated, a.phase);
     const drawnSit = scarletSit || (!tall && !!this.friendsSit && seated > 0 && !standingOnSeat);
@@ -318,7 +322,10 @@ export class PixelGarden {
     if (standing && this.standingArt.has(a.id as StandingId)) {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[seated ? facing : scarletDirection(a.yaw)];
       c.save(); c.translate(x + (flipX ? size : 0), y); c.scale(flipX ? -1 : 1, 1);
-      c.drawImage(this.standingArt.get(a.id as StandingId)!.get(source)!, 0, 0, size, size); c.restore();
+      const step = moving && !still ? this.standingWalks.frame(a.id as StandingId) : null;
+      if (step !== null) c.drawImage(this.walkingArt.get(a.id as StandingId)!.get(source)!, step * STANDING.frameSize, 0, STANDING.frameSize, STANDING.frameSize, 0, 0, size, size);
+      else c.drawImage(this.standingArt.get(a.id as StandingId)!.get(source)!, 0, 0, size, size);
+      c.restore();
     } else if (tall && !standing && (a.id === 'snow' ? this.snowArt.size : this.approvedArt.size)) {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[seated ? facing : scarletDirection(a.yaw)];
       const art = a.id === 'snow' ? this.snowArt.get(source)! : this.approvedArt.get(source)!, cycle = a.id === 'snow' ? this.snowWalkCycle : this.walkCycle;
@@ -384,6 +391,7 @@ export class PixelGarden {
       const scarlet = this.life.avatars.get('character')!;
       this.walkCycle.advance(Math.hypot(scarlet.x - previous.x, scarlet.z - previous.z), !this.editor.active && scarlet.phase === 'walking');
       this.snowWalkCycle.advance(Math.hypot(snow.x - snowBefore.x, snow.z - snowBefore.z), !this.editor.active && snow.phase === 'walking');
+      this.standingWalks.advance(this.life.avatars, this.editor.active);
       for (const before of previousFriends) {
         const a = this.life.avatars.get(before.id)!;
         this.friendCycles[before.id].advance(Math.hypot(a.x - before.x, a.z - before.z), !this.editor.active && a.phase === 'walking');

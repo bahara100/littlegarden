@@ -2,7 +2,7 @@
   "character": "라피: 레드 후드",
   "size": "96px 베이스 몸",
   "standingVersion": "rapi-redhood-idle-96-v3",
-  "walking": "없음(정지 그림으로 이동)",
+  "walking": "rapi-redhood-walk-96-v1 (4컷, 6 FPS)",
   "sitting": "없음(정지 그림으로 기구 이용)",
   "frameSize": 128,
   "mirrors": {
@@ -17,6 +17,14 @@
     "idle-ne.png": {
       "source": "docs/art/pixel/rapi-redhood-idle-96-v3/idle-ne.png",
       "sha256": "fa531601f1b207379a059df9e96b1ca1788578eac33ce411fd17b0a0740ab8ed"
+    },
+    "walk-se.png": {
+      "source": "docs/art/pixel/rapi-redhood-walk-96-v1/walk-se.png",
+      "sha256": "1a8cea721229eeb6191b50220cb14d2b7da2163ba5f5cc8517d0f11fd9aaec47"
+    },
+    "walk-ne.png": {
+      "source": "docs/art/pixel/rapi-redhood-walk-96-v1/walk-ne.png",
+      "sha256": "43686a2a853ce6074811444f7bd06bb2f633539a98c05f1c3f111892e389d50f"
     }
   }
 }

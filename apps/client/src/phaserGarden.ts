@@ -27,7 +27,7 @@ import { friendRearSitArt, friendRearSitTexture } from './friendSittingArt';
 import { SCARLET2 as SCARLET_SD, SCARLET2_DIRECTIONS as SCARLET_SD_DIRECTIONS, SCARLET2_SPEED as SCARLET_SD_SPEED, Scarlet2WalkCycle as ScarletWalkCycle } from './scarlet2';
 import { SCARLET2_SIT, scarlet2Sitting } from './scarlet2';
 import { SNOW_WHITE, SNOW_WHITE_SIT } from './snowWhite';
-import { STANDING_ART, isStanding } from './standingFriends';
+import { STANDING, STANDING_ART, StandingWalkCycles, WALKING_ART, isStanding, type StandingId } from './standingFriends';
 import { SCARLET_FISHING, isScarletFishing, fishingMarks, fishingBindingMarks } from './scarletFishing';
 import { loadPixelAtlas } from './pixelAtlas';
 import type { Selection } from './pixelGarden';
@@ -161,6 +161,7 @@ class GardenScene extends Phaser.Scene {
   private ready = false;
   private walkCycle = new ScarletWalkCycle();
   private snowWalkCycle = new ScarletWalkCycle();
+  private standingWalks = new StandingWalkCycles();
   private friendCycles = { peach: new FriendWalkCycle(), lilac: new FriendWalkCycle() };
   private propWidths: number[] = [];
   private parkWidths = new Map<ParkPropKind, number>();
@@ -211,6 +212,7 @@ class GardenScene extends Phaser.Scene {
       this.load.spritesheet(`snow-walk-${source}`, `${base}${art.walk}`, { frameWidth: SNOW_WHITE.frameSize, frameHeight: SNOW_WHITE.frameSize });
     }
     for (const [id, art] of Object.entries(STANDING_ART)) for (const [source, path] of Object.entries(art)) this.load.image(`${id}-idle-${source}`, `${base}${path}`);
+    for (const [id, art] of Object.entries(WALKING_ART)) for (const [source, path] of Object.entries(art)) this.load.spritesheet(`${id}-walk-${source}`, `${base}${path}`, { frameWidth: STANDING.frameSize, frameHeight: STANDING.frameSize });
     for (const [source,path] of Object.entries(SCARLET_FISHING.sources)) this.load.image(`fishing-${source}`,`${base}${path}`);
     for (const id of FRIEND_IDS) this.load.image(friendRearSitTexture(id), `${base}${friendRearSitArt(id)}`);
     for (const id of FRIEND_IDS) for (const source of ['se', 'ne'] as const) {
@@ -531,7 +533,7 @@ class GardenScene extends Phaser.Scene {
     // Drawn seated poses bend the legs themselves, so they only need the seat height above the ground point.
     const facing = seat && seated ? this.seatFacing(seat) : null;
     // Scarlet2 and Snow White share the 128px canvas, the walking speed and the chair sitting rules. Rapi, Anis and
-    // Neon share the canvas too but only have standing drawings (standingFriends.ts): lifted onto seats standing.
+    // Neon share the canvas too but have no sitting drawings (standingFriends.ts): lifted onto seats standing.
     const standing = isStanding(a.id), tall = a.id === 'character' || a.id === 'snow' || standing;
     const friendSit = !tall && !!facing && this.textures.exists('friends-sit');
     // While still standing at the start of sitting down (or end of getting up) the feet stay on the ground.
@@ -555,7 +557,9 @@ class GardenScene extends Phaser.Scene {
     view.sprite.setPosition(x, base).setDepth(z);
     if (tall) {
       const { source, flipX } = SCARLET_SD_DIRECTIONS[facing ?? scarletDirection(a.yaw)], art = a.id === 'snow' ? 'snow-' : '';
-      if (standing) view.sprite.setTexture(`${a.id}-idle-${source}`);
+      const step = standing && moving ? this.standingWalks.frame(a.id as StandingId) : null;
+      if (step !== null) view.sprite.setTexture(`${a.id}-walk-${source}`, step);
+      else if (standing) view.sprite.setTexture(`${a.id}-idle-${source}`);
       else if (isScarletFishing(a)) view.sprite.setTexture(`fishing-${source}`);
       else if (scarletSit) view.sprite.setTexture(`${art}sit-${source}`);
       else if (moving) view.sprite.setTexture(`${art}walk-${source}`, (a.id === 'snow' ? this.snowWalkCycle : this.walkCycle).frame);
@@ -597,6 +601,7 @@ class GardenScene extends Phaser.Scene {
     this.moveSwings(dt, still);
     this.walkCycle.advance(Math.hypot(character.x - before.x, character.z - before.z), !editing && character.phase === 'walking');
     this.snowWalkCycle.advance(Math.hypot(snow.x - snowBefore.x, snow.z - snowBefore.z), !editing && snow.phase === 'walking');
+    this.standingWalks.advance(this.g.life.avatars, editing);
     for (const before of previousFriends) {
       const a = this.g.life.avatars.get(before.id)!;
       this.friendCycles[before.id].advance(Math.hypot(a.x - before.x, a.z - before.z), !editing && a.phase === 'walking');
