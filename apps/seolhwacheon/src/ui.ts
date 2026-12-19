@@ -81,7 +81,7 @@ export class Ui {
 
   /** Called after every drawn frame. Panels are only written when their text changes. */
   frame() {
-    const g = this.game, s = this.scene, day = g.day; $('dusk').style.opacity = (s.night * .6).toFixed(2);
+    const g = this.game, s = this.scene, day = g.day;
     this.text($('date'), `${g.date}일째`); this.text($('phase'), g.phase === 'edit' ? '아침' : g.phase === 'night' ? '밤' : day!.evening ? '저녁' : '낮'); $('progress').style.width = `${g.phase === 'edit' ? 0 : (day?.progress ?? 1) * 100}%`;
     this.text($('money'), g.inn.money.toLocaleString('ko')); this.text($('stars'), String(g.stars)); this.text($('goal'), `/ ${NEXT_STAGE}`); $('stage').style.width = `${Math.min(100, g.stars / NEXT_STAGE * 100)}%`; this.text($('stagetext'), g.stars < NEXT_STAGE ? `2단계까지 별 ${NEXT_STAGE - g.stars}개` : '2단계에 올라설 수 있어요');
     this.html($('guests'), this.cards()); this.html($('tools'), this.tools()); this.hint(); this.popup(); this.overMap(); this.dialogs();
@@ -173,7 +173,7 @@ export class Ui {
         if (!q.path) this.label(`s${i.id}`, 'stop', '<b>길이 끊겼어요</b>', s.screenOf(i.x + z.w / 2, i.z + z.d / 2, 30));
       }
       this.label('spring', '', '<span><span class="chip over">샘 48°</span></span>', s.screenOf(SPRING.x + 2.5, SPRING.z + 2, HILL + 40));
-      if (s.zoom >= 1) for (const p of s.staff()) this.label(`n${p.name}`, 'name', `<b>${p.name}</b>`, s.screenOf(p.x, p.z, 110));
+      if (s.zoom >= 1) for (const p of s.staff()) this.label(`n${p.name}`, 'name', `<b>${p.name}</b>`, s.screenOf(p.x, p.z, 92));
     }
     for (const [k, el] of this.labels) if (!el.dataset.used) { el.remove(); this.labels.delete(k); this.shown.delete(el); }
   }

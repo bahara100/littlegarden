@@ -10,6 +10,8 @@ import { joins } from './water';
 
 type Image = Phaser.GameObjects.Image;
 export const ZOOMS = [.25, .5, 1, 2] as const;
+/** The colour that lies over everything at a given hour: 0 is day, 1 is night. */
+const duskOf = (n: number) => [0x80, 0x94, 0xd0].reduce((c, v) => c * 256 + Math.round(255 - (255 - v) * n * .78), 0);
 /** Map point to world pixels; h is the height above the inn's floor. */
 export const at = (x: number, z: number, h = 0): [number, number] => [(x - z) * 32, (x + z) * 16 - h];
 const STAND = 100;                                                                        // depth of standing things is this plus x + z
@@ -152,6 +154,8 @@ export class InnScene extends Phaser.Scene {
       for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) {
         const tx = x + i * 3 + .6 + rnd() * 1.8, tz = z + j * 3 + .6 + rnd() * 1.8, p = rnd(), q = rnd(), n = Math.floor(rnd() * 5);
         if (mine || p > wood || (tx > ROAD.x0 - 1.5 && tx < ROAD.x1 + 1.5 && tz > ROAD.z0)) continue;
+        // Nor so close behind a wall that its branches would reach through.
+        if (use(Math.floor((tx + 2.3) / PLOT), Math.floor(tz / PLOT)) === 'in' || use(Math.floor(tx / PLOT), Math.floor((tz + 2.3) / PLOT)) === 'in') continue;
         if ([1, 2, 3, 4, 5, 6].some(k => { const a = Math.floor((tx - k) / PLOT), b = Math.floor((tz - k) / PLOT); return use(a, b) === 'in' || use(a, b) === 'hill'; })) continue;
         out.push(this.image(q < .8 ? `pine-${n}` : q < .9 ? `bare-${n % 3}` : q < .96 ? `bamboo-${n % 2}` : `rock-${n % 2}`, tx, tz, h, STAND + tx + tz));
       }
@@ -172,7 +176,7 @@ export class InnScene extends Phaser.Scene {
       out.push(...mine); this.originals.set(i.id, mine); this.parts.set(i.id, { item: i, names, top: top || STAND + i.x + i.z });
       if (i.kind === 'tub') {
         for (const c of cellsOf(i)) tubs.add(c); const size = sizeOf(i.kind, i.turn);
-        for (let z = i.z - 1; z <= i.z + size.d; z++) for (let x = i.x - 1; x <= i.x + size.w; x++) if (useAt(inn, x, z) === 'in' && !wet.has(cell(x, z))) { wet.add(cell(x, z)); out.push(this.image(`slate-${(x * 3 + z * 5) % 4}`, x, z, 0, .5)); }
+        for (let z = i.z - 1; z <= i.z + size.d; z++) for (let x = i.x - 1; x <= i.x + size.w; x++) if (useAt(inn, x, z) === 'in' && !wet.has(cell(x, z))) { wet.add(cell(x, z)); out.push(this.image(`slate-${(x * 3 + z * 5) % 8}`, x, z, 0, .5)); }
         if (look !== 'dry') for (let k = 0; k < 4; k++) { const p = spot(i, 1.1 + k * .95, 1 + k % 2 * 1.4); this.puff(...at(p.x, p.z, 24), k / 4); }
       }
     }
@@ -195,6 +199,17 @@ export class InnScene extends Phaser.Scene {
     }
   }
   private lamps: Image[] = [];
+  /** Windows, lanterns and fires keep their own light: their bright pixels lie once more over the picture, without the colour of the night. */
+  private shining: Image[] = []; private dusk = -1;
+  private shine() {
+    this.shining.forEach(i => i.destroy()); this.shining = []; this.dusk = -1;
+    for (const i of [...this.land, ...this.built, ...this.lamps]) if (this.textures.get('atlas').has(`lit-${i.frame.name}`)) this.shining.push(this.add.image(i.x, i.y, 'atlas', `lit-${i.frame.name}`).setOrigin(0).setDepth(i.depth + .0005));
+  }
+  private nightfall() {
+    const n = Math.round(this.night * 40) / 40; if (n === this.dusk) return; this.dusk = n; const c = duskOf(n);
+    for (const i of [...this.land, ...this.built, ...this.lamps, ...this.steam.map(s => s.img)]) if (i.blendMode !== Phaser.BlendModes.ADD) i.setTint(c);
+    this.ludmilla?.body.setTint(c); for (const i of this.shining) i.setVisible(n > 0).setAlpha(n);
+  }
   private puff(x: number, y: number, t: number) { this.steam.push({ img: this.add.image(x, y, 'atlas', 'puff').setDepth(930).setAlpha(0), x, y, t }); }
 
   // ---------- every frame ----------
@@ -202,10 +217,10 @@ export class InnScene extends Phaser.Scene {
     const g = this.game_, dt = Math.min(ms, 250) / 1000; g.tick(ms / 1000);
     if (this.version !== g.version) {
       const key = [...g.inn.plots].join('|'); if (key !== this.landKey) { this.landKey = key; this.buildLand(); }
-      this.version = g.version; this.buildThings(); this.ghostKey = 'old'; this.placeManagers();
+      this.version = g.version; this.buildThings(); this.shine(); this.ghostKey = 'old'; this.placeManagers();
     }
     if (this.dayRef !== g.day) { this.dayRef = g.day; for (const v of this.views.values()) this.drop(v); this.views.clear(); this.pops.forEach(p => p.img.destroy()); this.pops = []; }
-    const night = this.night; for (const i of this.glows) i.setAlpha(.1 + night * .75); for (const i of this.lamps) if (i.getData('glow')) i.setAlpha(.2 + night * .75);
+    this.nightfall(); const night = this.night; for (const i of this.glows) i.setAlpha(.08 + night * .5); for (const i of this.lamps) if (i.getData('glow')) i.setAlpha(.2 + night * .75);
     for (const s of this.steam) { s.t = (s.t + dt * .22) % 1; s.img.setPosition(Math.round(s.x + Math.sin(s.t * 6 + s.x) * 5), Math.round(s.y - s.t * 46)).setScale(1 + s.t).setAlpha(Math.sin(s.t * Math.PI) * .5); }
     if (g.day) for (const guest of g.day.guests) this.person(guest);
     this.popUp(dt); this.wander(dt); this.marks(); this.showGhost(); this.showGrid();
@@ -229,7 +244,7 @@ export class InnScene extends Phaser.Scene {
     let name = `${look}-idle-${side}`, up = 0;
     if (pose === 'soak' || pose === 'sleep') name = `${look}-head`; else if (pose === 'sit') name = `${look}-sit-${side}`;
     else if (pose === 'walk') { if (has(`${look}-walk-${side}-${step}`)) name = `${look}-walk-${side}-${step}`; else up = step % 2; }
-    this.setPic(v.body, name, px, py - up, flip); return [px, py] as const;
+    this.setPic(v.body, name, px, py - up, flip); v.body.setTint(duskOf(this.night)); return [px, py] as const;
   }
   private person(g: Guest) {
     let v = this.views.get(g); const shown = g.state !== 'coming' && g.state !== 'gone';
@@ -238,7 +253,7 @@ export class InnScene extends Phaser.Scene {
     const [px, py] = this.pose(v, lookOf(g.who), g.pose, g.dir, g.x, g.z, g.lift);
     let depth = STAND + g.x + g.z;
     if (g.within?.kind === 'tub') { const s = g.x - g.z; depth = Math.max(...partsOf('tub', g.within.turn).flatMap(n => stripsOf(n).filter(p => Math.abs((p.dx + 16) / 32 + g.within!.x - g.within!.z - s) < 1.6).map(p => p.depth))) + STAND + g.within.x + g.within.z + .05 + (g.x + g.z) * .001; }
-    v.body.setDepth(depth); v.ripple.setVisible(g.pose === 'soak'); if (g.pose === 'soak') { this.setPic(v.ripple, 'ripple', px, py); v.ripple.setDepth(depth + .001); }
+    v.body.setDepth(depth); v.ripple.setVisible(g.pose === 'soak'); if (g.pose === 'soak') { this.setPic(v.ripple, 'ripple', px, py); v.ripple.setDepth(depth + .001).setTint(duskOf(this.night)); }
     const wish = g.ordering ? 'say-dots' : g.state !== 'free' || !g.wish ? null : g.wish === 'bath' ? `want-${g.who.want}` : `want-${g.who.foodIcon}${g.who.portions > 1 ? g.who.portions : ''}`;
     v.bubble.setVisible(!!wish && this.zoom > .3 && !(this.game_.phase === 'night'));
     if (wish) { const k = this.zoom < 1 ? 1 / this.zoom : 1; this.setPic(v.bubble, wish, px, py - 96, false, k); v.bubble.setDepth(940 + (g.x + g.z) * .01); }
@@ -248,7 +263,7 @@ export class InnScene extends Phaser.Scene {
     this.pops = this.pops.filter(p => { p.t += dt; if (p.t > 1.8) { p.img.destroy(); return false; } const k = this.zoom < 1 ? 1 / this.zoom : 1; this.setPic(p.img, p.img.frame.name, Math.round(p.x), Math.round(p.y - Math.min(1, p.t * 2) * 14), false, k); p.img.setAlpha(Math.min(1, (1.8 - p.t) * 3)); return true; });
   }
 
-  // ---------- the two who run the inn (stand-ins until they are drawn) ----------
+  // ---------- the two who run the inn ----------
   private placeManagers() {
     const { inn, survey: s } = this.game_, desk = inn.items.find(i => i.kind === 'desk');
     if (desk) { this.ludmilla ??= this.makeView('ludmilla'); const p = spot(desk, 2.5, .68); this.pose(this.ludmilla, 'ludmilla', 'stand', (['sw', 'se', 'ne', 'nw'] as const)[desk.turn], p.x, p.z, 0); this.ludmilla.body.setDepth(STAND + p.x + p.z).setVisible(true); } else this.ludmilla?.body.setVisible(false);

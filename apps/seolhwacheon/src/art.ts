@@ -18,11 +18,17 @@ import snowSitSe from '../../client/public/sprites/snow-white/v3/sit-se.png';
 import snowSitNe from '../../client/public/sprites/snow-white/v3/sit-ne.png';
 import neonIdleSe from '../../client/public/sprites/neon/v1/idle-se.png';
 import neonIdleNe from '../../client/public/sprites/neon/v1/idle-ne.png';
+// The two who run the inn are not in the park; their approved drawings are copied here by docs/seolhwacheon/source/game_art.py.
+import ludmillaIdleSe from './art/ludmilla-idle-se.png';
+import ludmillaIdleNe from './art/ludmilla-idle-ne.png';
+import micaIdleSe from './art/mica-idle-se.png';
+import micaIdleNe from './art/mica-idle-ne.png';
 
 export const FACES: Record<string, string> = { scarlet: scarletIdleSe, snow: snowIdleSe, neon: neonIdleSe };
 const SHEETS: Record<string, string> = {
   'scarlet-idle-se': scarletIdleSe, 'scarlet-idle-ne': scarletIdleNe, 'scarlet-walk-se': scarletWalkSe, 'scarlet-walk-ne': scarletWalkNe, 'scarlet-sit-se': scarletSitSe, 'scarlet-sit-ne': scarletSitNe,
   'snow-idle-se': snowIdleSe, 'snow-idle-ne': snowIdleNe, 'snow-walk-se': snowWalkSe, 'snow-walk-ne': snowWalkNe, 'snow-sit-se': snowSitSe, 'snow-sit-ne': snowSitNe, 'neon-idle-se': neonIdleSe, 'neon-idle-ne': neonIdleNe,
+  'ludmilla-idle-se': ludmillaIdleSe, 'ludmilla-idle-ne': ludmillaIdleNe, 'mica-idle-se': micaIdleSe, 'mica-idle-ne': micaIdleNe,
 };
 
 /** One picture: where it lies in its texture, and its offset from the map point it belongs to. */
