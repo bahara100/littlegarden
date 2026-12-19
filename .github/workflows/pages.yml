@@ -1,9 +1,11 @@
 name: Publish game to Pages
 # Publishes two sites from one Pages deployment, each from the newest commit whose Verify run (type check, rule tests,
 # build, screen tests) passed, so a broken game never reaches either:
-#   https://bahara100.github.io/littlegarden/          the real game, from main
+#   https://bahara100.github.io/littlegarden/          the real site, from main
 #   https://bahara100.github.io/littlegarden/preview/  the test site, from the `preview` branch (VITE_PREVIEW=1: own
-#                                                     saves, a "미리보기" badge, kept out of search results)
+#                                                     saves, a "미리보기" mark, kept out of search results)
+# Each site opens the onsen inn game: its front page leads to seolhwacheon/. The park game is in park/
+# (apps/client/vite.config.ts builds all three).
 # Push a commit to `preview` first (git push origin main:preview --force) to look at it before it goes to main.
 # Run it by hand (workflow_dispatch) to redeploy both.
 on:

@@ -1,9 +1,9 @@
 import { build, defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
-import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { availableParallelism } from 'node:os';
-import { join, relative, resolve, sep } from 'node:path';
+import { join, relative, sep } from 'node:path';
 
 /**
  * public/ also holds art review pages and old sprite versions for the dev server. The built game keeps only what it
@@ -81,22 +81,40 @@ function previewMark(): Plugin {
   };
 }
 
-/** The test site also carries the separate onsen inn game (apps/seolhwacheon) at /preview/seolhwacheon/. The real game never does. */
-function previewInn(): Plugin {
-  let outDir = '';
+/**
+ * One build is the whole site:
+ *   dist/index.html      sends every visitor on to the onsen inn game
+ *   dist/seolhwacheon/   설화천, the onsen inn game (apps/seolhwacheon, its own build)
+ *   dist/park/           작은 쉼표, the park game built here. Its saves belong to the host, not to the folder, so they are still found.
+ * `vite preview` and the screen tests serve dist/park only.
+ */
+const SITE = fileURLToPath(new URL('./dist', import.meta.url));
+const FRONT_PAGE = `<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>설화천: 눈꽃 온천 여관</title>
+  <script>location.replace('seolhwacheon/');</script>
+  <meta http-equiv="refresh" content="0; url=seolhwacheon/">
+</head>
+<body><p><a href="seolhwacheon/">설화천으로 가기</a></p></body>
+</html>
+`;
+function wholeSite(): Plugin {
   return {
-    name: 'preview-inn',
+    name: 'whole-site',
     apply: 'build',
-    configResolved(config) { outDir = resolve(config.root, config.build.outDir); },
+    buildStart() { rmSync(SITE, { recursive: true, force: true }); },
     closeBundle: {
       order: 'post', sequential: true,
       async handler() {
-        if (!process.env.VITE_PREVIEW) return;
+        writeFileSync(join(SITE, 'index.html'), FRONT_PAGE);
         const root = fileURLToPath(new URL('../seolhwacheon', import.meta.url));
-        await build({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'warn', build: { outDir: join(outDir, 'seolhwacheon'), emptyOutDir: true } });
+        await build({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'warn', build: { outDir: join(SITE, 'seolhwacheon'), emptyOutDir: true } });
       },
     },
   };
 }
 
-export default defineConfig({ base: './', plugins: [gameFilesOnly(), previewMark(), previewInn()], build: { chunkSizeWarningLimit: 1500 /* the Phaser chunk is ~1.4 MB and loads after the page */, rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)) } } } });
+export default defineConfig({ base: './', plugins: [gameFilesOnly(), previewMark(), wholeSite()], build: { outDir: 'dist/park', chunkSizeWarningLimit: 1500 /* the Phaser chunk is ~1.4 MB and loads after the page */, rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)) } } } });

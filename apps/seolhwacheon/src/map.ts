@@ -17,6 +17,8 @@ const ROAD_PLOTS = new Set(['2,3', '2,4', '2,5', '2,6']);
 export const hasRoad = (key: string) => ROAD_PLOTS.has(key);
 /** Where guests come into view and leave it again. */
 export const VILLAGE = cell(30, 54);
+/** The snowman in the front yard, and the road tile beside it. */
+export const SNOWMAN = { x: 26.2, z: 41.4 } as const, BESIDE_SNOWMAN = cell(29, 41);
 /** The one thing that never moves. */
 export const SPRING = { x: 40, z: 5, w: 5, d: 4 } as const;
 export const isSpring = (x: number, z: number) => x >= SPRING.x && x < SPRING.x + SPRING.w && z >= SPRING.z && z < SPRING.z + SPRING.d;

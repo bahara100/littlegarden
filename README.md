@@ -114,11 +114,11 @@ npm.cmd run test:e2e
 
 GitHub의 Verify는 이 게임의 검사·테스트·빌드·화면 테스트를 돌리고, 화면 테스트가 실패하면 보고서를 7일간 남깁니다.
 
-빌드 결과는 `apps/client/dist`입니다. GitHub Pages 하위 경로를 위해 상대 base를 씁니다. 첫 화면 코드는 약 45KB이고, Phaser(약 1.4MB)는 화면이 뜬 뒤 따로 불러옵니다(`?renderer=canvas`는 Phaser를 받지 않습니다).
+빌드 결과는 `apps/client/dist`입니다. `index.html`은 첫 주소에서 설화천으로 넘겨 주는 페이지, `seolhwacheon/`은 설화천(온천 여관 게임), `park/`는 이 공원 게임입니다(`vite.config.ts`의 `wholeSite`). 화면 테스트는 `park/`만 띄웁니다. GitHub Pages 하위 경로를 위해 상대 base를 씁니다. 첫 화면 코드는 약 45KB이고, Phaser(약 1.4MB)는 화면이 뜬 뒤 따로 불러옵니다(`?renderer=canvas`는 Phaser를 받지 않습니다).
 
 ## 배포 (GitHub Pages)
 
-저장소: https://github.com/bahara100/littlegarden · 게임: https://bahara100.github.io/littlegarden/
+저장소: https://github.com/bahara100/littlegarden · 첫 주소(설화천으로 넘어감): https://bahara100.github.io/littlegarden/ · 공원 게임: https://bahara100.github.io/littlegarden/park/
 
 push마다 `verify.yml`(Verify)이 타입 검사·규칙 테스트·빌드·화면 테스트를 돌리고, main의 Verify가 **통과했을 때만** `.github/workflows/pages.yml`이 배포합니다(Settings → Pages → Source: GitHub Actions). 검사가 늦게 끝난 옛 커밋은 더 새 커밋을 덮어쓰지 않도록 배포를 건너뜁니다. Actions 화면에서 Pages를 직접 실행하면 지금의 main을 다시 배포합니다. 두 작업 모두 `ubuntu-24.04`로 고정했습니다. GitHub CLI(`gh`)로 로그인해 두면 `gh run list`로 최근 검사·배포 결과를, `gh run view <번호> --log-failed`로 실패한 단계의 로그를 볼 수 있습니다.
 

@@ -1,7 +1,7 @@
 import { BEDS, CUSHIONS, facing, PORTIONS, SOAKS, spot, type Item } from './facilities';
 import { likes, randomFrom, WANT_NAME, type Booking } from './guests';
 import type { Inn, Survey } from './inn';
-import { cell, cellX, cellZ, neighbours, ROAD, VILLAGE, type Dir } from './map';
+import { BESIDE_SNOWMAN, cell, cellX, cellZ, neighbours, ROAD, SNOWMAN, VILLAGE, type Dir } from './map';
 import { heatOf } from './water';
 
 /** Seconds; chapter 3 of the plan. */
@@ -14,7 +14,7 @@ const LAST_BATH = FULL_DAY - 26;
 export const NEXT_STAGE = 35;
 
 export type Pose = 'stand' | 'walk' | 'sit' | 'soak' | 'sleep';
-export type State = 'coming' | 'line' | 'room' | 'free' | 'going' | 'soak' | 'table' | 'bed' | 'leaving' | 'gone';
+export type State = 'coming' | 'line' | 'room' | 'free' | 'going' | 'soak' | 'play' | 'table' | 'bed' | 'leaving' | 'gone';
 export interface Guest {
   who: Booking; night: boolean;
   /** Wanted a bed but there was none. */
@@ -97,7 +97,7 @@ export class Day {
     this.over = true;
     for (const g of this.guests) {
       this.finishMeal(g); if (g.state === 'soak') this.finishBath(g);
-      if (!g.bathed) g.misses.bath ??= '탕에 들어갈 시간이 없었어요';
+      if (!g.bathed) g.misses.bath ??= g.who.plays ? '마당에서 놀 시간이 없었어요' : '탕에 들어갈 시간이 없었어요';
       if (!g.ate) g.misses.food ??= '저녁을 먹을 시간이 없었어요';
       if (g.bed) this.lie(g); else g.state = 'gone';
       g.wish = null; g.ordering = false;
@@ -130,8 +130,8 @@ export class Day {
     g.target = to; g.hop = null; g.wait = 0;
     if (way?.length) { g.path = way; g.pose = 'walk'; g.then = then; } else { g.path = []; g.pose = 'stand'; g.then = null; then(); }
   }
-  private hopTo(g: Guest, x: number, z: number, lift: number, pose: Pose, then: () => void) {
-    this.face(g, { x, z }); g.hop = { fx: g.x, fz: g.z, fl: g.lift, tx: x, tz: z, tl: lift, t: 0, pose }; g.pose = 'stand'; g.then = then;
+  private hopTo(g: Guest, x: number, z: number, lift: number, pose: Pose, then: () => void, during: Pose = 'stand') {
+    this.face(g, { x, z }); g.hop = { fx: g.x, fz: g.z, fl: g.lift, tx: x, tz: z, tl: lift, t: 0, pose }; g.pose = during; g.then = then;
   }
   private pause(g: Guest, seconds: number, then: () => void) { g.wait = seconds; g.then = then; }
   private pop(g: Guest, icon: Pop['icon']) { this.pops.push({ icon, x: g.x, z: g.z, lift: g.lift }); }
@@ -166,7 +166,7 @@ export class Day {
   }
 
   // ---------- deciding ----------
-  private release(g: Guest) { g.state = 'free'; g.freeFor = 0; g.bath = null; g.seat = -1; g.target = this.cellOf(g); this.setWish(g); if (!this.evening || g.wish) this.stroll(g); }
+  private release(g: Guest) { g.state = 'free'; g.freeFor = 0; g.bath = null; g.seat = -1; g.target = this.cellOf(g); if (g.who.plays) { this.play(g); return; } this.setWish(g); if (!this.evening || g.wish) this.stroll(g); }
   private setWish(g: Guest) {
     if (!g.bathed && this.time > LAST_BATH) { g.bathed = true; g.misses.bath = '탕에 들어갈 시간이 없었어요'; }
     g.wish = this.evening && !g.ate ? 'food' : !g.bathed ? 'bath' : null;
@@ -227,6 +227,25 @@ export class Day {
     if (likes(g.who.want, heatOf(heat))) { g.stars.bath = true; this.pop(g, 'star'); } else { g.misses.bath = `${WANT_NAME[g.who.want]}을 바랐는데 ${heat}도였어요`; this.pop(g, 'miss'); }
     if (ask === 'bath46') { if (heat === 46) { g.stars.ask = true; this.pop(g, 'star'); } else g.misses.ask = `들어간 탕은 ${heat}도였어요`; }
     if (ask === 'alone') { if (g.alone) { g.stars.ask = true; this.pop(g, 'star'); } else g.misses.ask = '다른 손님이 들어와서 북적였어요'; }
+  }
+
+  // ---------- the yard ----------
+  /** Momo and Lulu never bathe: they chase each other around the snowman until dusk, which is their first star. */
+  private play(g: Guest) {
+    const STEPS = 8, first = g.who.cast === 'momo', point = (n: number) => { const a = (n % STEPS + (first ? 0 : .5)) / STEPS * Math.PI * 2; return [SNOWMAN.x + Math.cos(a) * 1.5, SNOWMAN.z + Math.sin(a) * 1.5] as const; };
+    const run = (n: number) => {
+      if (n && n % (STEPS * 3) === 0) { cheer(n, 2); return; }
+      const [x, z] = point(n); this.hopTo(g, x, z, 0, 'stand', () => run(n + 1), 'walk');
+    };
+    /** After three laps: two jumps on the spot and a short rest. */
+    const cheer = (n: number, left: number) => {
+      const dir: Dir = first ? 'se' : 'sw';
+      if (left) { this.hopTo(g, g.x, g.z, 0, 'stand', () => cheer(n, left - 1)); g.dir = dir; return; }
+      if (!g.bathed) { g.bathed = true; g.stars.bath = true; this.pop(g, 'star'); }
+      if (this.time > DAYTIME - 8) { this.hopTo(g, cellX(BESIDE_SNOWMAN) + .5 + g.sx, cellZ(BESIDE_SNOWMAN) + .5 + g.sz, 0, 'stand', () => this.leave(g)); return; }
+      this.pause(g, 1.2 + this.rnd() * 2.5, () => { const [x, z] = point(n); this.hopTo(g, x, z, 0, 'stand', () => run(n + 1), 'walk'); });
+    };
+    g.state = 'going'; this.walkTo(g, BESIDE_SNOWMAN, () => { g.state = 'play'; run(0); });
   }
 
   // ---------- meal ----------

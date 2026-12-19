@@ -1,6 +1,6 @@
 import { Day, earnings, NEXT_STAGE, type Bath, type Guest, type Result } from './day';
 import { FACILITIES, PRICE, sizeOf, type Item, type Kind, type Turn } from './facilities';
-import { bookings, likes, type Booking, type Regular } from './guests';
+import { bookings, EVERYONE, likes, type Booking, type Regular } from './guests';
 import { addBridge, addChannel, blockedBecause, bridgeBlocked, cannotTake, channelBlocked, copyInn, firstInn, History, lift, move, openPlot, place, putAway, survey, switchPlot, turned, type Inn, type Part, type Survey } from './inn';
 import { cell } from './map';
 import { heatOf } from './water';
@@ -17,7 +17,7 @@ export interface Preview { why: string | null; heat: number | null; path: boolea
 /** The whole test version without drawing: building in the morning, the running day, the settlement at night. */
 export class Game {
   inn = firstInn(); survey: Survey = survey(this.inn); readonly history = new History();
-  phase: Phase = 'edit'; date = 1; stars = 0; crowd = 6; booked: Booking[] = []; day: Day | null = null; settlement: Settlement | null = null;
+  phase: Phase = 'edit'; date = 1; stars = 0; crowd = EVERYONE; booked: Booking[] = []; day: Day | null = null; settlement: Settlement | null = null;
   tool: Tool = { kind: 'look' };
   /** 0 paused, 1 normal, 3 fast. */
   speed = 1;

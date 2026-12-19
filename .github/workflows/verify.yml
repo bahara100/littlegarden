@@ -47,7 +47,7 @@ jobs:
         if: steps.scope.outputs.skip != 'all'
       - run: npm test
         if: steps.scope.outputs.skip != 'all'
-      # The separate onsen inn game, published with the test site only (apps/client/vite.config.ts): types, rules and a
+      # The onsen inn game, which the site opens with (apps/client/vite.config.ts): types, rules and a
       # build, so a broken one never stops the deployment of both sites. A few seconds, so always.
       - run: npm run test:inn && npm run build:inn
         if: steps.scope.outputs.skip != 'all'

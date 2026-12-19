@@ -1,5 +1,5 @@
 """Art of the first test version: facilities, ground, buildings and trees drawn with fine.py and things.py; people without drawings yet, tags and bubbles.
-Writes apps/seolhwacheon/src/art/{atlas.png, atlas.json, icon-*.png, ludmilla-*.png, mica-*.png}. Run here: py game_art.py"""
+Writes apps/seolhwacheon/src/art/{atlas.png, atlas.json, icon-*.png, ludmilla-*.png, mica-*.png, blanc-*.png, noir-*.png, rapunzel-*.png}. Run here: py game_art.py"""
 import json
 import math
 import os
@@ -186,14 +186,21 @@ for who, (style, tone) in LOOKS.items():
 for side in ('se', 'ne'):
     os.remove(f'{TMP}cut-{side}.png')
 
-# The two who run the inn: their approved drawings, copied as they are. They work here, so they need no seat, no bath and no bed.
-for who, folder in (('ludmilla', 'ludmilla-winter-owner-idle-96-v1'), ('mica', 'mica-snow-buddy-idle-96-v1')):
+# The two who run the inn and two guests: their approved standing drawings and walks, copied as they are.
+# Ludmilla and Mica work here, so they need no seat, no bath and no bed.
+for who, name in (('ludmilla', 'ludmilla-winter-owner'), ('mica', 'mica-snow-buddy'), ('blanc', 'blanc-baekmyo'), ('noir', 'noir-heukmyo')):
     for side in ('se', 'ne'):
-        shutil.copyfile(f'{ART}{folder}/idle-{side}.png', f'{OUT}{who}-idle-{side}.png')
+        shutil.copyfile(f'{ART}{name}-idle-96-v1/idle-{side}.png', f'{OUT}{who}-idle-{side}.png')
+        shutil.copyfile(f'{ART}{name}-walk-simple-96-v1/walk-{side}.png', f'{OUT}{who}-walk-{side}.png')
+# Rapunzel has no walk yet. The others who come as guests are taken from the park's folder by art.ts.
+for side in ('se', 'ne'):
+    shutil.copyfile(f'{ART}rapunzel-sanctuary-idle-96-v1/idle-{side}.png', f'{OUT}rapunzel-idle-{side}.png')
 
 # Heads only, for the water and the futon: the head layers of the approved drawings (row 76 is the neck).
-for who, layer, game in (('neon', 'neon-vision-eye-idle-96-v1', 'neon/v1'), ('scarlet', 'scarlet2-base-v2', 'scarlet2/approved-v6'), ('snow', 'snow-white-idle-96-v2', 'snow-white/v3')):
-    mask = Image.open(ART + layer + '/head-se.png').convert('RGBA').getchannel('A'); im = Image.new('RGBA', (128, 128)); im.paste(Image.open(SPR + game + '/idle-se.png').convert('RGBA'), (0, 0), mask); frames[f'{who}-head'] = (im.crop((0, 0, 128, 80)), -64, -76)
+for who, layer, idle in (('neon', 'neon-vision-eye-idle-96-v1', SPR + 'neon/v1'), ('scarlet', 'scarlet2-base-v2', SPR + 'scarlet2/approved-v6'), ('snow', 'snow-white-idle-96-v2', SPR + 'snow-white/v3'),
+                         ('blanc', 'blanc-baekmyo-idle-96-v1', ART + 'blanc-baekmyo-idle-96-v1'), ('noir', 'noir-heukmyo-idle-96-v1', ART + 'noir-heukmyo-idle-96-v1'),
+                         ('rapi', 'rapi-redhood-idle-96-v3', SPR + 'rapi/v1'), ('anis', 'anis-star-idle-96-v1', SPR + 'anis/v1'), ('rapunzel', 'rapunzel-sanctuary-idle-96-v1', ART + 'rapunzel-sanctuary-idle-96-v1')):
+    mask = Image.open(ART + layer + '/head-se.png').convert('RGBA').getchannel('A'); im = Image.new('RGBA', (128, 128)); im.paste(Image.open(idle + '/idle-se.png').convert('RGBA'), (0, 0), mask); frames[f'{who}-head'] = (im.crop((0, 0, 128, 80)), -64, -76)
 for who, (style, tone) in LOOKS.items():
     frames[f'{who}-head'] = (frames[f'{who}-idle-se'][0].crop((0, 0, 96, 53)), -48, -52)
 

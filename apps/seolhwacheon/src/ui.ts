@@ -8,7 +8,7 @@ import starOn from './art/icon-star.png';
 import { DAYTIME, NEXT_STAGE, type Guest } from './day';
 import { FACILITIES, PORTIONS, PRICE, sizeOf, TUB_SEATS, type Item } from './facilities';
 import type { Game } from './game';
-import { WANT_NAME } from './guests';
+import { EVERYONE, WANT_NAME } from './guests';
 import { canBeIndoor, cannotTake, plotBlocked, priceOf, switchBlocked, type Part } from './inn';
 import { cellX, cellZ, GRID, heightAt, HILL, isRoad, isSpring, landOf, PLOT, plotKey, SIZE, SPRING } from './map';
 import { at, type InnScene } from './scene';
@@ -29,8 +29,8 @@ export class Ui {
     // Buttons are drawn again whenever something changes, so clicks are caught on the panels.
     for (const id of ['tools', 'popup', 'guests', 'ask', 'night', 'lab']) $(id).addEventListener('click', e => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-do]'); if (b && !(b as HTMLButtonElement).disabled) this.act(b.dataset.do!, b.dataset.with ?? ''); });
     $('ask').addEventListener('close', () => { game.asking = false; }); $('night').addEventListener('cancel', e => e.preventDefault());
-    $('lab').querySelector('div')!.innerHTML = `<label><input type="checkbox" id="crowd"> 내일부터 손님 30명</label><button data-do="gift">돈 500송이 받기</button><button data-do="skip">오늘 하루 건너뛰기</button><button data-do="restart">처음부터 다시</button>`;
-    $<HTMLInputElement>('crowd').addEventListener('change', e => game.setCrowd((e.target as HTMLInputElement).checked ? 30 : 6));
+    $('lab').querySelector('div')!.innerHTML = `<label><input type="checkbox" id="crowd"> 내일부터 손님 30명</label><button data-do="gift">돈 500송이 받기</button><button data-do="skip">오늘 하루 건너뛰기</button><button data-do="restart">처음부터 다시</button><a href="../park/">작은 쉼표(공원)로 가기</a>`;
+    $<HTMLInputElement>('crowd').addEventListener('change', e => game.setCrowd((e.target as HTMLInputElement).checked ? 30 : EVERYONE));
     addEventListener('keydown', e => this.key(e)); this.minimapClicks();
   }
   private act(what: string, arg: string) {
@@ -98,7 +98,7 @@ export class Ui {
   // ---------- panels ----------
   private stateOf(x: Guest) {
     switch (x.state) {
-      case 'coming': return '마을에서 오는 중'; case 'line': return '열쇠를 기다려요'; case 'room': return '방에 짐을 푸는 중'; case 'soak': return '탕에서 쉬는 중'; case 'table': return x.ordering ? '음식을 기다려요' : '식사하는 중';
+      case 'coming': return '마을에서 오는 중'; case 'line': return '열쇠를 기다려요'; case 'room': return '방에 짐을 푸는 중'; case 'soak': return '탕에서 쉬는 중'; case 'play': return '마당에서 노는 중'; case 'table': return x.ordering ? '음식을 기다려요' : '식사하는 중';
       case 'bed': return '잠들었어요'; case 'leaving': return x.night ? '방으로 가는 중' : '돌아가는 길'; case 'gone': return '돌아갔어요'; case 'going': return x.wish === 'food' ? '식사하러 가는 중' : '탕으로 가는 중';
       default: return x.wish ? '안내를 기다려요!' : x.ate ? '잠시 쉬고 있어요' : '저녁을 기다려요';
     }
@@ -111,7 +111,7 @@ export class Ui {
       out.push(`<button class="panel card${wait ? ' wait' : ''}${x && g.guest === x ? ' picked' : ''}" data-do="guest" data-with="${b.key}" ${can ? '' : 'disabled'}><span class="face"><img src="${FACES[r.id]}" alt="" style="left: ${face[0]}px; top: ${face[1]}px"></span><span class="top">${r.name}<span class="chip ${!x || x.night ? 'night' : 'day'}">${!x ? '숙박 희망' : x.night ? '숙박' : '당일'}</span></span><span class="food"><span class="chip ${r.want}">${WANT_NAME[r.want]}</span> <img src="${FOOD[r.foodIcon]}" width="16" height="16" alt="" style="vertical-align:-3px"> ${r.portions > 1 ? `${r.portions}인분` : r.short}</span><span class="ask">${r.askText}</span><span class="state">${x && g.phase !== 'edit' && x.state !== 'coming' ? `<b>${this.stateOf(x)}</b>` : `<b class="${ready.ok ? 'ok' : 'no'}">${ready.ok ? '✓' : '✕'} ${ready.text}</b>`}${starRow(x ? [x.stars.bath, x.stars.food, x.stars.ask] : [false, false, false])}</span></button>`);
     }
     const rest = g.booked.filter(b => !b.regular), day = g.day, of = (f: (x: Guest) => boolean) => day ? day.guests.filter(x => !x.who.regular && f(x)).length : 0;
-    out.push(`<div class="panel others"><b>알아서 쉬는 손님 ${rest.length}명</b>${day && g.phase === 'day' ? `탕 ${of(x => x.state === 'soak')} · 식사 ${of(x => x.state === 'table')} · 돌아감 ${of(x => x.state === 'gone')}` : `숙박 희망 ${rest.filter(b => b.night).length} · 당일 ${rest.filter(b => !b.night).length}`}</div>`);
+    out.push(`<div class="panel others"><b>알아서 쉬는 손님 ${rest.length}명</b>${day && g.phase === 'day' ? `탕 ${of(x => x.state === 'soak')} · 마당 ${of(x => x.state === 'play')} · 식사 ${of(x => x.state === 'table')} · 돌아감 ${of(x => x.state === 'gone')}` : `숙박 희망 ${rest.filter(b => b.night).length} · 당일 ${rest.filter(b => !b.night).length}`}</div>`);
     return out.join('');
   }
   private tools() {
@@ -184,7 +184,7 @@ export class Ui {
     if (g.asking && !ask.open) { ask.innerHTML = `<h2>이대로 문을 열까요?</h2><ul>${[...new Set(g.survey.warnings)].map(w => `<li>${w}</li>`).join('')}</ul><div class="row"><button data-do="fix">고치러 가기</button><button class="go" data-do="start" data-with="sure">그래도 열기</button></div>`; ask.showModal(); }
     if (g.phase === 'night' && g.settlement && !night.open) {
       const t = g.settlement;
-      night.innerHTML = `<h2>${g.date}일째 밤 · 오늘의 정산</h2><div class="list"><table>${t.results.map(r => `<tr><td><b>${r.guest.who.name}</b> <span class="chip ${r.guest.night ? 'night' : 'day'}">${r.guest.night ? '숙박' : '당일'}</span></td><td>${starRow(Array.from({ length: r.most }, (_, i) => i < r.stars))}</td><td class="notes">${r.notes.length ? r.notes.join('<br>') : r.guest.who.regular ? '부탁까지 모두 들어주었어요' : '바라던 대로 쉬었어요'}</td></tr>`).join('')}</table></div><div class="sum"><span>숙박 ${t.nights}명 × 40 =<b>${t.nights * 40}</b></span><span>당일 ${t.days}명 × 15 =<b>${t.days * 15}</b></span><span>별 ${t.stars}개 × 10 =<b>${t.stars * 10}</b></span><span style="margin-left:auto">모두<b>${t.total}송이</b></span></div><p class="stage">${t.reached ? `<b>별 ${g.stars}개! 2단계에 올라설 수 있게 되었어요.</b><br>시험판은 여기까지예요. 계속 놀아도 괜찮아요.` : g.stars < NEXT_STAGE ? `모은 별 ${g.stars} / ${NEXT_STAGE}` : `모은 별 ${g.stars}개`}</p><div class="row"><button class="go" data-do="morning">다음 날 아침</button></div>`;
+      night.innerHTML = `<h2>${g.date}일째 밤 · 오늘의 정산</h2><div class="list"><table>${t.results.map(r => `<tr><td><b>${r.guest.who.name}</b> <span class="chip ${r.guest.night ? 'night' : 'day'}">${r.guest.night ? '숙박' : '당일'}</span></td><td>${starRow(Array.from({ length: r.most }, (_, i) => i < r.stars))}</td><td class="notes">${r.notes.length ? r.notes.join('<br>') : r.guest.who.regular ? '부탁까지 모두 들어주었어요' : r.guest.who.plays ? '마당에서 신나게 놀았어요' : '바라던 대로 쉬었어요'}</td></tr>`).join('')}</table></div><div class="sum"><span>숙박 ${t.nights}명 × 40 =<b>${t.nights * 40}</b></span><span>당일 ${t.days}명 × 15 =<b>${t.days * 15}</b></span><span>별 ${t.stars}개 × 10 =<b>${t.stars * 10}</b></span><span style="margin-left:auto">모두<b>${t.total}송이</b></span></div><p class="stage">${t.reached ? `<b>별 ${g.stars}개! 2단계에 올라설 수 있게 되었어요.</b><br>시험판은 여기까지예요. 계속 놀아도 괜찮아요.` : g.stars < NEXT_STAGE ? `모은 별 ${g.stars} / ${NEXT_STAGE}` : `모은 별 ${g.stars}개`}</p><div class="row"><button class="go" data-do="morning">다음 날 아침</button></div>`;
       night.showModal(); night.querySelector<HTMLElement>('.go')!.focus();
     }
   }

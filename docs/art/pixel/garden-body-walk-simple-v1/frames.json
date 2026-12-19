@@ -1,0 +1,91 @@
+{
+ "frameSize": 96,
+ "frames": 4,
+ "fps": 6,
+ "base": "garden-body-head85-v1/idle-{se,ne}.png",
+ "mirrored": {
+  "sw": "se",
+  "nw": "ne"
+ },
+ "note": "left/right are the character's own; bob = rows the upper body moves down; offset = shoe shift from the standing picture (x, y)",
+ "se": [
+  {
+   "n": 1,
+   "ahead": "left",
+   "leftShoe": [
+    3,
+    1
+   ],
+   "rightShoe": [
+    -3,
+    -2
+   ],
+   "front": "right leg, legs apart",
+   "bob": 1
+  },
+  {
+   "n": 2,
+   "standing": true,
+   "bob": 0
+  },
+  {
+   "n": 3,
+   "ahead": "right",
+   "leftShoe": [
+    -2,
+    -2
+   ],
+   "rightShoe": [
+    2,
+    1
+   ],
+   "front": "right leg covers the left",
+   "bob": 1
+  },
+  {
+   "n": 4,
+   "standing": true,
+   "bob": 0
+  }
+ ],
+ "ne": [
+  {
+   "n": 1,
+   "ahead": "left",
+   "leftShoe": [
+    2,
+    -2
+   ],
+   "rightShoe": [
+    -2,
+    1
+   ],
+   "front": "right leg covers the left",
+   "bob": 1
+  },
+  {
+   "n": 2,
+   "standing": true,
+   "bob": 0
+  },
+  {
+   "n": 3,
+   "ahead": "right",
+   "leftShoe": [
+    -3,
+    1
+   ],
+   "rightShoe": [
+    3,
+    -2
+   ],
+   "front": "right leg, legs apart",
+   "bob": 1
+  },
+  {
+   "n": 4,
+   "standing": true,
+   "bob": 0
+  }
+ ]
+}
