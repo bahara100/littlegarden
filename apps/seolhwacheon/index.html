@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>설화천: 눈꽃 온천 여관 (시험판)</title>
+</head>
+<body>
+  <div id="map" aria-label="여관 지도"></div>
+  <div id="dusk" aria-hidden="true"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+
+  <header id="clock" class="panel">
+    <p><strong id="date"></strong> <span id="phase"></span></p>
+    <div class="bar"><i id="progress"></i></div>
+    <p class="ends"><span>낮</span><span>저녁</span><span>밤</span></p>
+  </header>
+  <section id="purse" class="panel">
+    <p><img id="song" alt=""><strong id="money"></strong> 송이 <img id="starpic" alt=""><strong id="stars"></strong> <span id="goal"></span></p>
+    <div class="bar"><i id="stage"></i></div>
+    <p class="ends"><span id="stagetext"></span></p>
+  </section>
+  <section id="guests" aria-label="오늘의 부탁 손님"></section>
+  <canvas id="minimap" class="panel" width="236" height="128" aria-label="전체 지도. 누르면 그곳으로 가요"></canvas>
+
+  <div id="popup" class="panel" hidden></div>
+  <footer>
+    <p id="hint" class="panel" role="status"></p>
+    <nav id="tools" class="panel" aria-label="고치기"></nav>
+  </footer>
+  <details id="lab" class="panel"><summary>시험 도구</summary><div></div></details>
+  <dialog id="ask"></dialog>
+  <dialog id="night"></dialog>
+  <p id="loading">여관 문을 여는 중…</p>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

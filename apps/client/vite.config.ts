@@ -1,9 +1,9 @@
-import { defineConfig, type Plugin } from 'vite';
+import { build, defineConfig, type Plugin } from 'vite';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { availableParallelism } from 'node:os';
-import { join, relative, sep } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 
 /**
  * public/ also holds art review pages and old sprite versions for the dev server. The built game keeps only what it
@@ -81,4 +81,22 @@ function previewMark(): Plugin {
   };
 }
 
-export default defineConfig({ base: './', plugins: [gameFilesOnly(), previewMark()], build: { chunkSizeWarningLimit: 1500 /* the Phaser chunk is ~1.4 MB and loads after the page */, rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)) } } } });
+/** The test site also carries the separate onsen inn game (apps/seolhwacheon) at /preview/seolhwacheon/. The real game never does. */
+function previewInn(): Plugin {
+  let outDir = '';
+  return {
+    name: 'preview-inn',
+    apply: 'build',
+    configResolved(config) { outDir = resolve(config.root, config.build.outDir); },
+    closeBundle: {
+      order: 'post', sequential: true,
+      async handler() {
+        if (!process.env.VITE_PREVIEW) return;
+        const root = fileURLToPath(new URL('../seolhwacheon', import.meta.url));
+        await build({ root, configFile: join(root, 'vite.config.ts'), logLevel: 'warn', build: { outDir: join(outDir, 'seolhwacheon'), emptyOutDir: true } });
+      },
+    },
+  };
+}
+
+export default defineConfig({ base: './', plugins: [gameFilesOnly(), previewMark(), previewInn()], build: { chunkSizeWarningLimit: 1500 /* the Phaser chunk is ~1.4 MB and loads after the page */, rollupOptions: { input: { main: fileURLToPath(new URL('./index.html', import.meta.url)) } } } });
