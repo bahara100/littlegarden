@@ -2,7 +2,7 @@
   "character": "아니스: 스타",
   "size": "96px 베이스 몸",
   "standingVersion": "anis-star-idle-96-v1",
-  "walking": "없음(정지 그림으로 이동)",
+  "walking": "anis-star-walk-96-v1 (4컷, 6 FPS)",
   "sitting": "없음(정지 그림으로 기구 이용)",
   "frameSize": 128,
   "mirrors": {
@@ -12,11 +12,19 @@
   "files": {
     "idle-se.png": {
       "source": "docs/art/pixel/anis-star-idle-96-v1/idle-se.png",
-      "sha256": "67085a7ac6706387e4a0251f941149c90a84c5a470dc2a1c133b7ca379b8a557"
+      "sha256": "027a9aba7b7308f866f2698378ad9eae7a7244652ad76e3a80590be22a0e6ab3"
     },
     "idle-ne.png": {
       "source": "docs/art/pixel/anis-star-idle-96-v1/idle-ne.png",
       "sha256": "3fbe9ccc3cfef0c2a3c15ef9a661816ecc5709c32350bcb62aa6337b650c1046"
+    },
+    "walk-se.png": {
+      "source": "docs/art/pixel/anis-star-walk-96-v1/walk-se.png",
+      "sha256": "79515847bfc41129ad547ad6687820435a724e50b57334b47807205365c8fbc8"
+    },
+    "walk-ne.png": {
+      "source": "docs/art/pixel/anis-star-walk-96-v1/walk-ne.png",
+      "sha256": "68669ec68b0257d2623f92d4ed571649131383acc1e9b259b2d0cdf74aadb079"
     }
   }
 }

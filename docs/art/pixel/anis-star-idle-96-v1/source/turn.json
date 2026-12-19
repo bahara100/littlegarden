@@ -1,0 +1,8 @@
+{
+ "turned": true,
+ "dx": 3,
+ "faceFromHairCentre": {
+  "before": -8.0,
+  "now": 8.0
+ }
+}
